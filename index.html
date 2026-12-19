@@ -282,6 +282,40 @@
     }
     @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
 
+    .bay-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1.2rem;
+    }
+    .bay-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.7rem 0.85rem;
+    }
+    .bay-stat span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .bay-stat strong {
+      color: var(--gold-bright);
+      font-size: 0.95rem;
+    }
+    .shop-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(245, 215, 127, 0.12);
+    }
+    .shop-item-row:last-child { border-bottom: 0; }
+    .shop-item-meta { font-size: 0.78rem; color: var(--muted); }
+
     .poster-wall {
       margin-top: 1.45rem;
       display: grid;
@@ -330,6 +364,63 @@
       transition: transform 0.08s linear;
     }
     .sling-car:active { cursor: grabbing; }
+    .slot-stage {
+      margin-top: 1.25rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.1rem;
+    }
+    .slot-reels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin: 0.85rem 0;
+    }
+    .slot-reel {
+      background: #0b0a0f;
+      border: 1px solid rgba(245, 215, 127, 0.42);
+      border-radius: 14px;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.75);
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+    .slot-reel.spinning {
+      transform: translateY(-3px);
+      border-color: var(--gold-bright);
+    }
+    .wp-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.55rem;
+    }
+    .wp-bubble {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--gold-bright);
+      color: var(--gold-bright);
+      padding: 0.45rem 0.8rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+    }
+    .wp-bubble.show { display: block; }
+    .wp-fab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface-2);
+      border: 1px solid var(--gold);
       color: var(--ink);
       border-radius: 999px;
       padding: 0.45rem 0.85rem;
@@ -399,6 +490,27 @@
       gap: 1rem;
       flex-wrap: wrap;
     }
+    .char-roster {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 600px) { .char-roster { grid-template-columns: 1fr; } }
+    .char-card {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.65rem 0.8rem;
+    }
+    .char-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
     .char-portrait {
       width: 84px;
       height: 84px;
@@ -464,7 +576,6 @@
       0% { opacity: 1; transform: translateY(0); }
       100% { opacity: 0; transform: translateY(-26px); }
     }
-    .effect-embers body::after { content: ""; }
     body.effect-embers::before {
       content: "";
       position: fixed;
@@ -525,7 +636,7 @@
           <div class="telemetry-card">
             <div class="telemetry-top">
               <span class="spec-badge" id="spec-badge">Spec: Showroom Gold</span>
-              <div class="accent-toggle" role="group" aria-label="Paint specification">
+              <div class="accent-toggle" id="paint-spec-bar" role="group" aria-label="Paint specification">
                 <button type="button" data-mode="gold" aria-pressed="true">Gold</button>
                 <button type="button" data-mode="heritage" aria-pressed="false">Heritage</button>
                 <button type="button" data-mode="crimson-ice" aria-pressed="false">Crimson + Ice</button>
@@ -623,34 +734,77 @@
           <span class="badge">Black &amp; Gold Robe</span>
         </div>
         <div class="panel">
+          <div class="char-roster">
+            <div class="char-card">
+              <svg class="char-portrait" viewBox="0 0 112 112" role="img" aria-label="Kira anime mechanic portrait">
+                <defs>
+                  <linearGradient id="kiraHairGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#5a3b73" />
+                    <stop offset="65%" stop-color="#2c1d3d" />
+                    <stop offset="100%" stop-color="#170f22" />
+                  </linearGradient>
+                  <linearGradient id="kiraSkinGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffe6d4" />
+                    <stop offset="100%" stop-color="#eab99b" />
+                  </linearGradient>
+                  <linearGradient id="kiraLensGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#7ef0cf" />
+                    <stop offset="100%" stop-color="#2ec49c" />
+                  </linearGradient>
+                </defs>
+                <circle cx="56" cy="56" r="50" fill="rgba(212,175,55,0.09)" stroke="rgba(245,215,127,0.32)" stroke-width="1.5" />
+                <path d="M22 106 C26 78, 38 68, 56 68 C74 68, 86 78, 90 106 Z" fill="#181522" stroke="#f5d77f" stroke-width="2" />
+                <path d="M40 70 L56 96 L72 70" fill="none" stroke="#f5d77f" stroke-width="2" />
+                <path d="M26 52 C22 72, 24 88, 30 98 L39 74 L73 74 L82 98 C88 88, 90 72, 86 52 Z" fill="url(#kiraHairGrad)" />
+                <path d="M36 44 C36 25, 76 25, 76 44 L74 66 C71 78, 62 84, 56 84 C50 84, 41 78, 38 66 Z" fill="url(#kiraSkinGrad)" />
+                <path d="M26 50 C26 20, 86 20, 86 50 C80 39, 72 35, 67 56 L60 41 L53 60 L46 41 C41 56, 33 44, 26 50 Z" fill="url(#kiraHairGrad)" />
+                <rect x="27" y="25" width="58" height="14" rx="7" fill="#1a1622" stroke="#f5d77f" stroke-width="2" />
+                <rect x="33" y="28" width="19" height="8" rx="4" fill="url(#kiraLensGrad)" />
+                <rect x="60" y="28" width="19" height="8" rx="4" fill="url(#kiraLensGrad)" />
+                <ellipse cx="45" cy="59" rx="5.5" ry="6.5" fill="#1a1426" />
+                <ellipse cx="67" cy="59" rx="5.5" ry="6.5" fill="#1a1426" />
+                <circle cx="43.5" cy="56.5" r="2.1" fill="#ffffff" />
+                <circle cx="65.5" cy="56.5" r="2.1" fill="#ffffff" />
+                <ellipse cx="41" cy="66" rx="4" ry="1.8" fill="#ff9aa8" opacity="0.55" />
+                <ellipse cx="71" cy="66" rx="4" ry="1.8" fill="#ff9aa8" opacity="0.55" />
+                <path d="M51 74 Q56 78 61 74" fill="none" stroke="#8a4b4b" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <div>
+                <strong style="color:var(--gold-bright);">Kira</strong>
+                <small>Adventure Mechanic • Quest Bay</small>
+              </div>
+            </div>
+            <div class="char-card">
+              <svg class="char-portrait" viewBox="0 0 112 112" role="img" aria-label="Hooded Archivist Vance figure">
+                <defs>
+                  <linearGradient id="vanceRobeGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#221e2b" />
+                    <stop offset="100%" stop-color="#0b0a0f" />
+                  </linearGradient>
+                  <radialGradient id="vanceVoidGrad" cx="50%" cy="55%" r="55%">
+                    <stop offset="0%" stop-color="#050407" />
+                    <stop offset="100%" stop-color="#17131f" />
+                  </radialGradient>
+                </defs>
+                <circle cx="56" cy="56" r="50" fill="rgba(212,175,55,0.08)" stroke="rgba(245,215,127,0.28)" stroke-width="1.5" />
+                <path d="M18 106 C22 76, 36 62, 56 62 C76 62, 90 76, 94 106 Z" fill="url(#vanceRobeGrad)" stroke="#f5d77f" stroke-width="2.2" />
+                <path d="M36 68 L56 96 L76 68" fill="none" stroke="#f5d77f" stroke-width="2.2" />
+                <path d="M56 10 C32 16, 22 40, 25 68 C34 74, 45 76, 56 76 C67 76, 78 74, 87 68 C90 40, 80 16, 56 10 Z" fill="url(#vanceRobeGrad)" stroke="#f5d77f" stroke-width="2.4" />
+                <path d="M34 56 C36 33, 76 33, 78 56 C74 68, 66 72, 56 72 C46 72, 38 68, 34 56 Z" fill="url(#vanceVoidGrad)" />
+                <ellipse cx="47" cy="52" rx="4.2" ry="1.8" fill="#f5d77f" />
+                <ellipse cx="65" cy="52" rx="4.2" ry="1.8" fill="#f5d77f" />
+                <circle cx="47" cy="52" r="1.1" fill="#fff6cc" />
+                <circle cx="65" cy="52" r="1.1" fill="#fff6cc" />
+                <polygon points="56,79 62,86 56,93 50,86" fill="none" stroke="#f5d77f" stroke-width="1.8" />
+              </svg>
+              <div>
+                <strong style="color:var(--gold-bright);">Archivist Vance</strong>
+                <small>Hooded Lorekeeper • Codex</small>
+              </div>
+            </div>
+          </div>
+
           <div class="char-row">
-            <svg class="char-portrait" viewBox="0 0 112 112" role="img" aria-label="Hooded Archivist Vance figure">
-              <defs>
-                <linearGradient id="vanceRobeGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#221e2b" />
-                  <stop offset="100%" stop-color="#0b0a0f" />
-                </linearGradient>
-                <radialGradient id="vanceVoidGrad" cx="50%" cy="55%" r="55%">
-                  <stop offset="0%" stop-color="#050407" />
-                  <stop offset="100%" stop-color="#17131f" />
-                </radialGradient>
-              </defs>
-              <circle cx="56" cy="56" r="50" fill="rgba(212,175,55,0.08)" stroke="rgba(245,215,127,0.28)" stroke-width="1.5" />
-              <!-- Cloak shoulders & mantle -->
-              <path d="M18 106 C22 76, 36 62, 56 62 C76 62, 90 76, 94 106 Z" fill="url(#vanceRobeGrad)" stroke="#f5d77f" stroke-width="2.2" />
-              <path d="M36 68 L56 96 L76 68" fill="none" stroke="#f5d77f" stroke-width="2.2" />
-              <!-- Pointed hood silhouette -->
-              <path d="M56 10 C32 16, 22 40, 25 68 C34 74, 45 76, 56 76 C67 76, 78 74, 87 68 C90 40, 80 16, 56 10 Z" fill="url(#vanceRobeGrad)" stroke="#f5d77f" stroke-width="2.4" />
-              <!-- Shadowed hood interior -->
-              <path d="M34 56 C36 33, 76 33, 78 56 C74 68, 66 72, 56 72 C46 72, 38 68, 34 56 Z" fill="url(#vanceVoidGrad)" />
-              <!-- Glowing eyes only -->
-              <ellipse cx="47" cy="52" rx="4.2" ry="1.8" fill="#f5d77f" />
-              <ellipse cx="65" cy="52" rx="4.2" ry="1.8" fill="#f5d77f" />
-              <circle cx="47" cy="52" r="1.1" fill="#fff6cc" />
-              <circle cx="65" cy="52" r="1.1" fill="#fff6cc" />
-              <!-- Gold codex sigil on chest -->
-              <polygon points="56,79 62,86 56,93 50,86" fill="none" stroke="#f5d77f" stroke-width="1.8" />
-            </svg>
             <div style="flex:1;min-width:220px;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.65rem;">
                 <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
@@ -718,28 +872,89 @@
           <h2>Bay Cred Hangar Shop</h2>
           <span class="badge" id="hangar-cred-badge">0 Bay Cred</span>
         </div>
+
+        <div class="bay-stats-strip">
+          <div class="bay-stat"><span>Cred Multiplier</span><strong id="stat-cred-mult">1.00×</strong></div>
+          <div class="bay-stat"><span>Repair Time Saved</span><strong id="stat-time-saved">0%</strong></div>
+          <div class="bay-stat"><span>ADAS &amp; Scan Tier</span><strong id="stat-adas-tier">Base OBD</strong></div>
+          <div class="bay-stat"><span>Unlocked Paint Specs</span><strong id="stat-paint-specs">4 / 6</strong></div>
+        </div>
+
         <div class="grid-3">
           <div class="panel">
-            <strong>Bay Posters</strong>
-            <p style="color:var(--muted);font-size:0.86rem;">Pin framed blueprints and gold-spec prints to your wall.</p>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-              <button type="button" class="btn btn-gold unlock-btn" data-poster="Aethelgard Blueprint" data-cost="40">Blueprint (40)</button>
+            <strong>Functional Bay Gear</strong>
+            <p style="color:var(--muted);font-size:0.84rem;margin-top:0.25rem;">Upgrades that boost Bay Cred payouts, cut repair hours, or unlock ADAS/paint specs.</p>
+            <div class="shop-item-row">
+              <div>
+                <strong>Spray Gun Rig</strong>
+                <div class="shop-item-meta">-15% blend hours &amp; +10% Cred</div>
+              </div>
+              <button type="button" class="btn btn-gold gear-btn" data-gear="spray" data-cost="90">90</button>
+            </div>
+            <div class="shop-item-row">
+              <div>
+                <strong>Spot Welder Mk.II</strong>
+                <div class="shop-item-meta">-20% structural hours &amp; +10% Cred</div>
+              </div>
+              <button type="button" class="btn btn-ghost gear-btn" data-gear="welder" data-cost="130">130</button>
+            </div>
+            <div class="shop-item-row">
+              <div>
+                <strong>ADAS Target Kit</strong>
+                <div class="shop-item-meta">Unlocks Pro Calibration +15% Cred</div>
+              </div>
+              <button type="button" class="btn btn-ghost gear-btn" data-gear="adas" data-cost="160">160</button>
+            </div>
+            <div class="shop-item-row">
+              <div>
+                <strong>Ceramic Lift Bay</strong>
+                <div class="shop-item-meta">-25% bay turnaround &amp; +15% Cred</div>
+              </div>
+              <button type="button" class="btn btn-ghost gear-btn" data-gear="lift" data-cost="210">210</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <strong>Paint Specs &amp; Companions</strong>
+            <p style="color:var(--muted);font-size:0.84rem;margin-top:0.25rem;">Add custom finishes to the Showroom switcher and deploy surfing bay buddies.</p>
+            <div class="shop-item-row">
+              <div>
+                <strong>Midnight Obsidian Spec</strong>
+                <div class="shop-item-meta">Adds Obsidian to Paint bar</div>
+              </div>
+              <button type="button" class="btn btn-gold paint-unlock-btn" data-paint="obsidian" data-cost="80">80</button>
+            </div>
+            <div class="shop-item-row">
+              <div>
+                <strong>Titanium Frost Spec</strong>
+                <div class="shop-item-meta">Adds Frost to Paint bar</div>
+              </div>
+              <button type="button" class="btn btn-ghost paint-unlock-btn" data-paint="frost" data-cost="110">110</button>
+            </div>
+            <div class="shop-item-row">
+              <div>
+                <strong>Surfing Buddies</strong>
+                <div class="shop-item-meta">Mini Kira, Codex Wisp, Torque Bot</div>
+              </div>
+              <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost companion-btn" data-companion="kira" data-cost="55">Kira (55)</button>
+                <button type="button" class="btn btn-ghost companion-btn" data-companion="wisp" data-cost="55">Wisp (55)</button>
+                <button type="button" class="btn btn-ghost companion-btn" data-companion="bot" data-cost="85">Bot (85)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <strong>Wall Posters &amp; Atmosphere</strong>
+            <p style="color:var(--muted);font-size:0.84rem;margin-top:0.25rem;">Cosmetic prints and lighting overlays for your bay.</p>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+              <button type="button" class="btn btn-ghost unlock-btn" data-poster="Aethelgard Blueprint" data-cost="40">Blueprint (40)</button>
               <button type="button" class="btn btn-ghost unlock-btn" data-poster="Gold Spec Poster" data-cost="60">Gold Spec (60)</button>
+              <button type="button" class="btn btn-ghost unlock-btn" data-poster="ADAS Calibration Chart" data-cost="75">ADAS Chart (75)</button>
+              <button type="button" class="btn btn-ghost unlock-btn" data-poster="Kira's Torque Wall" data-cost="90">Kira Wall (90)</button>
             </div>
-          </div>
-          <div class="panel">
-            <strong>Surfing Companions</strong>
-            <p style="color:var(--muted);font-size:0.86rem;">Unlock floating bay buddies that surf in the bottom-left corner.</p>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-              <button type="button" class="btn btn-gold companion-btn" data-companion="kira" data-cost="55">Mini Kira (55)</button>
-              <button type="button" class="btn btn-ghost companion-btn" data-companion="wisp" data-cost="55">Codex Wisp (55)</button>
-            </div>
-          </div>
-          <div class="panel">
-            <strong>Bay Atmosphere</strong>
-            <p style="color:var(--muted);font-size:0.86rem;">Toggle forge embers or cyber grid overlays across the bay.</p>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-              <button type="button" class="btn btn-ghost" id="toggle-embers-btn">Forge Embers</button>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold" id="toggle-embers-btn">Forge Embers</button>
               <button type="button" class="btn btn-ghost" id="toggle-grid-btn">Cyber Grid</button>
             </div>
           </div>
@@ -838,150 +1053,30 @@
             <button type="button" class="btn btn-ghost" id="sling-reset-btn">Reset Car</button>
             <small id="sling-status" style="color:var(--gold-bright);">Pull distance: 0%</small>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="block" id="diagnostics">
-      <div class="container">
-        <div class="section-head">
-          <h2>Shop Diagnostic Lab</h2>
-          <span class="badge">Lug Torque &amp; Riddles</span>
-        </div>
-        <div class="grid-3">
-          <div class="panel">
-            <strong>Star-Pattern Lug Torque</strong>
-            <p style="color:var(--muted);font-size:0.86rem;">Tighten studs in order: 1 → 3 → 5 → 2 → 4.</p>
-            <div style="display:flex;justify-content:center;margin:0.45rem 0 0.65rem;" id="lug-pad">
-              <svg viewBox="0 0 220 220" width="196" height="196" role="group" aria-label="Interactive 5-stud star lug torque wheel">
-                <circle cx="110" cy="110" r="96" fill="#131218" stroke="rgba(245,215,127,0.45)" stroke-width="3" />
-                <circle cx="110" cy="110" r="74" fill="none" stroke="rgba(245,215,127,0.18)" stroke-width="1.5" stroke-dasharray="5 5" />
-                <circle cx="110" cy="110" r="34" fill="#1e1b26" stroke="#f5d77f" stroke-width="2.2" />
-                <polygon points="110,36 155,166 45,86 175,86 65,166" fill="none" stroke="rgba(245,215,127,0.32)" stroke-width="1.6" stroke-linejoin="round" />
-
-                <g class="lug-btn" data-lug="1" style="cursor:pointer;">
-                  <circle cx="110" cy="36" r="19" fill="#1a1712" stroke="#f5d77f" stroke-width="2.4" />
-                  <text x="110" y="41" text-anchor="middle" fill="#f5d77f" font-size="13" font-weight="800">1</text>
-                </g>
-                <g class="lug-btn" data-lug="2" style="cursor:pointer;">
-                  <circle cx="180" cy="87" r="19" fill="#1a1712" stroke="#f5d77f" stroke-width="2.4" />
-                  <text x="180" y="92" text-anchor="middle" fill="#f5d77f" font-size="13" font-weight="800">2</text>
-                </g>
-                <g class="lug-btn" data-lug="3" style="cursor:pointer;">
-                  <circle cx="153" cy="170" r="19" fill="#1a1712" stroke="#f5d77f" stroke-width="2.4" />
-                  <text x="153" y="175" text-anchor="middle" fill="#f5d77f" font-size="13" font-weight="800">3</text>
-                </g>
-                <g class="lug-btn" data-lug="4" style="cursor:pointer;">
-                  <circle cx="67" cy="170" r="19" fill="#1a1712" stroke="#f5d77f" stroke-width="2.4" />
-                  <text x="67" y="175" text-anchor="middle" fill="#f5d77f" font-size="13" font-weight="800">4</text>
-                </g>
-                <g class="lug-btn" data-lug="5" style="cursor:pointer;">
-                  <circle cx="40" cy="87" r="19" fill="#1a1712" stroke="#f5d77f" stroke-width="2.4" />
-                  <text x="40" y="92" text-anchor="middle" fill="#f5d77f" font-size="13" font-weight="800">5</text>
-                </g>
-              </svg>
-            </div>
-            <small id="lug-status" style="color:var(--gold-bright);">Sequence: 0 / 5</small>
-          </div>
-
-          <div class="panel" style="grid-column: span 2;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-              <strong>Mechanic's Riddle Deck</strong>
-              <span class="badge" id="riddle-badge">Riddle 1 / 125</span>
-            </div>
-            <p id="riddle-q" style="color:var(--ink);font-size:0.92rem;margin:0.45rem 0 0.65rem;"></p>
-            <div id="riddle-opts" style="display:flex;gap:0.45rem;flex-wrap:wrap;"></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-top:0.65rem;">
-              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-                <button type="button" class="btn btn-ghost" id="riddle-prev-btn">← Prev</button>
-                <button type="button" class="btn btn-ghost" id="riddle-next-btn">Next →</button>
-                <button type="button" class="btn btn-ghost" id="riddle-rand-btn">Random</button>
+          <div class="slot-stage" id="slot-machine">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+              <div>
+                <strong>Aethelgard Bay Cred Slots</strong>
+                <div style="color:var(--muted);font-size:0.82rem;">3× 🏎️ = 5× • 3× 🔧 = 3× • 2× matching = 1.5× • 🎁 = bonus</div>
               </div>
-              <small id="riddle-solved-count" style="color:var(--gold-bright);">Solved: 0 / 125</small>
+              <span class="badge" id="slot-last-payout">Last Payout: 0</span>
             </div>
-            <small id="riddle-feedback" style="display:block;margin-top:0.55rem;color:var(--gold-bright);"></small>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="adventure">
-      <div class="container">
-        <div class="section-head">
-          <h2>Kira — Adventure Mechanic Quest Campaign</h2>
-          <span class="badge" id="kira-quest-badge">Quest 1 / 24 • +45 Bay Cred</span>
-        </div>
-        <div class="panel">
-          <div class="char-row">
-            <svg class="char-portrait" viewBox="0 0 112 112" role="img" aria-label="Kira the anime adventure mechanic">
-              <defs>
-                <linearGradient id="kiraHairGrad2" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#6b4b8a" />
-                  <stop offset="55%" stop-color="#362247" />
-                  <stop offset="100%" stop-color="#1d1229" />
-                </linearGradient>
-                <linearGradient id="kiraSkinGrad2" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#ffe7d6" />
-                  <stop offset="100%" stop-color="#e5b79b" />
-                </linearGradient>
-                <linearGradient id="kiraLensGrad2" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#bdf2ff" />
-                  <stop offset="100%" stop-color="#3d8fd1" />
-                </linearGradient>
-              </defs>
-              <circle cx="56" cy="56" r="50" fill="rgba(212,175,55,0.08)" stroke="rgba(245,215,127,0.25)" stroke-width="1.5" />
-              <path d="M24 58 C20 26, 42 12, 56 12 C72 12, 92 26, 88 58 L95 96 L76 92 L72 64 L40 64 L36 92 L17 96 Z" fill="url(#kiraHairGrad2)" />
-              <path d="M26 106 C30 82, 42 74, 56 74 C70 74, 82 82, 86 106 Z" fill="#17151f" stroke="#f5d77f" stroke-width="2.2" />
-              <path d="M44 75 L56 94 L68 75" fill="none" stroke="#f5d77f" stroke-width="2" />
-              <rect x="33" y="84" width="10" height="14" rx="2" fill="#2a2417" stroke="#f5d77f" stroke-width="1.2" />
-              <rect x="50" y="64" width="12" height="15" rx="5" fill="#d9a68a" />
-              <path d="M35 42 C35 28, 77 28, 77 42 C78 58, 69 70, 56 73 C43 70, 34 58, 35 42 Z" fill="url(#kiraSkinGrad2)" />
-              <ellipse cx="43" cy="56" rx="4.5" ry="2.2" fill="#f08c8c" opacity="0.45" />
-              <ellipse cx="69" cy="56" rx="4.5" ry="2.2" fill="#f08c8c" opacity="0.45" />
-              <g>
-                <ellipse cx="45.5" cy="49.5" rx="5.2" ry="6.6" fill="#2a1638" />
-                <ellipse cx="45.5" cy="51.8" rx="4.4" ry="3.8" fill="#7c4dff" opacity="0.7" />
-                <circle cx="43.5" cy="46.8" r="2.2" fill="#ffffff" />
-                <circle cx="47.8" cy="52.6" r="1.2" fill="#e8dcff" />
-                <path d="M39.5 45.5 Q45.5 41.5 51.5 45.5" fill="none" stroke="#1b1124" stroke-width="2.4" stroke-linecap="round" />
-              </g>
-              <g>
-                <ellipse cx="66.5" cy="49.5" rx="5.2" ry="6.6" fill="#2a1638" />
-                <ellipse cx="66.5" cy="51.8" rx="4.4" ry="3.8" fill="#7c4dff" opacity="0.7" />
-                <circle cx="64.5" cy="46.8" r="2.2" fill="#ffffff" />
-                <circle cx="68.8" cy="52.6" r="1.2" fill="#e8dcff" />
-                <path d="M60.5 45.5 Q66.5 41.5 72.5 45.5" fill="none" stroke="#1b1124" stroke-width="2.4" stroke-linecap="round" />
-              </g>
-              <path d="M40 40.5 Q45.5 38.5 50.5 40.5" fill="none" stroke="#3a244a" stroke-width="1.6" stroke-linecap="round" />
-              <path d="M61.5 40.5 Q66.5 38.5 72 40.5" fill="none" stroke="#3a244a" stroke-width="1.6" stroke-linecap="round" />
-              <path d="M52.5 61.5 Q56 64.5 59.5 61.5" fill="none" stroke="#9e5347" stroke-width="2" stroke-linecap="round" />
-              <path d="M33 44 C35 23, 77 23, 79 44 C74 35, 69 34, 65 48 C61 36, 56 36, 52 50 C48 37, 43 37, 33 44 Z" fill="url(#kiraHairGrad2)" />
-              <path d="M41 33 Q56 28 71 33" fill="none" stroke="#c8a6f0" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
-              <path d="M31 28 Q56 18 81 28" fill="none" stroke="#f5d77f" stroke-width="3.2" stroke-linecap="round" />
-              <rect x="36" y="19" width="17" height="12" rx="5" fill="url(#kiraLensGrad2)" stroke="#f5d77f" stroke-width="2.2" />
-              <rect x="59" y="19" width="17" height="12" rx="5" fill="url(#kiraLensGrad2)" stroke="#f5d77f" stroke-width="2.2" />
-              <line x1="40" y1="22" x2="45" y2="28" stroke="#ffffff" stroke-width="1.6" opacity="0.8" />
-              <line x1="63" y1="22" x2="68" y2="28" stroke="#ffffff" stroke-width="1.6" opacity="0.8" />
-              <path d="M84 82 L94 72 A5 5 0 0 0 88 66 L78 76 Z" fill="#f5d77f" stroke="#141006" stroke-width="1.2" />
-            </svg>
-            <div style="flex:1;min-width:220px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.65rem;">
-                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-                  <button type="button" class="btn btn-ghost" id="kira-prev-btn">← Prev Quest</button>
-                  <button type="button" class="btn btn-ghost" id="kira-next-btn">Next Quest →</button>
-                  <button type="button" class="btn btn-ghost" id="kira-rand-btn">Random</button>
-                </div>
-                <small id="kira-cleared-count" style="color:var(--gold-bright);">Cleared: 0 / 24</small>
+            <div class="slot-reels" aria-live="polite">
+              <div class="slot-reel" id="slot-reel-0">🏎️</div>
+              <div class="slot-reel" id="slot-reel-1">🔧</div>
+              <div class="slot-reel" id="slot-reel-2">⚡</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;" role="group" aria-label="Slot wager amount">
+                <button type="button" class="btn btn-gold slot-bet-btn" data-bet="10">Bet 10</button>
+                <button type="button" class="btn btn-ghost slot-bet-btn" data-bet="25">Bet 25</button>
+                <button type="button" class="btn btn-ghost slot-bet-btn" data-bet="50">Bet 50</button>
               </div>
-              <p id="kira-prompt" style="margin:0 0 0.65rem;color:var(--muted);">
-                <strong>Kira:</strong> "Before we weld the Aethelgard rail, tell me what happens when we double impact speed in KE = ½mv²."
-              </p>
-              <div id="kira-opts" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                <button type="button" class="btn btn-gold kira-ans" data-ok="1">Kinetic energy quadruples (4×)</button>
-                <button type="button" class="btn btn-ghost kira-ans" data-ok="0">It stays the same</button>
-                <button type="button" class="btn btn-ghost kira-ans" data-ok="0">It halves</button>
+              <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
+                <small id="slot-status" style="color:var(--gold-bright);">Ready • Wager: 10 Cred</small>
+                <button type="button" class="btn btn-gold" id="slot-spin-btn">Spin Reels</button>
               </div>
-              <small id="kira-feedback" style="display:block;margin-top:0.55rem;color:var(--gold-bright);"></small>
             </div>
           </div>
         </div>
@@ -1004,6 +1099,14 @@
         <path d="M12 34 C12 14, 32 14, 32 34 L27 30 L22 35 L17 30 Z" fill="#1a1712" stroke="#f5d77f" stroke-width="2" />
         <circle cx="19" cy="23" r="1.8" fill="#f5d77f" />
         <circle cx="25" cy="23" r="1.8" fill="#f5d77f" />
+      </svg>
+    </div>
+    <div class="surf-companion" id="comp-bot" title="Torque Bot" style="display:none;">
+      <svg viewBox="0 0 44 44" width="38" height="38">
+        <rect x="11" y="13" width="22" height="17" rx="5" fill="#1c1924" stroke="#f5d77f" stroke-width="2" />
+        <circle cx="18" cy="21" r="2.2" fill="#9be2ff" />
+        <circle cx="26" cy="21" r="2.2" fill="#9be2ff" />
+        <line x1="22" y1="6" x2="22" y2="13" stroke="#f5d77f" stroke-width="2.2" />
       </svg>
     </div>
   </div>
@@ -1058,6 +1161,19 @@
 
       let bayCred = Number(localStorage.getItem("pc_bay_cred") || 0);
       const doneTasks = new Set(JSON.parse(localStorage.getItem("pc_done_tasks") || "[]"));
+      const unlockedPosters = new Set(JSON.parse(localStorage.getItem("pc_posters") || "[]"));
+      const unlockedCompanions = new Set(JSON.parse(localStorage.getItem("pc_companions") || "[]"));
+      const unlockedGear = new Set(JSON.parse(localStorage.getItem("pc_gear") || "[]"));
+      const unlockedPaints = new Set(JSON.parse(localStorage.getItem("pc_paints") || "[]"));
+      let embersOn = localStorage.getItem("pc_embers") === "1";
+      let gridOn = localStorage.getItem("pc_grid") === "1";
+
+      const GEAR_SPECS = {
+        spray: { label: "Spray Gun Rig", mult: 0.1, timeSaved: 15, adas: null },
+        welder: { label: "Spot Welder Mk.II", mult: 0.1, timeSaved: 20, adas: null },
+        adas: { label: "ADAS Target Kit", mult: 0.15, timeSaved: 0, adas: "Pro Laser ADAS" },
+        lift: { label: "Ceramic Lift Bay", mult: 0.15, timeSaved: 25, adas: null }
+      };
 
       const fab = document.getElementById("wp-fab");
       const popover = document.getElementById("wp-popover");
@@ -1074,6 +1190,18 @@
       const flybyBody = document.getElementById("flyby-body");
 
       let bubbleTimer, flybyTimer;
+
+      const getCredMultiplier = () => {
+        let m = 1;
+        unlockedGear.forEach((k) => { if (GEAR_SPECS[k]) m += GEAR_SPECS[k].mult; });
+        return Number(m.toFixed(2));
+      };
+
+      const getTimeSaved = () => {
+        let pct = 0;
+        unlockedGear.forEach((k) => { if (GEAR_SPECS[k]) pct += GEAR_SPECS[k].timeSaved; });
+        return Math.min(60, pct);
+      };
 
       const triggerFlyby = (rankName, carType = "lambo") => {
         if (!flybyOverlay || !flybyBanner || !flybyBody) return;
@@ -1133,67 +1261,30 @@
         });
         const hangarBadge = document.getElementById("hangar-cred-badge");
         if (hangarBadge) hangarBadge.textContent = `${bayCred} Bay Cred`;
+
+        const multEl = document.getElementById("stat-cred-mult");
+        const savedEl = document.getElementById("stat-time-saved");
+        const adasEl = document.getElementById("stat-adas-tier");
+        const paintEl = document.getElementById("stat-paint-specs");
+        if (multEl) multEl.textContent = `${getCredMultiplier().toFixed(2)}×`;
+        if (savedEl) savedEl.textContent = `-${getTimeSaved()}%`;
+        if (adasEl) adasEl.textContent = unlockedGear.has("adas") ? "Pro Laser ADAS" : "Base OBD";
+        if (paintEl) paintEl.textContent = `${4 + unlockedPaints.size} / 6`;
       };
 
-      const awardPoints = (amount, label = "Cred earned!", taskKey = "") => {
-        const pts = Math.max(0, Math.round(Number(amount) || 0));
-        if (!pts) return;
-        const prevIdx = getRankIndex(bayCred);
-        bayCred += pts;
-        localStorage.setItem("pc_bay_cred", String(bayCred));
-        if (taskKey) {
-          doneTasks.add(taskKey);
-          localStorage.setItem("pc_done_tasks", JSON.stringify([...doneTasks]));
-        }
-        updateCredUI();
-        spawnToast(pts);
-        showBubble(label);
-        fab?.classList.remove("cheer");
-        void fab?.offsetWidth;
-        fab?.classList.add("cheer");
-        const newIdx = getRankIndex(bayCred);
-        if (newIdx > prevIdx) {
-          triggerFlyby(RANKS[newIdx].name, RANKS[newIdx].car);
-        }
-      };
-
-      // Paint spec switcher
       const modes = {
-        gold: {
-          accent: "#d4af37",
-          gold: "#d4af37",
-          bright: "#f5d77f",
-          fill: "rgba(212,175,55,0.26)",
-          solid: "#f5d77f",
-          label: "Spec: Showroom Gold"
-        },
-        heritage: {
-          accent: "#e2b759",
-          gold: "#b88238",
-          bright: "#f0c878",
-          fill: "rgba(226,183,89,0.28)",
-          solid: "#e2b759",
-          label: "Spec: Heritage Bronze"
-        },
-        "crimson-ice": {
-          accent: "#e05a6d",
-          gold: "#d14358",
-          bright: "#ff9aa8",
-          fill: "rgba(224,90,109,0.28)",
-          solid: "#e05a6d",
-          label: "Spec: Crimson + Ice"
-        },
-        emerald: {
-          accent: "#2ec49c",
-          gold: "#1ea884",
-          bright: "#7ef0cf",
-          fill: "rgba(46,196,156,0.28)",
-          solid: "#2ec49c",
-          label: "Spec: Emerald Spec"
-        }
+        gold: { accent: "#d4af37", gold: "#d4af37", bright: "#f5d77f", fill: "rgba(212,175,55,0.26)", solid: "#f5d77f", label: "Spec: Showroom Gold" },
+        heritage: { accent: "#e2b759", gold: "#b88238", bright: "#f0c878", fill: "rgba(226,183,89,0.28)", solid: "#e2b759", label: "Spec: Heritage Bronze" },
+        "crimson-ice": { accent: "#e05a6d", gold: "#d14358", bright: "#ff9aa8", fill: "rgba(224,90,109,0.28)", solid: "#e05a6d", label: "Spec: Crimson + Ice" },
+        emerald: { accent: "#2ec49c", gold: "#1ea884", bright: "#7ef0cf", fill: "rgba(46,196,156,0.28)", solid: "#2ec49c", label: "Spec: Emerald Spec" },
+        obsidian: { accent: "#9aa5ff", gold: "#5c68c4", bright: "#cdd4ff", fill: "rgba(120,136,255,0.24)", solid: "#9aa5ff", label: "Spec: Midnight Obsidian" },
+        frost: { accent: "#7be0ff", gold: "#3fa8cc", bright: "#c4f3ff", fill: "rgba(123,224,255,0.25)", solid: "#7be0ff", label: "Spec: Titanium Frost" }
       };
+      let activePaintMode = "gold";
+
       const applyPaintSpec = (mode) => {
-        const spec = modes[mode] || modes.gold;
+        activePaintMode = modes[mode] ? mode : "gold";
+        const spec = modes[activePaintMode];
         const root = document.documentElement.style;
         root.setProperty("--accent", spec.accent);
         root.setProperty("--gold", spec.gold);
@@ -1218,13 +1309,214 @@
 
         const badge = document.getElementById("spec-badge");
         if (badge) badge.textContent = spec.label;
-        document.querySelectorAll(".accent-toggle button").forEach((b) => {
-          b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+        document.querySelectorAll("#paint-spec-bar button").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset.mode === activePaintMode));
         });
       };
-      document.querySelectorAll(".accent-toggle button").forEach((btn) => {
-        btn.addEventListener("click", () => applyPaintSpec(btn.dataset.mode || "gold"));
+
+      const renderPaintBar = () => {
+        const bar = document.getElementById("paint-spec-bar");
+        if (!bar) return;
+        const base = [
+          { mode: "gold", label: "Gold" },
+          { mode: "heritage", label: "Heritage" },
+          { mode: "crimson-ice", label: "Crimson + Ice" },
+          { mode: "emerald", label: "Emerald" }
+        ];
+        if (unlockedPaints.has("obsidian")) base.push({ mode: "obsidian", label: "Obsidian" });
+        if (unlockedPaints.has("frost")) base.push({ mode: "frost", label: "Frost" });
+        bar.innerHTML = "";
+        base.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.mode = item.mode;
+          btn.setAttribute("aria-pressed", String(item.mode === activePaintMode));
+          btn.textContent = item.label;
+          btn.addEventListener("click", () => applyPaintSpec(item.mode));
+          bar.appendChild(btn);
+        });
+      };
+
+      const renderHangarState = () => {
+        renderPaintBar();
+        const wall = document.getElementById("poster-wall");
+        if (wall) {
+          wall.innerHTML = "";
+          [...unlockedGear].forEach((key) => {
+            const spec = GEAR_SPECS[key];
+            if (!spec) return;
+            const card = document.createElement("div");
+            card.className = "poster-frame";
+            card.innerHTML = `<span>BAY GEAR</span><strong>${spec.label}</strong><small style="color:var(--gold-bright);">+${Math.round(spec.mult * 100)}% Cred${spec.timeSaved ? ` • -${spec.timeSaved}% Hrs` : ""}</small>`;
+            wall.appendChild(card);
+          });
+          [...unlockedPaints].forEach((key) => {
+            const spec = modes[key];
+            if (!spec) return;
+            const card = document.createElement("div");
+            card.className = "poster-frame";
+            card.innerHTML = `<span>PAINT SPEC</span><strong>${spec.label}</strong><small style="color:var(--muted);">Active in Showroom</small>`;
+            wall.appendChild(card);
+          });
+          [...unlockedPosters].forEach((name) => {
+            const frame = document.createElement("div");
+            frame.className = "poster-frame";
+            frame.innerHTML = `<span>POSTER</span><strong>${name}</strong><small style="color:var(--muted);">Mounted in Bay</small>`;
+            wall.appendChild(frame);
+          });
+        }
+        document.querySelectorAll(".gear-btn").forEach((btn) => {
+          const key = btn.dataset.gear;
+          if (key && unlockedGear.has(key)) {
+            btn.textContent = "Installed";
+            btn.className = "btn btn-ghost gear-btn";
+          }
+        });
+        document.querySelectorAll(".paint-unlock-btn").forEach((btn) => {
+          const key = btn.dataset.paint;
+          if (key && unlockedPaints.has(key)) {
+            btn.textContent = "Unlocked";
+            btn.className = "btn btn-ghost paint-unlock-btn";
+          }
+        });
+        document.querySelectorAll(".unlock-btn").forEach((btn) => {
+          const name = btn.dataset.poster;
+          if (name && unlockedPosters.has(name)) {
+            btn.textContent = `${name} (Owned)`;
+            btn.className = "btn btn-ghost unlock-btn";
+          }
+        });
+        document.querySelectorAll(".companion-btn").forEach((btn) => {
+          const key = btn.dataset.companion;
+          const labels = { kira: "Kira ✓", wisp: "Wisp ✓", bot: "Bot ✓" };
+          if (key && unlockedCompanions.has(key)) {
+            btn.textContent = labels[key] || "Active";
+            btn.className = "btn btn-ghost companion-btn";
+          }
+        });
+        const compKira = document.getElementById("comp-kira");
+        const compWisp = document.getElementById("comp-wisp");
+        const compBot = document.getElementById("comp-bot");
+        if (compKira) compKira.style.display = unlockedCompanions.has("kira") ? "flex" : "none";
+        if (compWisp) compWisp.style.display = unlockedCompanions.has("wisp") ? "flex" : "none";
+        if (compBot) compBot.style.display = unlockedCompanions.has("bot") ? "flex" : "none";
+        document.body.classList.toggle("effect-embers", embersOn);
+        document.body.classList.toggle("effect-grid", gridOn);
+        updateCredUI();
+      };
+
+      const spendCred = (cost, label) => {
+        const price = Math.max(0, Number(cost) || 0);
+        if (bayCred < price) {
+          showBubble(`Need ${price - bayCred} more Bay Cred!`);
+          return false;
+        }
+        bayCred -= price;
+        localStorage.setItem("pc_bay_cred", String(bayCred));
+        updateCredUI();
+        showBubble(label);
+        return true;
+      };
+
+      document.querySelectorAll(".gear-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.gear;
+          const cost = Number(btn.dataset.cost || 100);
+          if (!key || !GEAR_SPECS[key]) return;
+          if (unlockedGear.has(key)) {
+            showBubble(`${GEAR_SPECS[key].label} is already installed.`);
+            return;
+          }
+          if (!spendCred(cost, `Installed ${GEAR_SPECS[key].label}!`)) return;
+          unlockedGear.add(key);
+          localStorage.setItem("pc_gear", JSON.stringify([...unlockedGear]));
+          renderHangarState();
+        });
       });
+
+      document.querySelectorAll(".paint-unlock-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.paint;
+          const cost = Number(btn.dataset.cost || 90);
+          if (!key || !modes[key]) return;
+          if (unlockedPaints.has(key)) {
+            applyPaintSpec(key);
+            showBubble(`Switched to ${modes[key].label}.`);
+            return;
+          }
+          if (!spendCred(cost, `Unlocked ${modes[key].label}!`)) return;
+          unlockedPaints.add(key);
+          localStorage.setItem("pc_paints", JSON.stringify([...unlockedPaints]));
+          renderHangarState();
+          applyPaintSpec(key);
+        });
+      });
+
+      document.querySelectorAll(".unlock-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const name = btn.dataset.poster || "Bay Poster";
+          const cost = Number(btn.dataset.cost || 40);
+          if (unlockedPosters.has(name)) {
+            showBubble(`${name} is already mounted.`);
+            return;
+          }
+          if (!spendCred(cost, `Unlocked ${name}!`)) return;
+          unlockedPosters.add(name);
+          localStorage.setItem("pc_posters", JSON.stringify([...unlockedPosters]));
+          renderHangarState();
+        });
+      });
+
+      document.querySelectorAll(".companion-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.companion || "kira";
+          const cost = Number(btn.dataset.cost || 55);
+          if (unlockedCompanions.has(key)) {
+            showBubble("Companion already surfing!");
+            return;
+          }
+          if (!spendCred(cost, "Companion deployed!")) return;
+          unlockedCompanions.add(key);
+          localStorage.setItem("pc_companions", JSON.stringify([...unlockedCompanions]));
+          renderHangarState();
+        });
+      });
+
+      document.getElementById("toggle-embers-btn")?.addEventListener("click", () => {
+        embersOn = !embersOn;
+        localStorage.setItem("pc_embers", embersOn ? "1" : "0");
+        renderHangarState();
+        showBubble(embersOn ? "Forge embers ON" : "Forge embers OFF");
+      });
+      document.getElementById("toggle-grid-btn")?.addEventListener("click", () => {
+        gridOn = !gridOn;
+        localStorage.setItem("pc_grid", gridOn ? "1" : "0");
+        renderHangarState();
+        showBubble(gridOn ? "Cyber grid ON" : "Cyber grid OFF");
+      });
+
+      const awardPoints = (amount, label = "Cred earned!", taskKey = "", raw = false) => {
+        const base = Math.max(0, Math.round(Number(amount) || 0));
+        const pts = raw ? base : Math.max(1, Math.round(base * getCredMultiplier()));
+        if (!pts) return;
+        const prevIdx = getRankIndex(bayCred);
+        bayCred += pts;
+        localStorage.setItem("pc_bay_cred", String(bayCred));
+        if (taskKey) {
+          doneTasks.add(taskKey);
+          localStorage.setItem("pc_done_tasks", JSON.stringify([...doneTasks]));
+        }
+        updateCredUI();
+        spawnToast(pts);
+        showBubble(label);
+        fab?.classList.remove("cheer");
+        void fab?.offsetWidth;
+        fab?.classList.add("cheer");
+        const newIdx = getRankIndex(bayCred);
+        if (newIdx > prevIdx) {
+          triggerFlyby(RANKS[newIdx].name, RANKS[newIdx].car);
+        }
+      };
 
       // Car inspector
       const parts = {
@@ -1300,11 +1592,9 @@
         }
       };
       let currentAngle = "Side Profile";
-      let currentPartKey = "hood";
 
       const renderPartDossier = (key) => {
-        currentPartKey = parts[key] ? key : "hood";
-        const p = parts[currentPartKey];
+        const p = parts[key] || parts.hood;
         document.getElementById("dossier-title").textContent = p.title;
         document.getElementById("dossier-desc").textContent = p.desc;
         document.getElementById("dossier-oem").textContent = p.oem;
@@ -1405,6 +1695,84 @@
         pullRatio = 0;
         if (slingCar) slingCar.style.left = `${baseLeft}px`;
         if (slingStatus) slingStatus.textContent = "Pull distance: 0%";
+      });
+
+      // Bay Cred Slot Machine
+      const SLOT_SYMBOLS = ["🏎️", "🔧", "⚡", "🎁", "💎"];
+      const slotReels = [0, 1, 2].map((i) => document.getElementById(`slot-reel-${i}`));
+      const slotSpinBtn = document.getElementById("slot-spin-btn");
+      const slotStatus = document.getElementById("slot-status");
+      const slotPayoutBadge = document.getElementById("slot-last-payout");
+      let slotBet = 10;
+      let slotSpinning = false;
+
+      document.querySelectorAll(".slot-bet-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (slotSpinning) return;
+          slotBet = Number(btn.dataset.bet || 10);
+          document.querySelectorAll(".slot-bet-btn").forEach((b) => {
+            b.className = `btn ${b === btn ? "btn-gold" : "btn-ghost"} slot-bet-btn`;
+          });
+          if (slotStatus) slotStatus.textContent = `Ready • Wager: ${slotBet} Cred`;
+        });
+      });
+
+      const scoreSlotSpin = (roll, wager) => {
+        const [a, b, c] = roll;
+        if (a === b && b === c) {
+          const mult = a === "🏎️" ? 5 : a === "💎" ? 4 : a === "🎁" ? 3.5 : 3;
+          return { total: Math.round(wager * mult), label: `JACKPOT (${mult}×)!` };
+        }
+        if (a === b || b === c || a === c) {
+          return { total: Math.round(wager * 1.5), label: "Pair Match (1.5×)!" };
+        }
+        if (roll.includes("🎁")) {
+          return { total: Math.round(wager * 0.6), label: "Gift Salvage (0.6×)!" };
+        }
+        return { total: 0, label: "No match — bay kept the wager." };
+      };
+
+      slotSpinBtn?.addEventListener("click", () => {
+        if (slotSpinning) return;
+        if (!spendCred(slotBet, `Wagered ${slotBet} Bay Cred!`)) {
+          if (slotStatus) slotStatus.textContent = `Need ${slotBet - bayCred} more Cred for a ${slotBet} spin.`;
+          return;
+        }
+        slotSpinning = true;
+        if (slotSpinBtn) slotSpinBtn.disabled = true;
+        if (slotStatus) slotStatus.textContent = "Spinning reels...";
+        slotReels.forEach((r) => r?.classList.add("spinning"));
+
+        const finalRoll = [0, 1, 2].map(() => SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)]);
+        const timers = [380, 680, 980];
+        const intervals = slotReels.map((reel, idx) =>
+          setInterval(() => {
+            if (reel) reel.textContent = SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)];
+          }, 75)
+        );
+
+        timers.forEach((delay, idx) => {
+          setTimeout(() => {
+            clearInterval(intervals[idx]);
+            const reel = slotReels[idx];
+            if (reel) {
+              reel.textContent = finalRoll[idx];
+              reel.classList.remove("spinning");
+            }
+            if (idx === 2) {
+              const outcome = scoreSlotSpin(finalRoll, slotBet);
+              if (slotPayoutBadge) slotPayoutBadge.textContent = `Last Payout: ${outcome.total}`;
+              if (outcome.total > 0) {
+                awardPoints(outcome.total, `Slots: ${outcome.label}`, "", true);
+                if (slotStatus) slotStatus.textContent = `${outcome.label} Won ${outcome.total} Cred!`;
+              } else if (slotStatus) {
+                slotStatus.textContent = outcome.label;
+              }
+              slotSpinning = false;
+              if (slotSpinBtn) slotSpinBtn.disabled = false;
+            }
+          }, delay);
+        });
       });
 
       // Star-pattern lug torque diagnostic
@@ -1517,92 +1885,19 @@
 
       // Kira multi-quest campaign (24 quests)
       const CORE_KIRA_QUESTS = [
-        {
-          line: "Before we weld the Aethelgard rail, tell me what happens when we double impact speed in KE = ½mv².",
-          opts: ["Kinetic energy quadruples (4×)", "It stays the same", "It halves"],
-          ans: 0,
-          reward: 45,
-          hint: "Check v² — doubling speed multiplies KE by 4!"
-        },
-        {
-          line: "A 1,600 kg chassis hits at 30 mph vs 15 mph. Which needs more crush-zone absorption?",
-          opts: ["30 mph (4× the energy)", "15 mph (same energy)", "Both need identical absorption"],
-          ans: 0,
-          reward: 45,
-          hint: "Higher velocity requires exponentially more deformation work."
-        },
-        {
-          line: "Archivist Vance left a note on aluminum rails: why separate steel & aluminum rivets?",
-          opts: ["Prevent galvanic corrosion", "Make tires softer", "Reduce headlight glare"],
-          ans: 0,
-          reward: 45,
-          hint: "Dissimilar metals + moisture cause galvanic oxidation."
-        },
-        {
-          line: "We just swapped a front bumper with a radar module. What's next before road test?",
-          opts: ["Static/dynamic ADAS calibration", "Skip scan to save time", "Overfill brake fluid"],
-          ans: 0,
-          reward: 50,
-          hint: "Radar & camera aim must match OEM tolerances."
-        },
-        {
-          line: "During spray-out cards, metallic flake looks darker at steep angles. What is that called?",
-          opts: ["Travel / flop effect", "Hydroplaning", "Spark knock"],
-          ans: 0,
-          reward: 45,
-          hint: "Flake orientation shifts brightness across viewing angles."
-        },
-        {
-          line: "Blueprint Equilibrium says total cost combines parts, labor, and calibration. What happens if you skip blend time?",
-          opts: ["Visible color mismatch", "Faster curing", "Lower mass"],
-          ans: 0,
-          reward: 50,
-          hint: "Blending smooths color transition into adjacent panels."
-        },
-        {
-          line: "A frame puller reads 4 mm diagonal variance on a unibody bench. What's the call?",
-          opts: ["Continue anchoring & pull", "Ignore & weld quarter", "Deflate rear tires"],
-          ans: 0,
-          reward: 55,
-          hint: "Datum planes must be squared before structural welding."
-        },
-        {
-          line: "EV bay alert! Which PPE step comes first before touching an orange HV harness?",
-          opts: ["Verify isolation & HV gloves", "Use steel pry bar", "Rev engine to drain"],
-          ans: 0,
-          reward: 55,
-          hint: "High-voltage safety demands rated PPE and de-energizing."
-        },
-        {
-          line: "Clearcoat orange peel is heavy after a pass. Which fix is safest for film build?",
-          opts: ["Denib/wet-sand & polish within spec", "Torch the clearcoat", "Stack 6 more wet coats"],
-          ans: 0,
-          reward: 50,
-          hint: "Keep total mil thickness inside OEM clearcoat limits."
-        },
-        {
-          line: "After rear subframe work, toe is out +1.2°. How does that affect the tires?",
-          opts: ["Rapid feather-edge scrubbing", "Higher octane rating", "Quieter cabin acoustics"],
-          ans: 0,
-          reward: 50,
-          hint: "Toe error drags rubber sideways down the road."
-        },
-        {
-          line: "In a 4-stroke engine, which stroke compresses the air-fuel charge right before ignition?",
-          opts: ["Compression stroke", "Exhaust stroke", "Intake scavenging"],
-          ans: 0,
-          reward: 45,
-          hint: "Intake → Compression → Power → Exhaust."
-        },
-        {
-          line: "Final bay check: all torque marks match and DTCs are clear. What's the Aethelgard sign-off?",
-          opts: ["QC road test & delivery", "Leave bolts finger-tight", "Unplug wheel sensors"],
-          ans: 0,
-          reward: 60,
-          hint: "Verified telemetry + road test completes the build."
-        }
+        { line: "Before we weld the Aethelgard rail, tell me what happens when we double impact speed in KE = ½mv².", opts: ["Kinetic energy quadruples (4×)", "It stays the same", "It halves"], ans: 0, reward: 45, hint: "Check v² — doubling speed multiplies KE by 4!" },
+        { line: "A 1,600 kg chassis hits at 30 mph vs 15 mph. Which needs more crush-zone absorption?", opts: ["30 mph (4× the energy)", "15 mph (same energy)", "Both need identical absorption"], ans: 0, reward: 45, hint: "Higher velocity requires exponentially more deformation work." },
+        { line: "Archivist Vance left a note on aluminum rails: why separate steel & aluminum rivets?", opts: ["Prevent galvanic corrosion", "Make tires softer", "Reduce headlight glare"], ans: 0, reward: 45, hint: "Dissimilar metals + moisture cause galvanic oxidation." },
+        { line: "We just swapped a front bumper with a radar module. What's next before road test?", opts: ["Static/dynamic ADAS calibration", "Skip scan to save time", "Overfill brake fluid"], ans: 0, reward: 50, hint: "Radar & camera aim must match OEM tolerances." },
+        { line: "During spray-out cards, metallic flake looks darker at steep angles. What is that called?", opts: ["Travel / flop effect", "Hydroplaning", "Spark knock"], ans: 0, reward: 45, hint: "Flake orientation shifts brightness across viewing angles." },
+        { line: "Blueprint Equilibrium says total cost combines parts, labor, and calibration. What happens if you skip blend time?", opts: ["Visible color mismatch", "Faster curing", "Lower mass"], ans: 0, reward: 50, hint: "Blending smooths color transition into adjacent panels." },
+        { line: "A frame puller reads 4 mm diagonal variance on a unibody bench. What's the call?", opts: ["Continue anchoring & pull", "Ignore & weld quarter", "Deflate rear tires"], ans: 0, reward: 55, hint: "Datum planes must be squared before structural welding." },
+        { line: "EV bay alert! Which PPE step comes first before touching an orange HV harness?", opts: ["Verify isolation & HV gloves", "Use steel pry bar", "Rev engine to drain"], ans: 0, reward: 55, hint: "High-voltage safety demands rated PPE and de-energizing." },
+        { line: "Clearcoat orange peel is heavy after a pass. Which fix is safest for film build?", opts: ["Denib/wet-sand & polish within spec", "Torch the clearcoat", "Stack 6 more wet coats"], ans: 0, reward: 50, hint: "Keep total mil thickness inside OEM clearcoat limits." },
+        { line: "After rear subframe work, toe is out +1.2°. How does that affect the tires?", opts: ["Rapid feather-edge scrubbing", "Higher octane rating", "Quieter cabin acoustics"], ans: 0, reward: 50, hint: "Toe error drags rubber sideways down the road." },
+        { line: "In a 4-stroke engine, which stroke compresses the air-fuel charge right before ignition?", opts: ["Compression stroke", "Exhaust stroke", "Intake scavenging"], ans: 0, reward: 45, hint: "Intake → Compression → Power → Exhaust." },
+        { line: "Final bay check: all torque marks match and DTCs are clear. What's the Aethelgard sign-off?", opts: ["QC road test & delivery", "Leave bolts finger-tight", "Unplug wheel sensors"], ans: 0, reward: 60, hint: "Verified telemetry + road test completes the build." }
       ];
-
       const EXTRA_KIRA_QUESTS = [
         { line: "Aethelgard Portal Check: if mass m rises 1.5× at constant speed v, how does KE scale?", opts: ["1.5× linear growth", "2.25× quadratic", "Zero change"], ans: 0, reward: 45, hint: "KE is linear in m." },
         { line: "When clamping a quarter panel on the bench, why use soft-jaw liners?", opts: ["Prevent rail gouging", "Increase paint gloss", "Lower tire PSI"], ans: 0, reward: 45, hint: "Protect coatings and datum edges." },
@@ -1617,7 +1912,6 @@
         { line: "If a coolant pressure test drops slowly with no puddle, suspect...", opts: ["Internal / heater core leak", "Fresh lug grease", "Balanced wheels"], ans: 0, reward: 50, hint: "Inspect cabin & combustion paths." },
         { line: "Archivist's Final Seal: what proves a collision repair is complete?", opts: ["Blueprint + scan + road QC", "Guessing torque", "Skipping test drive"], ans: 0, reward: 65, hint: "Documentation + verification." }
       ];
-
       const KIRA_QUESTS = [...CORE_KIRA_QUESTS, ...EXTRA_KIRA_QUESTS];
       let kiraIdx = 0;
       const kiraCleared = new Set(JSON.parse(localStorage.getItem("pc_kira_cleared") || "[]"));
@@ -1730,59 +2024,6 @@
         renderTheorem();
       });
       renderTheorem();
-
-      // AI Hull Cost Lab scenario generator & estimator
-      const HULL_ZONES = [
-        { zone: "Front Bumper", k: 1.0, base: 1800, hours: 6.5 },
-        { zone: "Hood & Rail", k: 1.25, base: 3400, hours: 12.0 },
-        { zone: "Quarter Panel", k: 1.15, base: 3900, hours: 15.5 },
-        { zone: "Rear Diffuser", k: 0.9, base: 2200, hours: 5.0 }
-      ];
-      let hullScenario = null;
-
-      const rollScenario = () => {
-        const z = HULL_ZONES[Math.floor(Math.random() * HULL_ZONES.length)];
-        const massKg = 1450 + Math.floor(Math.random() * 650);
-        const speedMph = 18 + Math.floor(Math.random() * 26);
-        const vMs = speedMph * 0.44704;
-        const keKj = Math.round(0.5 * massKg * vMs * vMs / 1000);
-        const crushCm = Number((Math.sqrt(keKj / z.k) * 1.45).toFixed(1));
-        const laborHrs = Number((z.hours + crushCm * 0.35).toFixed(1));
-        const cost = Math.round((z.base + keKj * 16 + laborHrs * 115) / 250) * 250;
-        hullScenario = { zone: z.zone, keKj, crushCm, laborHrs, cost };
-
-        const zoneBadge = document.getElementById("hull-zone-badge");
-        const keEl = document.getElementById("hull-ke");
-        const crushEl = document.getElementById("hull-crush");
-        const hoursEl = document.getElementById("hull-hours");
-        if (zoneBadge) zoneBadge.textContent = `Zone: ${z.zone}`;
-        if (keEl) keEl.textContent = `KE: ${keKj} kJ`;
-        if (crushEl) crushEl.textContent = `Crush: ${crushCm} cm`;
-        if (hoursEl) hoursEl.textContent = `Labor: ${laborHrs} hrs`;
-      };
-
-      const hullGuessInput = document.getElementById("hull-guess");
-      const hullGuessVal = document.getElementById("hull-guess-val");
-      hullGuessInput?.addEventListener("input", () => {
-        if (hullGuessVal) hullGuessVal.textContent = hullGuessInput.value;
-      });
-      document.getElementById("hull-new-btn")?.addEventListener("click", () => {
-        rollScenario();
-        const fb = document.getElementById("hull-feedback");
-        if (fb) fb.textContent = "New Aethelgard crash scenario rolled.";
-      });
-      document.getElementById("hull-submit-btn")?.addEventListener("click", () => {
-        if (!hullScenario) rollScenario();
-        const guess = Number(hullGuessInput?.value || 3500);
-        const diff = Math.abs(guess - hullScenario.cost);
-        const reward = diff <= 500 ? 60 : diff <= 1500 ? 35 : 15;
-        const fb = document.getElementById("hull-feedback");
-        if (fb) {
-          fb.textContent = `AI Cost: $${hullScenario.cost.toLocaleString()} (Off by $${diff.toLocaleString()}) • +${reward} Bay Cred!`;
-        }
-        awardPoints(reward, `Hull estimate +${reward} pts!`);
-      });
-      rollScenario();
 
       // Grand Codex Mystery Present Drop (24 knowledge gifts)
       const CODEX_GIFTS = [
@@ -1937,7 +2178,8 @@
       const GARAGE_PROCESS = {
         bumper: {
           title: "Front Bumper & Radar Fascia",
-          meta: "Est. Repair: 5.5 hrs • Tolerance ±1.5 mm",
+          hours: 5.5,
+          tol: "±1.5 mm",
           summary: "Absorbs low-speed impacts, protects condenser airflow, and anchors front radar/camera brackets.",
           tx: -165,
           ty: -12,
@@ -1950,7 +2192,8 @@
         },
         hood: {
           title: "Hood & Upper Frame Rails",
-          meta: "Est. Repair: 11.0 hrs • Tolerance ±2.0 mm",
+          hours: 11.0,
+          tol: "±2.0 mm",
           summary: "Controls crumple folding and maintains latch striker geometry under frontal load.",
           tx: -95,
           ty: 18,
@@ -1963,7 +2206,8 @@
         },
         door: {
           title: "Side Door Skin & Intrusion Beam",
-          meta: "Est. Repair: 8.5 hrs • Tolerance ±1.0 mm",
+          hours: 8.5,
+          tol: "±1.0 mm",
           summary: "Deflects side impacts away from occupants and seals cabin acoustics & weatherstripping.",
           tx: 25,
           ty: -8,
@@ -1976,7 +2220,8 @@
         },
         quarter: {
           title: "Quarter Panel & C-Pillar Seam",
-          meta: "Est. Repair: 15.0 hrs • Tolerance ±1.5 mm",
+          hours: 15.0,
+          tol: "±1.5 mm",
           summary: "Structural outer shell tied to roof bows and wheelhouse—requires OEM sectioning discipline.",
           tx: 135,
           ty: 6,
@@ -1989,7 +2234,8 @@
         },
         rear: {
           title: "Rear Diffuser, Crash Bar & Exhaust",
-          meta: "Est. Repair: 6.0 hrs • Tolerance ±2.0 mm",
+          hours: 6.0,
+          tol: "±2.0 mm",
           summary: "Manages underbody airflow, rear impact bar energy, and parking/backup sensor cones.",
           tx: 225,
           ty: -12,
@@ -2028,12 +2274,13 @@
         document.querySelectorAll(".zoom-part-btn").forEach((b) => {
           b.className = `btn ${b.dataset.zone === key ? "btn-gold" : "btn-ghost"} zoom-part-btn`;
         });
+        const effHours = (data.hours * (1 - getTimeSaved() / 100)).toFixed(1);
         const titleEl = document.getElementById("zoom-part-title");
         const metaEl = document.getElementById("zoom-part-time");
         const sumEl = document.getElementById("zoom-part-summary");
         const stepsEl = document.getElementById("zoom-process-steps");
         if (titleEl) titleEl.textContent = data.title;
-        if (metaEl) metaEl.textContent = data.meta;
+        if (metaEl) metaEl.textContent = `Est. Repair: ${effHours} hrs • Tolerance ${data.tol}`;
         if (sumEl) sumEl.textContent = data.summary;
         if (stepsEl) {
           stepsEl.innerHTML = "";
@@ -2083,7 +2330,7 @@
       selectZoomZone("bumper", 1.0);
 
       document.getElementById("demo-cred-btn")?.addEventListener("click", () => {
-        awardPoints(50, "+50 Bay Cred added!");
+        awardPoints(50, "+50 Bay Cred added!", "", true);
       });
 
       // Menu & guard
@@ -2134,6 +2381,7 @@
       });
 
       updateCredUI();
+      renderHangarState();
     })();
   </script>
 </body>
