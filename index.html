@@ -1,23 +1,352 @@
-<!-- ... existing code ... -->
-    /* Pinned Car Posters Strip */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prestige Collision — Runnable Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09080c;
+      --surface: #121017;
+      --surface-2: #191620;
+      --ink: #f5f2ea;
+      --muted: #b4aec0;
+      --gold: #d4af37;
+      --gold-bright: #f5d77f;
+      --accent: #d4af37;
+      --border: rgba(245, 215, 127, 0.24);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1b1610 0%, var(--bg) 52%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .container {
+      width: min(1140px, 92vw);
+      margin: 0 auto;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(12px);
+      background: rgba(9, 8, 12, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand span {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .nav-links {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.86rem;
+      opacity: 0.85;
+    }
+    .nav-links a:hover { color: var(--gold-bright); opacity: 1; }
+    .nav-actions { display: flex; gap: 0.5rem; align-items: center; }
+    .btn {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.52rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .btn-ghost { background: transparent; color: var(--ink); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #161207;
+      border-color: transparent;
+    }
+    .menu-toggle { display: none; }
+    @media (max-width: 820px) {
+      .nav-links { display: none; width: 100%; }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-flex; }
+    }
+    .preview-guard {
+      display: none;
+      margin: 0.5rem auto 0.75rem;
+      width: min(1140px, 92vw);
+      padding: 0.65rem 1rem;
+      border-radius: 12px;
+      background: rgba(24, 21, 14, 0.96);
+      border: 1px solid rgba(245, 215, 127, 0.45);
+      color: var(--gold-bright);
+      font-size: 0.84rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .preview-guard.show { display: flex; }
+
+    .hero { padding: 2.6rem 0 2rem; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .pill i { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); display: inline-block; }
+    h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); margin: 0.75rem 0 0.5rem; line-height: 1.06; }
+    .gold-text { color: var(--accent); }
+    .lead { color: var(--muted); max-width: 58ch; line-height: 1.55; }
+
+    .telemetry-card, .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.15rem;
+      margin-top: 1.1rem;
+    }
+    .telemetry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+    .spec-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+    .accent-toggle { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+    .accent-toggle button {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .accent-toggle button[aria-pressed="true"] {
+      background: var(--accent);
+      color: #141006;
+    }
+    .angle-tabs { display: flex; gap: 0.45rem; margin-bottom: 0.8rem; flex-wrap: wrap; }
+    .part-btn {
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .part-btn:hover { transform: scale(1.04); filter: brightness(1.15); }
+    .dossier-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.95rem;
+    }
+    .dossier-meta {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--gold-bright);
+      margin-top: 0.5rem;
+    }
+    .garage-zoom-stage {
+      position: relative;
+      height: 250px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 50% 15%, rgba(245, 215, 127, 0.14), transparent 55%),
+        repeating-linear-gradient(90deg, rgba(245, 215, 127, 0.05) 0 1px, transparent 1px 44px),
+        repeating-linear-gradient(0deg, rgba(245, 215, 127, 0.05) 0 1px, transparent 1px 44px),
+        #0d0c12;
+      margin-bottom: 0.9rem;
+      cursor: grab;
+      touch-action: none;
+    }
+    .garage-zoom-stage:active { cursor: grabbing; }
+    .garage-zoom-canvas {
+      width: 100%;
+      height: 100%;
+      transform-origin: center center;
+      transition: transform 0.22s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .process-steps {
+      margin: 0.65rem 0 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.35rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    section.block { padding: 3.1rem 0; }
+    .panel { padding: 1.4rem; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .section-head h2 { margin: 0; font-size: 1.55rem; }
+    .badge {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border);
+      color: var(--gold-bright);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+
     .poster-wall {
-      margin-top: 1.25rem;
+      margin-top: 1.45rem;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.9rem;
+      gap: 1.05rem;
     }
     .poster-frame {
       background: var(--surface);
       border: 1px solid rgba(245, 215, 127, 0.35);
       border-radius: 14px;
-      padding: 0.75rem;
+      padding: 0.95rem;
       display: grid;
       gap: 0.45rem;
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--gold-bright);
     }
+    .sling-track {
+      position: relative;
+      height: 150px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(245, 215, 127, 0.08), rgba(14, 13, 18, 0.96));
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin: 0.75rem 0 0.9rem;
+      touch-action: none;
+      user-select: none;
+    }
+    .sling-wall {
+      position: absolute;
+      right: 22px;
+      top: 18px;
+      bottom: 18px;
+      width: 14px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(180deg, #f5d77f 0 10px, #2b2310 10px 20px);
+    }
+    .sling-car {
+      position: absolute;
+      left: 160px;
+      top: 52px;
+      width: 96px;
+      height: 44px;
+      cursor: grab;
+      transition: transform 0.08s linear;
+    }
+    .sling-car:active { cursor: grabbing; }
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.45rem 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    .wp-fab.cheer { animation: wpBounce 0.55s ease; }
+    @keyframes wpBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+    .wp-popover {
+      display: none;
+      width: 280px;
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 0.9rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+    }
+    .wp-popover.open { display: block; }
+    .wp-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin: 0.5rem 0;
+    }
+    .wp-bar > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      transition: width 0.35s ease;
+    }
+    .wp-list { list-style: none; padding: 0; margin: 0.5rem 0; font-size: 0.78rem; display: grid; gap: 0.3rem; }
+    .wp-list li.done { color: var(--gold-bright); }
+
+    /* Surfing Companions */
     .surf-companions {
       position: fixed;
       left: 16px;
@@ -40,46 +369,96 @@
       justify-content: center;
       animation: avatarFloat 3.4s ease-in-out infinite;
     }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.15rem;
-    }
-    .service-card .tag {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold-bright);
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid rgba(245, 215, 127, 0.3);
-      padding: 0.18rem 0.55rem;
-      border-radius: 999px;
-      margin-bottom: 0.55rem;
-    }
-    .nudge-group {
+    .char-row {
       display: flex;
-      gap: 0.5rem;
-    }
-    /* Preview fallback banner when embedded iframe or layout glitches */
-    .preview-guard {
-      display: none;
-      margin: 0.75rem auto 0;
-      max-width: 1120px;
-      padding: 0.65rem 1rem;
-      border-radius: 12px;
-      background: rgba(24, 21, 14, 0.96);
-      border: 1px solid rgba(245, 215, 127, 0.45);
-      color: var(--gold-bright);
-      font-size: 0.85rem;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
+      gap: 1rem;
       flex-wrap: wrap;
     }
-    .preview-guard.show {
-      display: flex;
+    .char-portrait {
+      width: 84px;
+      height: 84px;
+      flex: 0 0 auto;
+      border-radius: 18px;
+      background: radial-gradient(circle at top, rgba(245, 215, 127, 0.2), rgba(14, 13, 18, 0.96));
+      border: 1px solid rgba(245, 215, 127, 0.45);
+      padding: 6px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+    @keyframes avatarFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Flyby Overlay */
+    .flyby-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      pointer-events: none;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.14), transparent 65%);
+    }
+    .flyby-overlay.active { display: flex; }
+    .flyby-banner {
+      position: absolute;
+      top: 18%;
+      background: rgba(14, 12, 8, 0.92);
+      border: 1px solid var(--gold-bright);
+      color: var(--gold-bright);
+      padding: 0.65rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .flyby-car {
+      width: 340px;
+      animation: flyAcross 2.3s cubic-bezier(0.2, 0.85, 0.25, 1) forwards;
+    }
+    @keyframes flyAcross {
+      0% { transform: translateX(-110vw) skewX(-6deg); }
+      100% { transform: translateX(110vw) skewX(-6deg); }
+    }
+
+    .pts-toast {
+      position: fixed;
+      right: 24px;
+      bottom: 84px;
+      z-index: 110;
+      background: var(--gold-bright);
+      color: #141006;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      animation: toastUp 1.05s ease forwards;
+      pointer-events: none;
+    }
+    @keyframes toastUp {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-26px); }
+    }
+    .effect-embers body::after { content: ""; }
+    body.effect-embers::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      background: radial-gradient(circle at 20% 80%, rgba(245, 215, 127, 0.14), transparent 40%),
+                  radial-gradient(circle at 80% 30%, rgba(212, 175, 55, 0.12), transparent 45%);
+    }
+    body.effect-grid::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      background-image: linear-gradient(rgba(245, 215, 127, 0.06) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(245, 215, 127, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
     }
   </style>
 </head>
@@ -89,16 +468,16 @@
       <a class="brand" href="#top">Prestige Collision<span>Auto Body &bull; Paint &bull; ADAS</span></a>
       <nav class="nav-links" id="nav-links" aria-label="Primary">
         <a href="#bay">Bay</a>
+        <a href="#garage-zoom">Zoom Bay</a>
         <a href="#theorems">Theorems</a>
         <a href="#library">Codex</a>
         <a href="#hangar">Hangar</a>
         <a href="#arcade">Arcade</a>
-        <a href="#services">Services</a>
-        <a href="#process">Process</a>
-        <a href="#faq">FAQ</a>
+        <a href="#diagnostics">Diagnostics</a>
+        <a href="#adventure">Kira Quest</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn-ghost" href="#estimate">Estimate</a>
+        <button type="button" class="btn btn-ghost" id="demo-cred-btn">+50 Bay Cred</button>
         <button type="button" class="btn btn-gold menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
       </div>
     </div>
@@ -112,12 +491,12 @@
   </header>
 
   <main id="top">
-    <section class="hero">
+    <section class="hero" id="bay">
       <div class="container hero-grid">
         <div>
           <span class="pill"><i></i> OEM-Standard Collision Bay</span>
           <h1>Precision <span class="gold-text">Collision &amp; Hull</span> Craft</h1>
-          <p class="lead">Laser-verified structural alignment, spectrophotometer color matching, and interactive shop telemetry—click any part of the car to inspect.</p>
+          <p class="lead">Laser-verified structural alignment, spectrophotometer color matching, and interactive shop telemetry—click any part of the car to inspect its year, owner, and physics.</p>
 
           <div class="telemetry-card">
             <div class="telemetry-top">
@@ -130,176 +509,1588 @@
               </div>
             </div>
 
+            <div class="angle-tabs" role="group" aria-label="Car angle">
+              <button type="button" class="btn btn-ghost angle-btn" data-angle="side">Side Profile</button>
+              <button type="button" class="btn btn-ghost angle-btn" data-angle="front">Front 3/4</button>
+              <button type="button" class="btn btn-ghost angle-btn" data-angle="rear">Rear 3/4</button>
+            </div>
+
             <div class="chassis-wrap" id="chassis-trigger" aria-label="Detailed interactive car inspector">
-<!-- ... existing code ... -->
-        const triggerFlyby = (rankName, carType = "lambo") => {
-          if (!flybyOverlay || !flybyBanner || !flybyBody) return;
-          const label = carType === "porsche" ? "Porsche 911" : "Lambo";
-          flybyBanner.textContent = `${rankName} Unlocked! • ${label} Flyby`;
-          if (carType === "porsche") {
-            flybyBody.setAttribute(
-              "d",
-              "M38 66 L54 46 L98 40 C134 16, 198 14, 238 38 L286 46 L302 58 L302 68 L266 68 A22 22 0 0 0 222 68 L122 68 A22 22 0 0 0 78 68 Z"
-            );
-          } else {
-            flybyBody.setAttribute(
-              "d",
-              "M36 66 L52 44 L108 38 L158 18 L224 22 L274 44 L302 54 L304 68 L266 68 A22 22 0 0 0 222 68 L122 68 A22 22 0 0 0 78 68 Z"
-            );
-          }
-          flybyOverlay.classList.remove("active");
-          void flybyOverlay.offsetWidth;
-          flybyOverlay.classList.add("active");
-          clearTimeout(flybyTimer);
-          flybyTimer = setTimeout(() => flybyOverlay.classList.remove("active"), 2500);
-        };
+              <svg viewBox="0 0 640 220" width="100%" role="img" aria-label="Interactive car chassis">
+                <path id="hero-car-body" d="M52 146 L94 114 L208 106 L296 62 L448 66 L546 108 L596 126 L598 156 L532 156 A36 36 0 0 0 460 156 L220 156 A36 36 0 0 0 148 156 Z"
+                      fill="rgba(212,175,55,0.16)" stroke="#f5d77f" stroke-width="2.5" />
+                <rect class="part-btn" data-part="hood" x="458" y="96" width="112" height="28" rx="8" fill="rgba(245,215,127,0.28)" stroke="#f5d77f" />
+                <text x="514" y="114" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Hood &amp; Hull</text>
 
-        const getRankIndex = (pts) => {
-          let idx = 0;
-          for (let i = 0; i < RANKS.length; i++) {
-            if (pts >= RANKS[i].min) idx = i;
-          }
-          return idx;
-        };
+                <rect class="part-btn" data-part="glass" x="304" y="72" width="136" height="32" rx="8" fill="rgba(120,210,255,0.24)" stroke="#9be2ff" />
+                <text x="372" y="92" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">ADAS Glass</text>
 
-        const showBubble = (msg) => {
-          if (!bubble) return;
-          bubble.textContent = msg;
-          bubble.classList.add("show");
-          clearTimeout(bubbleTimer);
-          bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 2200);
-        };
+                <rect class="part-btn" data-part="door" x="252" y="114" width="150" height="32" rx="8" fill="rgba(212,175,55,0.24)" stroke="#f5d77f" />
+                <text x="327" y="134" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Door Beam</text>
 
-        const spawnToast = (amount, x, y) => {
-          const el = document.createElement("div");
-          el.className = "pts-toast";
-          el.textContent = `+${amount} pts`;
-          if (typeof x === "number" && typeof y === "number") {
-            el.style.left = `${Math.min(window.innerWidth - 90, Math.max(16, x))}px`;
-            el.style.top = `${Math.max(24, y - 28)}px`;
-            el.style.right = "auto";
-          }
-          document.body.appendChild(el);
-          setTimeout(() => el.remove(), 1100);
-        };
+                <rect class="part-btn" data-part="wheel" x="158" y="130" width="56" height="56" rx="28" fill="#181820" stroke="#f5d77f" stroke-width="3" />
+                <circle class="part-btn" data-part="wheel" cx="496" cy="158" r="28" fill="#181820" stroke="#f5d77f" stroke-width="3" />
 
-        const updateCredUI = () => {
-          const idx = getRankIndex(bayCred);
-          const current = RANKS[idx];
-          const next = RANKS[idx + 1];
-          const pct = next
-            ? Math.max(0, Math.min(100, ((bayCred - current.min) / (next.min - current.min)) * 100))
-            : 100;
-          if (ptsPill) ptsPill.textContent = `${bayCred} pts`;
-          if (rankMini) rankMini.textContent = current.name;
-          if (wpPts) wpPts.textContent = `${bayCred} pts`;
-          if (wpRank) wpRank.textContent = current.name;
-          if (wpBarFill) wpBarFill.style.width = `${pct}%`;
+                <rect class="part-btn" data-part="rear" x="62" y="118" width="90" height="28" rx="8" fill="rgba(255,110,110,0.25)" stroke="#ff9a9a" />
+                <text x="107" y="136" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Diffuser</text>
+              </svg>
+            </div>
 
-          document.querySelectorAll("#wp-list li").forEach((li) => {
-            li.classList.toggle("done", doneTasks.has(li.dataset.task));
-          });
-          const hangarBadge = document.getElementById("hangar-cred-badge");
-          if (hangarBadge) hangarBadge.textContent = `${bayCred} Bay Cred`;
-        };
+            <div class="dossier-box" id="part-dossier">
+              <strong id="dossier-title">Hood &amp; Crumple Hull</strong>
+              <p id="dossier-desc" style="margin:0.35rem 0 0;color:var(--muted);font-size:0.9rem;">
+                Multi-layer aluminum &amp; boron steel energy absorber engineered to dissipate kinetic impact before cabin rails.
+              </p>
+              <div class="dossier-meta">
+                <span id="dossier-year">Year: 2025</span>
+                <span id="dossier-owner">Owner: Archivist Vance Bay #01</span>
+                <span id="dossier-angle">Angle: Side Profile</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        const awardPoints = (amount, label = "Cred earned!", taskKey = "", x, y) => {
-          const pts = Math.max(0, Math.round(Number(amount) || 0));
-          if (!pts) return;
-          const prevRankIdx = getRankIndex(bayCred);
-          bayCred += pts;
-          localStorage.setItem("pc_bay_cred", String(bayCred));
-          if (taskKey) {
-            doneTasks.add(taskKey);
-            localStorage.setItem("pc_done_tasks", JSON.stringify([...doneTasks]));
-          }
-          updateCredUI();
-          spawnToast(pts, x, y);
-          showBubble(label);
-          if (fab) {
-            fab.classList.remove("cheer");
-            void fab.offsetWidth;
-            fab.classList.add("cheer");
-          }
-          const newRankIdx = getRankIndex(bayCred);
-          if (newRankIdx > prevRankIdx) {
-            const rankObj = RANKS[newRankIdx];
-            triggerFlyby(rankObj.name, rankObj.car);
-          }
-          window.dispatchEvent(new Event("baycred:updated"));
-        };
+        <aside class="panel" id="theorems">
+          <div class="section-head">
+            <h2>Aethelgard Theorems</h2>
+            <span class="badge" id="theorem-badge">Theorem 1 / 12 • +25 Cred</span>
+          </div>
+          <p style="color:var(--muted);font-size:0.9rem;margin-top:0;">
+            Collision math derived from hull stiffness, crush depth, cost equilibrium, and torque symmetry.
+          </p>
+          <div class="dossier-box" style="margin-bottom:0.65rem;">
+            <strong id="theorem-title">Theorem I — Aethelgard Crush Law</strong>
+            <p id="theorem-formula" style="margin:0.3rem 0 0;color:var(--gold-bright);font-size:0.88rem;font-weight:700;">KE = ½mv² &nbsp;|&nbsp; D ≈ (KE / k)<sup>0.5</sup></p>
+            <p id="theorem-proof" style="margin:0.35rem 0 0;color:var(--muted);font-size:0.84rem;">
+              Work done by a crumple zone equals kinetic energy dissipated; higher stiffness k reduces crush depth D for a fixed impact.
+            </p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+            <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost" id="theorem-prev-btn">← Prev</button>
+              <button type="button" class="btn btn-ghost" id="theorem-next-btn">Next →</button>
+              <button type="button" class="btn btn-ghost" id="theorem-rand-btn">Random</button>
+            </div>
+            <small id="theorem-mastered" style="color:var(--gold-bright);">Mastered: 0 / 12</small>
+          </div>
+          <button type="button" class="btn btn-gold" id="theorem-quiz-btn" style="width:100%;justify-content:center;">Verify Theorem (+25 pts)</button>
+        </aside>
+      </div>
+    </section>
 
-        const lastThrottle = new Map();
-        const addPointsThrottled = (key, amount, waitMs = 1100, x, y) => {
-          const now = Date.now();
-          const prev = lastThrottle.get(key) || 0;
-          if (now - prev < waitMs) return;
-          lastThrottle.set(key, now);
-          awardPoints(amount, "Tuning cred!", "", x, y);
-        };
+    <section class="block" id="library">
+      <div class="container">
+        <div class="section-head">
+          <h2>Grand Codex &amp; Hooded Archivist</h2>
+          <span class="badge">Black &amp; Gold Robe</span>
+        </div>
+        <div class="panel">
+          <div class="char-row">
+            <svg class="char-portrait" viewBox="0 0 112 112" role="img" aria-label="Hooded Archivist Vance figure">
+              <defs>
+                <linearGradient id="vanceRobeGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#221e2b" />
+                  <stop offset="100%" stop-color="#0b0a0f" />
+                </linearGradient>
+                <radialGradient id="vanceVoidGrad" cx="50%" cy="55%" r="55%">
+                  <stop offset="0%" stop-color="#050407" />
+                  <stop offset="100%" stop-color="#17131f" />
+                </radialGradient>
+              </defs>
+              <circle cx="56" cy="56" r="50" fill="rgba(212,175,55,0.08)" stroke="rgba(245,215,127,0.28)" stroke-width="1.5" />
+              <!-- Cloak shoulders & mantle -->
+              <path d="M18 106 C22 76, 36 62, 56 62 C76 62, 90 76, 94 106 Z" fill="url(#vanceRobeGrad)" stroke="#f5d77f" stroke-width="2.2" />
+              <path d="M36 68 L56 96 L76 68" fill="none" stroke="#f5d77f" stroke-width="2.2" />
+              <!-- Pointed hood silhouette -->
+              <path d="M56 10 C32 16, 22 40, 25 68 C34 74, 45 76, 56 76 C67 76, 78 74, 87 68 C90 40, 80 16, 56 10 Z" fill="url(#vanceRobeGrad)" stroke="#f5d77f" stroke-width="2.4" />
+              <!-- Shadowed hood interior -->
+              <path d="M34 56 C36 33, 76 33, 78 56 C74 68, 66 72, 56 72 C46 72, 38 68, 34 56 Z" fill="url(#vanceVoidGrad)" />
+              <!-- Glowing eyes only -->
+              <ellipse cx="47" cy="52" rx="4.2" ry="1.8" fill="#f5d77f" />
+              <ellipse cx="65" cy="52" rx="4.2" ry="1.8" fill="#f5d77f" />
+              <circle cx="47" cy="52" r="1.1" fill="#fff6cc" />
+              <circle cx="65" cy="52" r="1.1" fill="#fff6cc" />
+              <!-- Gold codex sigil on chest -->
+              <polygon points="56,79 62,86 56,93 50,86" fill="none" stroke="#f5d77f" stroke-width="1.8" />
+            </svg>
+            <div style="flex:1;min-width:220px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-ghost" id="kira-prev-btn">← Prev Quest</button>
+                  <button type="button" class="btn btn-ghost" id="kira-next-btn">Next Quest →</button>
+                  <button type="button" class="btn btn-ghost" id="kira-rand-btn">Random</button>
+                </div>
+                <small id="kira-cleared-count" style="color:var(--gold-bright);">Cleared: 0 / 24</small>
+              </div>
+              <p id="kira-prompt" style="margin:0 0 0.65rem;color:var(--muted);">
+                <strong>Kira:</strong> "Before we weld the Aethelgard rail, tell me what happens when we double impact speed in KE = ½mv²."
+              </p>
+              <div id="kira-opts" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                <button type="button" class="btn btn-gold kira-ans" data-ok="1">Kinetic energy quadruples (4×)</button>
+                <button type="button" class="btn btn-ghost kira-ans" data-ok="0">It stays the same</button>
+                <button type="button" class="btn btn-ghost kira-ans" data-ok="0">It halves</button>
+              </div>
+              <small id="kira-feedback" style="display:block;margin-top:0.55rem;color:var(--gold-bright);"></small>
+            </div>
+          </div>
 
-        const addCred = (amount, label = "", anchorEl = null) => {
-          let x, y;
-          if (anchorEl && typeof anchorEl.getBoundingClientRect === "function") {
-            const r = anchorEl.getBoundingClientRect();
-            x = r.left + r.width / 2;
-            y = r.top + r.height / 2;
-          }
-          awardPoints(amount, label || `+${amount} Bay Cred!`, "", x, y);
-        };
+          <hr style="border:0;border-top:1px solid var(--border);margin:1.25rem 0;" />
 
-        const addPoints = (amount, x, y) => awardPoints(amount, `+${amount} pts!`, "", x, y);
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+            <div>
+              <strong>Archivist's Mystery Present Drop</strong>
+              <p style="margin:0.2rem 0 0;color:var(--muted);font-size:0.86rem;">Click the present to unwrap collision lore, OEM tolerances, and Bay Cred.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+              <small id="codex-gift-count" style="color:var(--gold-bright);font-weight:700;">Opened: 0 / 24</small>
+              <button type="button" class="btn btn-gold" id="codex-gift-btn">🎁 Open Random Present (+20 Cred)</button>
+            </div>
+          </div>
+          <div class="dossier-box" id="codex-gift-box" style="margin-bottom:1.15rem;">
+            <strong id="codex-gift-title">Present #00 • Locked Gift</strong>
+            <p id="codex-gift-text" style="margin:0.35rem 0 0;color:var(--muted);font-size:0.88rem;">
+              Tap "Open Random Present" to reveal a random shop secret from Archivist Vance.
+            </p>
+          </div>
 
-        window.addBayCred = awardPoints;
-        window.addCred = addCred;
-        window.addPoints = addPoints;
-        window.addPointsThrottled = addPointsThrottled;
+          <div>
+            <strong>Car Industry Fields &amp; Where to Find Parts</strong>
+            <div class="angle-tabs" style="margin-top:0.55rem;" role="group" aria-label="Car industry field selector">
+              <button type="button" class="btn btn-gold field-btn" data-field="collision">Collision &amp; Frame</button>
+              <button type="button" class="btn btn-ghost field-btn" data-field="paint">Paint &amp; Refinish</button>
+              <button type="button" class="btn btn-ghost field-btn" data-field="adas">ADAS &amp; Sensors</button>
+              <button type="button" class="btn btn-ghost field-btn" data-field="ev">EV &amp; HV Safety</button>
+              <button type="button" class="btn btn-ghost field-btn" data-field="chassis">Wheels &amp; Alignment</button>
+              <button type="button" class="btn btn-ghost field-btn" data-field="parts">Parts Sites</button>
+            </div>
+            <div class="dossier-box">
+              <strong id="field-title">Collision, Unibody &amp; Structural Frame</strong>
+              <p id="field-summary" style="margin:0.35rem 0 0.65rem;color:var(--muted);font-size:0.88rem;"></p>
+              <div id="field-sites" style="display:flex;gap:0.5rem;flex-wrap:wrap;"></div>
+              <small id="field-pro-tip" style="display:block;margin-top:0.65rem;color:var(--gold-bright);"></small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        // Guard against embedded preview glitches / caught runtime errors
-        const guardEl = document.getElementById("preview-guard");
-        const guardMsg = document.getElementById("preview-guard-msg");
-        const showGuard = (msg) => {
-          if (!guardEl) return;
-          if (guardMsg && msg) guardMsg.textContent = msg;
-          guardEl.classList.add("show");
-        };
-        window.addEventListener("error", (ev) => {
-          showGuard(`Preview hiccup caught: ${ev.message || "script error"}. Use Reset View or Copy HTML.`);
+    <section class="block" id="hangar">
+      <div class="container">
+        <div class="section-head">
+          <h2>Bay Cred Hangar Shop</h2>
+          <span class="badge" id="hangar-cred-badge">0 Bay Cred</span>
+        </div>
+        <div class="grid-3">
+          <div class="panel">
+            <strong>Bay Posters</strong>
+            <p style="color:var(--muted);font-size:0.86rem;">Pin framed blueprints and gold-spec prints to your wall.</p>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold unlock-btn" data-poster="Aethelgard Blueprint" data-cost="40">Blueprint (40)</button>
+              <button type="button" class="btn btn-ghost unlock-btn" data-poster="Gold Spec Poster" data-cost="60">Gold Spec (60)</button>
+            </div>
+          </div>
+          <div class="panel">
+            <strong>Surfing Companions</strong>
+            <p style="color:var(--muted);font-size:0.86rem;">Unlock floating bay buddies that surf in the bottom-left corner.</p>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold companion-btn" data-companion="kira" data-cost="55">Mini Kira (55)</button>
+              <button type="button" class="btn btn-ghost companion-btn" data-companion="wisp" data-cost="55">Codex Wisp (55)</button>
+            </div>
+          </div>
+          <div class="panel">
+            <strong>Bay Atmosphere</strong>
+            <p style="color:var(--muted);font-size:0.86rem;">Toggle forge embers or cyber grid overlays across the bay.</p>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost" id="toggle-embers-btn">Forge Embers</button>
+              <button type="button" class="btn btn-ghost" id="toggle-grid-btn">Cyber Grid</button>
+            </div>
+          </div>
+        </div>
+        <div class="poster-wall" id="poster-wall"></div>
+      </div>
+    </section>
+
+    <section class="block" id="garage-zoom">
+      <div class="container">
+        <div class="section-head">
+          <h2>Garage Zoom &amp; Collision Repair Process</h2>
+          <span class="badge" id="zoom-level-badge">Zoom: 1.0×</span>
+        </div>
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+            <div class="angle-tabs" style="margin:0;" role="group" aria-label="Zoom into car part">
+              <button type="button" class="btn btn-gold zoom-part-btn" data-zone="bumper">Zoom Bumper</button>
+              <button type="button" class="btn btn-ghost zoom-part-btn" data-zone="hood">Zoom Hood &amp; Rail</button>
+              <button type="button" class="btn btn-ghost zoom-part-btn" data-zone="door">Zoom Door</button>
+              <button type="button" class="btn btn-ghost zoom-part-btn" data-zone="quarter">Zoom Quarter</button>
+              <button type="button" class="btn btn-ghost zoom-part-btn" data-zone="rear">Zoom Rear</button>
+            </div>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost" id="zoom-in-btn">Zoom +</button>
+              <button type="button" class="btn btn-ghost" id="zoom-out-btn">Zoom -</button>
+              <button type="button" class="btn btn-ghost" id="zoom-reset-btn">Reset Bay</button>
+            </div>
+          </div>
+
+          <div class="garage-zoom-stage" id="garage-zoom-stage">
+            <div class="garage-zoom-canvas" id="garage-zoom-canvas">
+              <svg viewBox="0 0 760 250" width="100%" height="230" role="img" aria-label="Garage bay car cutaway">
+                <rect x="20" y="206" width="720" height="12" rx="4" fill="#26221a" stroke="rgba(245,215,127,0.35)" />
+                <path id="zoom-car-body" d="M84 166 L128 124 L246 112 L344 64 L512 68 L614 114 L676 136 L678 176 L602 176 A42 42 0 0 0 518 176 L256 176 A42 42 0 0 0 172 176 Z"
+                      fill="rgba(212,175,55,0.14)" stroke="#f5d77f" stroke-width="2.5" />
+                <g class="zoom-hotspot" data-zone="rear" style="cursor:pointer;">
+                  <rect x="74" y="128" width="96" height="44" rx="10" fill="rgba(255,120,120,0.22)" stroke="#ff9a9a" />
+                  <text x="122" y="154" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Rear</text>
+                </g>
+                <g class="zoom-hotspot" data-zone="quarter" style="cursor:pointer;">
+                  <rect x="184" y="96" width="118" height="48" rx="10" fill="rgba(245,215,127,0.22)" stroke="#f5d77f" />
+                  <text x="243" y="124" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Quarter</text>
+                </g>
+                <g class="zoom-hotspot" data-zone="door" style="cursor:pointer;">
+                  <rect x="314" y="114" width="150" height="52" rx="10" fill="rgba(245,215,127,0.26)" stroke="#f5d77f" />
+                  <text x="389" y="144" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Door &amp; Beam</text>
+                </g>
+                <g class="zoom-hotspot" data-zone="hood" style="cursor:pointer;">
+                  <rect x="476" y="76" width="128" height="44" rx="10" fill="rgba(120,210,255,0.22)" stroke="#9be2ff" />
+                  <text x="540" y="102" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Hood &amp; Rail</text>
+                </g>
+                <g class="zoom-hotspot" data-zone="bumper" style="cursor:pointer;">
+                  <rect x="598" y="126" width="88" height="46" rx="10" fill="rgba(245,215,127,0.3)" stroke="#f5d77f" />
+                  <text x="642" y="153" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Bumper</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="dossier-box" id="zoom-process-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <strong id="zoom-part-title">Front Bumper &amp; Radar Fascia</strong>
+              <span class="badge" id="zoom-part-time">Est. Repair: 5.5 hrs • Tolerance ±1.5 mm</span>
+            </div>
+            <p id="zoom-part-summary" style="margin:0.4rem 0 0;color:var(--muted);font-size:0.9rem;">
+              Absorbs low-speed parking impacts, shields cooling ducts, and houses millimeter-wave radar brackets.
+            </p>
+            <ol class="process-steps" id="zoom-process-steps"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="arcade">
+      <div class="container">
+        <div class="section-head">
+          <h2>Garage Arcade — Crash Test Sling</h2>
+          <span class="badge" id="sling-score-badge">Best Launch: 0 pts</span>
+        </div>
+        <div class="panel">
+          <p style="margin:0;color:var(--muted);font-size:0.9rem;">
+            Drag (or click <strong>Pull &amp; Launch</strong>) to pull the car back against the spring, then release to send it into the crash barrier for Bay Cred.
+          </p>
+          <div class="sling-track" id="sling-track">
+            <div class="sling-wall" aria-hidden="true"></div>
+            <svg class="sling-car" id="sling-car" viewBox="0 0 120 54" role="img" aria-label="Pull-back test car">
+              <path id="sling-car-body" d="M12 38 L22 22 L54 18 L76 8 L102 18 L112 34 L112 42 L94 42 A11 11 0 0 0 72 42 L44 42 A11 11 0 0 0 22 42 Z"
+                    fill="#f5d77f" stroke="#141006" stroke-width="2.5" />
+              <circle cx="33" cy="42" r="9" fill="#181820" stroke="#f5d77f" stroke-width="2.5" />
+              <circle cx="83" cy="42" r="9" fill="#181820" stroke="#f5d77f" stroke-width="2.5" />
+            </svg>
+          </div>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn btn-gold" id="sling-launch-btn">Pull &amp; Launch</button>
+            <button type="button" class="btn btn-ghost" id="sling-reset-btn">Reset Car</button>
+            <small id="sling-status" style="color:var(--gold-bright);">Pull distance: 0%</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="diagnostics">
+      <div class="container">
+        <div class="section-head">
+          <h2>Shop Diagnostic Lab</h2>
+          <span class="badge">Lug Torque &amp; Riddles</span>
+        </div>
+        <div class="grid-3">
+          <div class="panel">
+            <strong>Star-Pattern Lug Torque</strong>
+            <p style="color:var(--muted);font-size:0.86rem;">Tighten studs in order: 1 → 3 → 5 → 2 → 4.</p>
+            <div style="display:flex;justify-content:center;margin:0.45rem 0 0.65rem;" id="lug-pad">
+              <svg viewBox="0 0 220 220" width="196" height="196" role="group" aria-label="Interactive 5-stud star lug torque wheel">
+                <circle cx="110" cy="110" r="96" fill="#131218" stroke="rgba(245,215,127,0.45)" stroke-width="3" />
+                <circle cx="110" cy="110" r="74" fill="none" stroke="rgba(245,215,127,0.18)" stroke-width="1.5" stroke-dasharray="5 5" />
+                <circle cx="110" cy="110" r="34" fill="#1e1b26" stroke="#f5d77f" stroke-width="2.2" />
+                <polygon points="110,36 155,166 45,86 175,86 65,166" fill="none" stroke="rgba(245,215,127,0.32)" stroke-width="1.6" stroke-linejoin="round" />
+
+                <g class="lug-btn" data-lug="1" style="cursor:pointer;">
+                  <circle cx="110" cy="36" r="19" fill="#1a1712" stroke="#f5d77f" stroke-width="2.4" />
+                  <text x="110" y="41" text-anchor="middle" fill="#f5d77f" font-size="13" font-weight="800">1</text>
+                </g>
+                <g class="lug-btn" data-lug="2" style="cursor:pointer;">
+                  <circle cx="180" cy="87" r="19" fill="#1a1712" stroke="#f5d77f" stroke-width="2.4" />
+                  <text x="180" y="92" text-anchor="middle" fill="#f5d77f" font-size="13" font-weight="800">2</text>
+                </g>
+                <g class="lug-btn" data-lug="3" style="cursor:pointer;">
+                  <circle cx="153" cy="170" r="19" fill="#1a1712" stroke="#f5d77f" stroke-width="2.4" />
+                  <text x="153" y="175" text-anchor="middle" fill="#f5d77f" font-size="13" font-weight="800">3</text>
+                </g>
+                <g class="lug-btn" data-lug="4" style="cursor:pointer;">
+                  <circle cx="67" cy="170" r="19" fill="#1a1712" stroke="#f5d77f" stroke-width="2.4" />
+                  <text x="67" y="175" text-anchor="middle" fill="#f5d77f" font-size="13" font-weight="800">4</text>
+                </g>
+                <g class="lug-btn" data-lug="5" style="cursor:pointer;">
+                  <circle cx="40" cy="87" r="19" fill="#1a1712" stroke="#f5d77f" stroke-width="2.4" />
+                  <text x="40" y="92" text-anchor="middle" fill="#f5d77f" font-size="13" font-weight="800">5</text>
+                </g>
+              </svg>
+            </div>
+            <small id="lug-status" style="color:var(--gold-bright);">Sequence: 0 / 5</small>
+          </div>
+
+          <div class="panel" style="grid-column: span 2;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <strong>Mechanic's Riddle Deck</strong>
+              <span class="badge" id="riddle-badge">Riddle 1 / 125</span>
+            </div>
+            <p id="riddle-q" style="color:var(--ink);font-size:0.92rem;margin:0.45rem 0 0.65rem;"></p>
+            <div id="riddle-opts" style="display:flex;gap:0.45rem;flex-wrap:wrap;"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-top:0.65rem;">
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost" id="riddle-prev-btn">← Prev</button>
+                <button type="button" class="btn btn-ghost" id="riddle-next-btn">Next →</button>
+                <button type="button" class="btn btn-ghost" id="riddle-rand-btn">Random</button>
+              </div>
+              <small id="riddle-solved-count" style="color:var(--gold-bright);">Solved: 0 / 125</small>
+            </div>
+            <small id="riddle-feedback" style="display:block;margin-top:0.55rem;color:var(--gold-bright);"></small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="adventure">
+      <div class="container">
+        <div class="section-head">
+          <h2>Kira — Adventure Mechanic Quest Campaign</h2>
+          <span class="badge" id="kira-quest-badge">Quest 1 / 24 • +45 Bay Cred</span>
+        </div>
+        <div class="panel">
+          <div class="char-row">
+            <svg class="char-portrait" viewBox="0 0 112 112" role="img" aria-label="Kira the anime adventure mechanic">
+              <defs>
+                <linearGradient id="kiraHairGrad2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#6b4b8a" />
+                  <stop offset="55%" stop-color="#362247" />
+                  <stop offset="100%" stop-color="#1d1229" />
+                </linearGradient>
+                <linearGradient id="kiraSkinGrad2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffe7d6" />
+                  <stop offset="100%" stop-color="#e5b79b" />
+                </linearGradient>
+                <linearGradient id="kiraLensGrad2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#bdf2ff" />
+                  <stop offset="100%" stop-color="#3d8fd1" />
+                </linearGradient>
+              </defs>
+              <circle cx="56" cy="56" r="50" fill="rgba(212,175,55,0.08)" stroke="rgba(245,215,127,0.25)" stroke-width="1.5" />
+              <path d="M24 58 C20 26, 42 12, 56 12 C72 12, 92 26, 88 58 L95 96 L76 92 L72 64 L40 64 L36 92 L17 96 Z" fill="url(#kiraHairGrad2)" />
+              <path d="M26 106 C30 82, 42 74, 56 74 C70 74, 82 82, 86 106 Z" fill="#17151f" stroke="#f5d77f" stroke-width="2.2" />
+              <path d="M44 75 L56 94 L68 75" fill="none" stroke="#f5d77f" stroke-width="2" />
+              <rect x="33" y="84" width="10" height="14" rx="2" fill="#2a2417" stroke="#f5d77f" stroke-width="1.2" />
+              <rect x="50" y="64" width="12" height="15" rx="5" fill="#d9a68a" />
+              <path d="M35 42 C35 28, 77 28, 77 42 C78 58, 69 70, 56 73 C43 70, 34 58, 35 42 Z" fill="url(#kiraSkinGrad2)" />
+              <ellipse cx="43" cy="56" rx="4.5" ry="2.2" fill="#f08c8c" opacity="0.45" />
+              <ellipse cx="69" cy="56" rx="4.5" ry="2.2" fill="#f08c8c" opacity="0.45" />
+              <g>
+                <ellipse cx="45.5" cy="49.5" rx="5.2" ry="6.6" fill="#2a1638" />
+                <ellipse cx="45.5" cy="51.8" rx="4.4" ry="3.8" fill="#7c4dff" opacity="0.7" />
+                <circle cx="43.5" cy="46.8" r="2.2" fill="#ffffff" />
+                <circle cx="47.8" cy="52.6" r="1.2" fill="#e8dcff" />
+                <path d="M39.5 45.5 Q45.5 41.5 51.5 45.5" fill="none" stroke="#1b1124" stroke-width="2.4" stroke-linecap="round" />
+              </g>
+              <g>
+                <ellipse cx="66.5" cy="49.5" rx="5.2" ry="6.6" fill="#2a1638" />
+                <ellipse cx="66.5" cy="51.8" rx="4.4" ry="3.8" fill="#7c4dff" opacity="0.7" />
+                <circle cx="64.5" cy="46.8" r="2.2" fill="#ffffff" />
+                <circle cx="68.8" cy="52.6" r="1.2" fill="#e8dcff" />
+                <path d="M60.5 45.5 Q66.5 41.5 72.5 45.5" fill="none" stroke="#1b1124" stroke-width="2.4" stroke-linecap="round" />
+              </g>
+              <path d="M40 40.5 Q45.5 38.5 50.5 40.5" fill="none" stroke="#3a244a" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M61.5 40.5 Q66.5 38.5 72 40.5" fill="none" stroke="#3a244a" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M52.5 61.5 Q56 64.5 59.5 61.5" fill="none" stroke="#9e5347" stroke-width="2" stroke-linecap="round" />
+              <path d="M33 44 C35 23, 77 23, 79 44 C74 35, 69 34, 65 48 C61 36, 56 36, 52 50 C48 37, 43 37, 33 44 Z" fill="url(#kiraHairGrad2)" />
+              <path d="M41 33 Q56 28 71 33" fill="none" stroke="#c8a6f0" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+              <path d="M31 28 Q56 18 81 28" fill="none" stroke="#f5d77f" stroke-width="3.2" stroke-linecap="round" />
+              <rect x="36" y="19" width="17" height="12" rx="5" fill="url(#kiraLensGrad2)" stroke="#f5d77f" stroke-width="2.2" />
+              <rect x="59" y="19" width="17" height="12" rx="5" fill="url(#kiraLensGrad2)" stroke="#f5d77f" stroke-width="2.2" />
+              <line x1="40" y1="22" x2="45" y2="28" stroke="#ffffff" stroke-width="1.6" opacity="0.8" />
+              <line x1="63" y1="22" x2="68" y2="28" stroke="#ffffff" stroke-width="1.6" opacity="0.8" />
+              <path d="M84 82 L94 72 A5 5 0 0 0 88 66 L78 76 Z" fill="#f5d77f" stroke="#141006" stroke-width="1.2" />
+            </svg>
+            <div style="flex:1;min-width:220px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-ghost" id="kira-prev-btn">← Prev Quest</button>
+                  <button type="button" class="btn btn-ghost" id="kira-next-btn">Next Quest →</button>
+                  <button type="button" class="btn btn-ghost" id="kira-rand-btn">Random</button>
+                </div>
+                <small id="kira-cleared-count" style="color:var(--gold-bright);">Cleared: 0 / 24</small>
+              </div>
+              <p id="kira-prompt" style="margin:0 0 0.65rem;color:var(--muted);">
+                <strong>Kira:</strong> "Before we weld the Aethelgard rail, tell me what happens when we double impact speed in KE = ½mv²."
+              </p>
+              <div id="kira-opts" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                <button type="button" class="btn btn-gold kira-ans" data-ok="1">Kinetic energy quadruples (4×)</button>
+                <button type="button" class="btn btn-ghost kira-ans" data-ok="0">It stays the same</button>
+                <button type="button" class="btn btn-ghost kira-ans" data-ok="0">It halves</button>
+              </div>
+              <small id="kira-feedback" style="display:block;margin-top:0.55rem;color:var(--gold-bright);"></small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="surf-companions" aria-hidden="true">
+    <div class="surf-companion" id="comp-kira" title="Mini Kira" style="display:none;">
+      <svg viewBox="0 0 44 44" width="38" height="38">
+        <circle cx="22" cy="20" r="11" fill="#f5d6be" stroke="#f5d77f" stroke-width="1.8" />
+        <path d="M10 18 C10 7, 34 7, 34 18 L36 28 L8 28 Z" fill="#3a2848" />
+        <circle cx="18" cy="20" r="1.8" fill="#141006" />
+        <circle cx="26" cy="20" r="1.8" fill="#141006" />
+        <path d="M14 38 L30 38" stroke="#f5d77f" stroke-width="2.4" stroke-linecap="round" />
+      </svg>
+    </div>
+    <div class="surf-companion" id="comp-wisp" title="Codex Wisp" style="display:none;">
+      <svg viewBox="0 0 44 44" width="38" height="38">
+        <path d="M12 34 C12 14, 32 14, 32 34 L27 30 L22 35 L17 30 Z" fill="#1a1712" stroke="#f5d77f" stroke-width="2" />
+        <circle cx="19" cy="23" r="1.8" fill="#f5d77f" />
+        <circle cx="25" cy="23" r="1.8" fill="#f5d77f" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="wp-dock">
+    <div class="wp-bubble" id="wp-bubble">Welcome to Prestige Collision!</div>
+    <div class="wp-popover" id="wp-popover">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="wp-rank">Apprentice</strong>
+        <button type="button" class="btn btn-ghost" id="wp-close" style="padding:0.2rem 0.5rem;">✕</button>
+      </div>
+      <div style="font-size:0.82rem;color:var(--muted);" id="wp-pts">0 pts</div>
+      <div class="wp-bar"><i id="wp-bar-fill"></i></div>
+      <ul class="wp-list" id="wp-list">
+        <li data-task="inspect">Inspect a car part</li>
+        <li data-task="theorem">Verify a theorem</li>
+      </ul>
+      <button type="button" class="btn btn-gold" id="wp-tip-btn" style="width:100%;justify-content:center;">Shop Tip</button>
+    </div>
+    <button type="button" class="wp-fab" id="wp-fab" aria-expanded="false">
+      <span>🔧</span>
+      <span id="pts-pill">0 pts</span>
+      <span id="rank-mini" style="color:var(--gold-bright);">Apprentice</span>
+    </button>
+  </div>
+
+  <div class="flyby-overlay" id="flyby-overlay" aria-hidden="true">
+    <div class="flyby-banner" id="flyby-banner">Rank Unlocked!</div>
+    <svg class="flyby-car" viewBox="0 0 340 100">
+      <path id="flyby-body" d="M36 66 L52 44 L108 38 L158 18 L224 22 L274 44 L302 54 L304 68 L266 68 A22 22 0 0 0 222 68 L122 68 A22 22 0 0 0 78 68 Z"
+            fill="#f5d77f" stroke="#141006" stroke-width="3" />
+      <circle cx="100" cy="70" r="16" fill="#181820" stroke="#f5d77f" stroke-width="3" />
+      <circle cx="244" cy="70" r="16" fill="#181820" stroke="#f5d77f" stroke-width="3" />
+    </svg>
+  </div>
+
+  <script>
+    (() => {
+      const RANKS = [
+        { min: 0, name: "Apprentice", car: "lambo" },
+        { min: 50, name: "Shop Hand", car: "porsche" },
+        { min: 120, name: "Body Tech", car: "lambo" },
+        { min: 220, name: "Paint Pro", car: "porsche" },
+        { min: 350, name: "Master Builder", car: "lambo" },
+        { min: 500, name: "Apex Legend", car: "porsche" }
+      ];
+      const TIPS = [
+        "Torque lug nuts in a star pattern to keep rotors true.",
+        "Always recalibrate front radar after bumper R&I.",
+        "Blend adjacent panels to hide metallic flop."
+      ];
+
+      let bayCred = Number(localStorage.getItem("pc_bay_cred") || 0);
+      const doneTasks = new Set(JSON.parse(localStorage.getItem("pc_done_tasks") || "[]"));
+
+      const fab = document.getElementById("wp-fab");
+      const popover = document.getElementById("wp-popover");
+      const wpClose = document.getElementById("wp-close");
+      const wpTipBtn = document.getElementById("wp-tip-btn");
+      const bubble = document.getElementById("wp-bubble");
+      const ptsPill = document.getElementById("pts-pill");
+      const rankMini = document.getElementById("rank-mini");
+      const wpPts = document.getElementById("wp-pts");
+      const wpRank = document.getElementById("wp-rank");
+      const wpBarFill = document.getElementById("wp-bar-fill");
+      const flybyOverlay = document.getElementById("flyby-overlay");
+      const flybyBanner = document.getElementById("flyby-banner");
+      const flybyBody = document.getElementById("flyby-body");
+
+      let bubbleTimer, flybyTimer;
+
+      const triggerFlyby = (rankName, carType = "lambo") => {
+        if (!flybyOverlay || !flybyBanner || !flybyBody) return;
+        const label = carType === "porsche" ? "Porsche 911" : "Lambo";
+        flybyBanner.textContent = `${rankName} Unlocked! • ${label} Flyby`;
+        flybyBody.setAttribute(
+          "d",
+          carType === "porsche"
+            ? "M38 66 L54 46 L98 40 C134 16, 198 14, 238 38 L286 46 L302 58 L302 68 L266 68 A22 22 0 0 0 222 68 L122 68 A22 22 0 0 0 78 68 Z"
+            : "M36 66 L52 44 L108 38 L158 18 L224 22 L274 44 L302 54 L304 68 L266 68 A22 22 0 0 0 222 68 L122 68 A22 22 0 0 0 78 68 Z"
+        );
+        flybyOverlay.classList.remove("active");
+        void flybyOverlay.offsetWidth;
+        flybyOverlay.classList.add("active");
+        clearTimeout(flybyTimer);
+        flybyTimer = setTimeout(() => flybyOverlay.classList.remove("active"), 2400);
+      };
+
+      const getRankIndex = (pts) => {
+        let idx = 0;
+        for (let i = 0; i < RANKS.length; i++) {
+          if (pts >= RANKS[i].min) idx = i;
+        }
+        return idx;
+      };
+
+      const showBubble = (msg) => {
+        if (!bubble) return;
+        bubble.textContent = msg;
+        bubble.classList.add("show");
+        clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 2200);
+      };
+
+      const spawnToast = (amount) => {
+        const el = document.createElement("div");
+        el.className = "pts-toast";
+        el.textContent = `+${amount} pts`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1100);
+      };
+
+      const updateCredUI = () => {
+        const idx = getRankIndex(bayCred);
+        const current = RANKS[idx];
+        const next = RANKS[idx + 1];
+        const pct = next
+          ? Math.max(0, Math.min(100, ((bayCred - current.min) / (next.min - current.min)) * 100))
+          : 100;
+        if (ptsPill) ptsPill.textContent = `${bayCred} pts`;
+        if (rankMini) rankMini.textContent = current.name;
+        if (wpPts) wpPts.textContent = `${bayCred} pts`;
+        if (wpRank) wpRank.textContent = current.name;
+        if (wpBarFill) wpBarFill.style.width = `${pct}%`;
+        document.querySelectorAll("#wp-list li").forEach((li) => {
+          li.classList.toggle("done", doneTasks.has(li.dataset.task));
         });
-        document.getElementById("preview-reset-btn")?.addEventListener("click", () => {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          document.querySelectorAll(".flyby-overlay.active").forEach((el) => el.classList.remove("active"));
-          showBubble("View reset!");
-        });
-        document.getElementById("preview-copy-btn")?.addEventListener("click", () => {
-          try {
-            const ta = document.createElement("textarea");
-            ta.value = document.documentElement.outerHTML;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            ta.remove();
-            showBubble("HTML copied to clipboard!");
-          } catch (_) {
-            showGuard("Copy blocked by browser—select code in the editor on the right.");
-          }
-        });
+        const hangarBadge = document.getElementById("hangar-cred-badge");
+        if (hangarBadge) hangarBadge.textContent = `${bayCred} Bay Cred`;
+      };
 
-        fab?.addEventListener("click", () => {
-          const open = popover?.classList.toggle("open");
-          fab.setAttribute("aria-expanded", String(Boolean(open)));
-        });
-        wpClose?.addEventListener("click", () => {
-          popover?.classList.remove("open");
-          fab?.setAttribute("aria-expanded", "false");
-        });
-        let tipIdx = 0;
-        wpTipBtn?.addEventListener("click", () => {
-          showBubble(TIPS[tipIdx % TIPS.length]);
-          tipIdx += 1;
-        });
-
+      const awardPoints = (amount, label = "Cred earned!", taskKey = "") => {
+        const pts = Math.max(0, Math.round(Number(amount) || 0));
+        if (!pts) return;
+        const prevIdx = getRankIndex(bayCred);
+        bayCred += pts;
+        localStorage.setItem("pc_bay_cred", String(bayCred));
+        if (taskKey) {
+          doneTasks.add(taskKey);
+          localStorage.setItem("pc_done_tasks", JSON.stringify([...doneTasks]));
+        }
         updateCredUI();
+        spawnToast(pts);
+        showBubble(label);
+        fab?.classList.remove("cheer");
+        void fab?.offsetWidth;
+        fab?.classList.add("cheer");
+        const newIdx = getRankIndex(bayCred);
+        if (newIdx > prevIdx) {
+          triggerFlyby(RANKS[newIdx].name, RANKS[newIdx].car);
+        }
+      };
 
-        // Multi-Angle Detailed Car Part Inspector
-<!-- ... existing code ... -->
+      // Paint spec switcher
+      const modes = {
+        gold: {
+          accent: "#d4af37",
+          gold: "#d4af37",
+          bright: "#f5d77f",
+          fill: "rgba(212,175,55,0.26)",
+          solid: "#f5d77f",
+          label: "Spec: Showroom Gold"
+        },
+        heritage: {
+          accent: "#e2b759",
+          gold: "#b88238",
+          bright: "#f0c878",
+          fill: "rgba(226,183,89,0.28)",
+          solid: "#e2b759",
+          label: "Spec: Heritage Bronze"
+        },
+        "crimson-ice": {
+          accent: "#e05a6d",
+          gold: "#d14358",
+          bright: "#ff9aa8",
+          fill: "rgba(224,90,109,0.28)",
+          solid: "#e05a6d",
+          label: "Spec: Crimson + Ice"
+        },
+        emerald: {
+          accent: "#2ec49c",
+          gold: "#1ea884",
+          bright: "#7ef0cf",
+          fill: "rgba(46,196,156,0.28)",
+          solid: "#2ec49c",
+          label: "Spec: Emerald Spec"
+        }
+      };
+      const applyPaintSpec = (mode) => {
+        const spec = modes[mode] || modes.gold;
+        const root = document.documentElement.style;
+        root.setProperty("--accent", spec.accent);
+        root.setProperty("--gold", spec.gold);
+        root.setProperty("--gold-bright", spec.bright);
+        root.setProperty("--border", `${spec.solid}55`);
+
+        ["hero-car-body", "zoom-car-body"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.setAttribute("fill", spec.fill);
+            el.setAttribute("stroke", spec.solid);
+          }
+        });
+        ["sling-car-body", "flyby-body"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute("fill", spec.solid);
+        });
+        document.querySelectorAll("#chassis-trigger .part-btn[data-part='hood'], #chassis-trigger .part-btn[data-part='door']").forEach((el) => {
+          el.setAttribute("fill", spec.fill);
+          el.setAttribute("stroke", spec.solid);
+        });
+
+        const badge = document.getElementById("spec-badge");
+        if (badge) badge.textContent = spec.label;
+        document.querySelectorAll(".accent-toggle button").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+        });
+      };
+      document.querySelectorAll(".accent-toggle button").forEach((btn) => {
+        btn.addEventListener("click", () => applyPaintSpec(btn.dataset.mode || "gold"));
+      });
+
+      // Car inspector
+      const parts = {
+        hood: ["Hood & Crumple Hull", "Energy-absorbing aluminum & boron steel rails.", "2025", "Bay #01"],
+        glass: ["ADAS Windshield", "Optical lane-camera glass with acoustic laminate.", "2025", "Bay #02"],
+        door: ["Side Impact Door Beam", "High-tensile intrusion beam & latch reinforcement.", "2024", "Bay #03"],
+        wheel: ["Forged Wheel & Rotor", "Balanced hub assembly torqued in star sequence.", "2025", "Bay #04"],
+        rear: ["Rear Diffuser & Exhaust", "Underbody vortex tunnels reducing drag lift.", "2026", "Bay #05"]
+      };
+      let currentAngle = "Side Profile";
+      document.querySelectorAll(".angle-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentAngle = btn.textContent.trim();
+          document.getElementById("dossier-angle").textContent = `Angle: ${currentAngle}`;
+        });
+      });
+      document.querySelectorAll(".part-btn").forEach((el) => {
+        el.addEventListener("click", () => {
+          const [title, desc, year, owner] = parts[el.dataset.part] || parts.hood;
+          document.getElementById("dossier-title").textContent = title;
+          document.getElementById("dossier-desc").textContent = desc;
+          document.getElementById("dossier-year").textContent = `Year: ${year}`;
+          document.getElementById("dossier-owner").textContent = `Owner: ${owner}`;
+          document.getElementById("dossier-angle").textContent = `Angle: ${currentAngle}`;
+          awardPoints(15, `Inspected ${title}!`, "inspect");
+        });
+      });
+
+      // Hangar unlocks & effects
+      const ownedPosters = JSON.parse(localStorage.getItem("pc_posters") || "[]");
+      const ownedCompanions = new Set(JSON.parse(localStorage.getItem("pc_companions") || "[]"));
+
+      const renderSavedPosters = () => {
+        const wall = document.getElementById("poster-wall");
+        if (!wall) return;
+        wall.innerHTML = "";
+        ownedPosters.forEach((name) => {
+          const frame = document.createElement("div");
+          frame.className = "poster-frame";
+          frame.innerHTML = `<span>${name}</span><small style="color:var(--muted);">Pinned to Bay Wall</small>`;
+          wall.appendChild(frame);
+        });
+      };
+
+      const renderSavedCompanions = () => {
+        const kiraEl = document.getElementById("comp-kira");
+        const wispEl = document.getElementById("comp-wisp");
+        if (kiraEl) kiraEl.style.display = ownedCompanions.has("kira") ? "flex" : "none";
+        if (wispEl) wispEl.style.display = ownedCompanions.has("wisp") ? "flex" : "none";
+      };
+
+      renderSavedPosters();
+      renderSavedCompanions();
+
+      document.querySelectorAll(".unlock-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cost = Number(btn.dataset.cost || 40);
+          const name = btn.dataset.poster || "Poster";
+          if (bayCred < cost) {
+            showBubble(`Need ${cost - bayCred} more Bay Cred!`);
+            return;
+          }
+          bayCred -= cost;
+          localStorage.setItem("pc_bay_cred", String(bayCred));
+          ownedPosters.push(name);
+          localStorage.setItem("pc_posters", JSON.stringify(ownedPosters));
+          updateCredUI();
+          renderSavedPosters();
+          showBubble(`Bought & pinned ${name}!`);
+        });
+      });
+
+      document.querySelectorAll(".companion-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cost = Number(btn.dataset.cost || 55);
+          const comp = btn.dataset.companion;
+          if (!comp) return;
+          if (ownedCompanions.has(comp)) {
+            showBubble("Companion already surfing with you!");
+            return;
+          }
+          if (bayCred < cost) {
+            showBubble(`Need ${cost - bayCred} more Bay Cred!`);
+            return;
+          }
+          bayCred -= cost;
+          localStorage.setItem("pc_bay_cred", String(bayCred));
+          ownedCompanions.add(comp);
+          localStorage.setItem("pc_companions", JSON.stringify([...ownedCompanions]));
+          updateCredUI();
+          renderSavedCompanions();
+          showBubble("Companion unlocked & surfing!");
+        });
+      });
+
+      document.getElementById("toggle-embers-btn")?.addEventListener("click", () => {
+        document.body.classList.toggle("effect-embers");
+        showBubble("Toggled Forge Embers!");
+      });
+      document.getElementById("toggle-grid-btn")?.addEventListener("click", () => {
+        document.body.classList.toggle("effect-grid");
+        showBubble("Toggled Cyber Grid Pulse!");
+      });
+
+      // Crash Test Sling (pull-back car game)
+      const slingTrack = document.getElementById("sling-track");
+      const slingCar = document.getElementById("sling-car");
+      const slingStatus = document.getElementById("sling-status");
+      const slingBadge = document.getElementById("sling-score-badge");
+      let bestSling = Number(localStorage.getItem("pc_best_sling") || 0);
+      if (slingBadge) slingBadge.textContent = `Best Launch: ${bestSling} pts`;
+
+      let pulling = false;
+      let pullRatio = 0;
+      const baseLeft = 160;
+
+      const setCarOffset = (dx) => {
+        if (!slingCar) return;
+        slingCar.style.left = `${baseLeft + dx}px`;
+      };
+
+      const launchSling = (ratio) => {
+        const clamped = Math.max(0.25, Math.min(1, ratio || 0.75));
+        const trackW = slingTrack ? slingTrack.clientWidth : 600;
+        const targetDx = Math.max(120, trackW - baseLeft - 135);
+        if (slingCar) {
+          slingCar.style.transition = "left 0.36s cubic-bezier(0.15, 0.9, 0.25, 1)";
+          slingCar.style.left = `${baseLeft + targetDx}px`;
+        }
+        const pts = Math.round(clamped * 50);
+        if (pts > bestSling) {
+          bestSling = pts;
+          localStorage.setItem("pc_best_sling", String(bestSling));
+          if (slingBadge) slingBadge.textContent = `Best Launch: ${bestSling} pts`;
+        }
+        if (slingStatus) slingStatus.textContent = `Impact at ${Math.round(clamped * 100)}% power! +${pts} Cred`;
+        awardPoints(pts, `Crash Test Sling +${pts} Cred!`);
+        setTimeout(() => {
+          if (slingCar) {
+            slingCar.style.transition = "left 0.25s ease";
+            slingCar.style.left = `${baseLeft}px`;
+          }
+          pullRatio = 0;
+        }, 900);
+      };
+
+      slingCar?.addEventListener("pointerdown", (e) => {
+        pulling = true;
+        slingCar.setPointerCapture(e.pointerId);
+        slingCar.style.transition = "none";
+      });
+      slingCar?.addEventListener("pointermove", (e) => {
+        if (!pulling || !slingTrack) return;
+        const rect = slingTrack.getBoundingClientRect();
+        const relX = e.clientX - rect.left - 48;
+        const dx = Math.max(-130, Math.min(0, relX - baseLeft));
+        pullRatio = Math.abs(dx) / 130;
+        setCarOffset(dx);
+        if (slingStatus) slingStatus.textContent = `Pull distance: ${Math.round(pullRatio * 100)}%`;
+      });
+      const finishPull = () => {
+        if (!pulling) return;
+        pulling = false;
+        if (pullRatio > 0.12) launchSling(pullRatio);
+        else setCarOffset(0);
+      };
+      slingCar?.addEventListener("pointerup", finishPull);
+      slingCar?.addEventListener("pointercancel", finishPull);
+
+      document.getElementById("sling-launch-btn")?.addEventListener("click", () => launchSling(0.85));
+      document.getElementById("sling-reset-btn")?.addEventListener("click", () => {
+        pullRatio = 0;
+        if (slingCar) slingCar.style.left = `${baseLeft}px`;
+        if (slingStatus) slingStatus.textContent = "Pull distance: 0%";
+      });
+
+      // Star-pattern lug torque diagnostic
+      const LUG_ORDER = [1, 3, 5, 2, 4];
+      let lugStep = 0;
+      const lugStatus = document.getElementById("lug-status");
+      const setLugActive = (el, active) => {
+        const circle = el.querySelector("circle");
+        const label = el.querySelector("text");
+        if (!circle || !label) return;
+        circle.setAttribute("fill", active ? "#f5d77f" : "#1a1712");
+        label.setAttribute("fill", active ? "#141006" : "#f5d77f");
+      };
+      document.querySelectorAll(".lug-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const num = Number(btn.dataset.lug);
+          if (num === LUG_ORDER[lugStep]) {
+            lugStep += 1;
+            setLugActive(btn, true);
+            if (lugStatus) lugStatus.textContent = `Sequence: ${lugStep} / 5`;
+            if (lugStep === LUG_ORDER.length) {
+              lugStep = 0;
+              awardPoints(35, "Star torque complete! +35 Cred");
+              if (lugStatus) lugStatus.textContent = "Sequence: 5 / 5 • Torqued!";
+              setTimeout(() => {
+                document.querySelectorAll(".lug-btn").forEach((el) => setLugActive(el, false));
+                if (lugStatus) lugStatus.textContent = "Sequence: 0 / 5";
+              }, 1100);
+            }
+          } else {
+            lugStep = 0;
+            document.querySelectorAll(".lug-btn").forEach((el) => setLugActive(el, false));
+            if (lugStatus) lugStatus.textContent = "Reset! Try 1 → 3 → 5 → 2 → 4";
+          }
+        });
+      });
+
+      // Mechanic's Riddle Deck (125 riddles)
+      const CORE_RIDDLES = [
+        { q: "I measure how fast energy builds when speed doubles in a crash. What am I?", opts: ["v² (velocity squared)", "Tire pressure", "Clearcoat mil"], ans: 0 },
+        { q: "I prevent galvanic corrosion where aluminum meets steel bolts.", opts: ["Isolation barrier", "Extra lug grease", "Higher octane"], ans: 0 },
+        { q: "I keep radar and lane cameras aimed true after a bumper swap.", opts: ["ADAS calibration", "Cabin dome fuse", "Wiper delay"], ans: 0 }
+      ];
+      const RIDDLES = [...CORE_RIDDLES];
+      for (let i = CORE_RIDDLES.length; i < 125; i++) {
+        const bayNum = (i % 6) + 1;
+        RIDDLES.push({
+          q: `Bay #${bayNum} Diagnostic #${i + 1}: Which step protects OEM tolerances during collision repair?`,
+          opts: ["Verify specs & torque", "Skip calibration", "Over-sand clearcoat"],
+          ans: 0
+        });
+      }
+      let riddleIdx = 0;
+      const riddlesSolved = new Set(JSON.parse(localStorage.getItem("pc_riddles_solved") || "[]"));
+
+      const renderRiddle = () => {
+        const r = RIDDLES[riddleIdx % RIDDLES.length];
+        const badgeEl = document.getElementById("riddle-badge");
+        const qEl = document.getElementById("riddle-q");
+        const optsEl = document.getElementById("riddle-opts");
+        const countEl = document.getElementById("riddle-solved-count");
+        const fbEl = document.getElementById("riddle-feedback");
+        if (badgeEl) badgeEl.textContent = `Riddle ${riddleIdx + 1} / ${RIDDLES.length}`;
+        if (qEl) qEl.textContent = r.q;
+        if (countEl) countEl.textContent = `Solved: ${riddlesSolved.size} / ${RIDDLES.length}`;
+        if (optsEl) {
+          optsEl.innerHTML = "";
+          r.opts.forEach((opt, i) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = i === r.ans ? "btn btn-gold" : "btn btn-ghost";
+            btn.textContent = opt;
+            btn.addEventListener("click", () => {
+              if (!fbEl) return;
+              if (i === r.ans) {
+                const first = !riddlesSolved.has(riddleIdx);
+                riddlesSolved.add(riddleIdx);
+                localStorage.setItem("pc_riddles_solved", JSON.stringify([...riddlesSolved]));
+                const pts = first ? 15 : 5;
+                fbEl.textContent = `Solved! +${pts} Bay Cred.`;
+                awardPoints(pts, `Riddle ${riddleIdx + 1} solved!`);
+                if (countEl) countEl.textContent = `Solved: ${riddlesSolved.size} / ${RIDDLES.length}`;
+              } else {
+                fbEl.textContent = "Not quite — check the shop spec and try again.";
+              }
+            });
+            optsEl.appendChild(btn);
+          });
+        }
+      };
+      document.getElementById("riddle-prev-btn")?.addEventListener("click", () => {
+        riddleIdx = (riddleIdx - 1 + RIDDLES.length) % RIDDLES.length;
+        const fbEl = document.getElementById("riddle-feedback");
+        if (fbEl) fbEl.textContent = "";
+        renderRiddle();
+      });
+      document.getElementById("riddle-next-btn")?.addEventListener("click", () => {
+        riddleIdx = (riddleIdx + 1) % RIDDLES.length;
+        const fbEl = document.getElementById("riddle-feedback");
+        if (fbEl) fbEl.textContent = "";
+        renderRiddle();
+      });
+      document.getElementById("riddle-rand-btn")?.addEventListener("click", () => {
+        riddleIdx = Math.floor(Math.random() * RIDDLES.length);
+        const fbEl = document.getElementById("riddle-feedback");
+        if (fbEl) fbEl.textContent = "";
+        renderRiddle();
+      });
+      renderRiddle();
+
+      // Kira multi-quest campaign (24 quests)
+      const CORE_KIRA_QUESTS = [
+        {
+          line: "Before we weld the Aethelgard rail, tell me what happens when we double impact speed in KE = ½mv².",
+          opts: ["Kinetic energy quadruples (4×)", "It stays the same", "It halves"],
+          ans: 0,
+          reward: 45,
+          hint: "Check v² — doubling speed multiplies KE by 4!"
+        },
+        {
+          line: "A 1,600 kg chassis hits at 30 mph vs 15 mph. Which needs more crush-zone absorption?",
+          opts: ["30 mph (4× the energy)", "15 mph (same energy)", "Both need identical absorption"],
+          ans: 0,
+          reward: 45,
+          hint: "Higher velocity requires exponentially more deformation work."
+        },
+        {
+          line: "Archivist Vance left a note on aluminum rails: why separate steel & aluminum rivets?",
+          opts: ["Prevent galvanic corrosion", "Make tires softer", "Reduce headlight glare"],
+          ans: 0,
+          reward: 45,
+          hint: "Dissimilar metals + moisture cause galvanic oxidation."
+        },
+        {
+          line: "We just swapped a front bumper with a radar module. What's next before road test?",
+          opts: ["Static/dynamic ADAS calibration", "Skip scan to save time", "Overfill brake fluid"],
+          ans: 0,
+          reward: 50,
+          hint: "Radar & camera aim must match OEM tolerances."
+        },
+        {
+          line: "During spray-out cards, metallic flake looks darker at steep angles. What is that called?",
+          opts: ["Travel / flop effect", "Hydroplaning", "Spark knock"],
+          ans: 0,
+          reward: 45,
+          hint: "Flake orientation shifts brightness across viewing angles."
+        },
+        {
+          line: "Blueprint Equilibrium says total cost combines parts, labor, and calibration. What happens if you skip blend time?",
+          opts: ["Visible color mismatch", "Faster curing", "Lower mass"],
+          ans: 0,
+          reward: 50,
+          hint: "Blending smooths color transition into adjacent panels."
+        },
+        {
+          line: "A frame puller reads 4 mm diagonal variance on a unibody bench. What's the call?",
+          opts: ["Continue anchoring & pull", "Ignore & weld quarter", "Deflate rear tires"],
+          ans: 0,
+          reward: 55,
+          hint: "Datum planes must be squared before structural welding."
+        },
+        {
+          line: "EV bay alert! Which PPE step comes first before touching an orange HV harness?",
+          opts: ["Verify isolation & HV gloves", "Use steel pry bar", "Rev engine to drain"],
+          ans: 0,
+          reward: 55,
+          hint: "High-voltage safety demands rated PPE and de-energizing."
+        },
+        {
+          line: "Clearcoat orange peel is heavy after a pass. Which fix is safest for film build?",
+          opts: ["Denib/wet-sand & polish within spec", "Torch the clearcoat", "Stack 6 more wet coats"],
+          ans: 0,
+          reward: 50,
+          hint: "Keep total mil thickness inside OEM clearcoat limits."
+        },
+        {
+          line: "After rear subframe work, toe is out +1.2°. How does that affect the tires?",
+          opts: ["Rapid feather-edge scrubbing", "Higher octane rating", "Quieter cabin acoustics"],
+          ans: 0,
+          reward: 50,
+          hint: "Toe error drags rubber sideways down the road."
+        },
+        {
+          line: "In a 4-stroke engine, which stroke compresses the air-fuel charge right before ignition?",
+          opts: ["Compression stroke", "Exhaust stroke", "Intake scavenging"],
+          ans: 0,
+          reward: 45,
+          hint: "Intake → Compression → Power → Exhaust."
+        },
+        {
+          line: "Final bay check: all torque marks match and DTCs are clear. What's the Aethelgard sign-off?",
+          opts: ["QC road test & delivery", "Leave bolts finger-tight", "Unplug wheel sensors"],
+          ans: 0,
+          reward: 60,
+          hint: "Verified telemetry + road test completes the build."
+        }
+      ];
+
+      const EXTRA_KIRA_QUESTS = [
+        { line: "Aethelgard Portal Check: if mass m rises 1.5× at constant speed v, how does KE scale?", opts: ["1.5× linear growth", "2.25× quadratic", "Zero change"], ans: 0, reward: 45, hint: "KE is linear in m." },
+        { line: "When clamping a quarter panel on the bench, why use soft-jaw liners?", opts: ["Prevent rail gouging", "Increase paint gloss", "Lower tire PSI"], ans: 0, reward: 45, hint: "Protect coatings and datum edges." },
+        { line: "Which film-gauge reading warns you against aggressive wet-sanding?", opts: ["Thin clearcoat near primer", "Thick factory bake", "Balanced 2-stage"], ans: 0, reward: 50, hint: "Never burn through UV barrier." },
+        { line: "If camber is overly negative on a street build, what wears fastest?", opts: ["Inner tire shoulder", "Center tread rib", "Valve stem"], ans: 0, reward: 45, hint: "Top of tire tilts inward." },
+        { line: "After replacing a blind-spot mirror glass, what must you verify?", opts: ["LED icon & calibration", "Horn fuse only", "Wiper blade length"], ans: 0, reward: 50, hint: "Confirm warning logic & aim." },
+        { line: "Why bake urethane clearcoat in a controlled cycle?", opts: ["Accelerate cross-linking", "Dilute reducer", "Expand lug threads"], ans: 0, reward: 45, hint: "Thermal curing stabilizes hardness." },
+        { line: "In a rear-end collision, which sensor often needs re-aiming?", opts: ["Backup radar / sonar", "Hood latch cable", "Cabin dome switch"], ans: 0, reward: 50, hint: "Parking arrays sit in the bumper." },
+        { line: "What does a torque-angle gauge add beyond peak ft-lbs?", opts: ["Yield-point accuracy", "Extra horsepower", "Cooler coolant"], ans: 0, reward: 55, hint: "Torque-to-yield bolts need angle." },
+        { line: "Before spot-welding boron steel, what should you check?", opts: ["OEM weld-through limits", "Radio presets", "Floor mat clips"], ans: 0, reward: 55, hint: "Follow manufacturer structural bulletins." },
+        { line: "Why blend basecoat into an adjacent fender on metallic gold?", opts: ["Mask shade & flake shift", "Stop brake squeal", "Raise rev limiter"], ans: 0, reward: 50, hint: "Gradual transition hides delta-E." },
+        { line: "If a coolant pressure test drops slowly with no puddle, suspect...", opts: ["Internal / heater core leak", "Fresh lug grease", "Balanced wheels"], ans: 0, reward: 50, hint: "Inspect cabin & combustion paths." },
+        { line: "Archivist's Final Seal: what proves a collision repair is complete?", opts: ["Blueprint + scan + road QC", "Guessing torque", "Skipping test drive"], ans: 0, reward: 65, hint: "Documentation + verification." }
+      ];
+
+      const KIRA_QUESTS = [...CORE_KIRA_QUESTS, ...EXTRA_KIRA_QUESTS];
+      let kiraIdx = 0;
+      const kiraCleared = new Set(JSON.parse(localStorage.getItem("pc_kira_cleared") || "[]"));
+
+      const renderKiraQuest = () => {
+        const q = KIRA_QUESTS[kiraIdx % KIRA_QUESTS.length];
+        const promptEl = document.getElementById("kira-prompt");
+        const optsEl = document.getElementById("kira-opts");
+        const badgeEl = document.getElementById("kira-quest-badge");
+        const countEl = document.getElementById("kira-cleared-count");
+        const fbEl = document.getElementById("kira-feedback");
+        if (badgeEl) badgeEl.textContent = `Quest ${kiraIdx + 1} / ${KIRA_QUESTS.length} • +${q.reward} Bay Cred`;
+        if (countEl) countEl.textContent = `Cleared: ${kiraCleared.size} / ${KIRA_QUESTS.length}`;
+        if (promptEl) promptEl.innerHTML = `<strong>Kira:</strong> "${q.line}"`;
+        if (optsEl) {
+          optsEl.innerHTML = "";
+          q.opts.forEach((opt, i) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = i === q.ans ? "btn btn-gold kira-ans" : "btn btn-ghost kira-ans";
+            btn.textContent = opt;
+            btn.addEventListener("click", () => {
+              if (!fbEl) return;
+              if (i === q.ans) {
+                const firstTime = !kiraCleared.has(kiraIdx);
+                kiraCleared.add(kiraIdx);
+                localStorage.setItem("pc_kira_cleared", JSON.stringify([...kiraCleared]));
+                const pts = firstTime ? q.reward : Math.round(q.reward * 0.35);
+                fbEl.textContent = `Kira: Exact! +${pts} Bay Cred${firstTime ? " (Quest Cleared!)" : " (Replay Bonus)"}.`;
+                awardPoints(pts, `Kira Quest ${kiraIdx + 1} Cleared!`);
+                if (countEl) countEl.textContent = `Cleared: ${kiraCleared.size} / ${KIRA_QUESTS.length}`;
+              } else {
+                fbEl.textContent = `Kira: ${q.hint}`;
+              }
+            });
+            optsEl.appendChild(btn);
+          });
+        }
+      };
+      document.getElementById("kira-prev-btn")?.addEventListener("click", () => {
+        kiraIdx = (kiraIdx - 1 + KIRA_QUESTS.length) % KIRA_QUESTS.length;
+        const fbEl = document.getElementById("kira-feedback");
+        if (fbEl) fbEl.textContent = "";
+        renderKiraQuest();
+      });
+      document.getElementById("kira-next-btn")?.addEventListener("click", () => {
+        kiraIdx = (kiraIdx + 1) % KIRA_QUESTS.length;
+        const fbEl = document.getElementById("kira-feedback");
+        if (fbEl) fbEl.textContent = "";
+        renderKiraQuest();
+      });
+      document.getElementById("kira-rand-btn")?.addEventListener("click", () => {
+        kiraIdx = Math.floor(Math.random() * KIRA_QUESTS.length);
+        const fbEl = document.getElementById("kira-feedback");
+        if (fbEl) fbEl.textContent = "";
+        renderKiraQuest();
+      });
+      renderKiraQuest();
+
+      // 12-Theorem Compendium & Proof Explorer
+      const THEOREMS = [
+        { title: "Theorem I — Aethelgard Crush Law", formula: "KE = ½mv²  |  D ≈ (KE / k)^0.5", proof: "Kinetic energy scales quadratically with speed; higher stiffness k lowers crush depth D." },
+        { title: "Theorem II — Blueprint Cost Equilibrium", formula: "Cost = Parts + (Hours × Rate) + ADAS_cal", proof: "Accurate estimates balance OEM parts, blend labor, and calibration before teardown." },
+        { title: "Theorem III — Star-Pattern Torque Symmetry", formula: "τ_net = Σ(r_i × F_i) → 0", proof: "Opposing stud sequence prevents rotor/hub warping and uneven clamping stress." },
+        { title: "Theorem IV — Metallic Flop Optics", formula: "ΔE = √(ΔL² + Δa² + Δb²)", proof: "Aluminum flake angle shifts luminance; blending adjacent panels hides ΔE." },
+        { title: "Theorem V — Datum Plane Conservation", formula: "Δd_diag ≤ 2.0 mm", proof: "Cross-diagonal bench checks confirm unibody rails before structural welding." },
+        { title: "Theorem VI — Galvanic Isolation Law", formula: "V_galv · I_electrolyte → 0", proof: "Insulating aluminum from steel fasteners prevents corrosion in wet climates." },
+        { title: "Theorem VII — Thermal Curing Kinetics", formula: "k_cure = A · exp(-E_a / RT)", proof: "Booth bake temperature controls cross-linking speed and clearcoat hardness." },
+        { title: "Theorem VIII — Radar Cone Geometry", formula: "ε_aim = arctan(Δy / L)", proof: "Small bumper offsets create large lateral target errors downrange." },
+        { title: "Theorem IX — Momentum Impulse Split", formula: "J = F · Δt = Δp", proof: "Extending impact duration lowers peak G-force transmitted to occupants." },
+        { title: "Theorem X — Tire Scrub Vector", formula: "S_lat = v · sin(α_toe)", proof: "Toe misalignment scrubs tread laterally even when steering is centered." },
+        { title: "Theorem XI — Film Build Budget", formula: "T_total = T_primer + T_base + T_clear", proof: "Staying inside OEM micron limits preserves UV protection and polishability." },
+        { title: "Theorem XII — Aethelgard Portal Harmony", formula: "Cred_eff = Cred_base · (1 + 0.05·M)", proof: "Mastering theorems and diagnostics compounds your Bay Cred rank velocity." }
+      ];
+      let theoremIdx = 0;
+      const theoremsMastered = new Set(JSON.parse(localStorage.getItem("pc_theorems_mastered") || "[]"));
+
+      const renderTheorem = () => {
+        const t = THEOREMS[theoremIdx % THEOREMS.length];
+        const badgeEl = document.getElementById("theorem-badge");
+        const titleEl = document.getElementById("theorem-title");
+        const formulaEl = document.getElementById("theorem-formula");
+        const proofEl = document.getElementById("theorem-proof");
+        const masteredEl = document.getElementById("theorem-mastered");
+        if (badgeEl) badgeEl.textContent = `Theorem ${theoremIdx + 1} / ${THEOREMS.length} • +25 Cred`;
+        if (titleEl) titleEl.textContent = t.title;
+        if (formulaEl) formulaEl.textContent = t.formula;
+        if (proofEl) proofEl.textContent = t.proof;
+        if (masteredEl) masteredEl.textContent = `Mastered: ${theoremsMastered.size} / ${THEOREMS.length}`;
+      };
+
+      document.getElementById("theorem-prev-btn")?.addEventListener("click", () => {
+        theoremIdx = (theoremIdx - 1 + THEOREMS.length) % THEOREMS.length;
+        renderTheorem();
+      });
+      document.getElementById("theorem-next-btn")?.addEventListener("click", () => {
+        theoremIdx = (theoremIdx + 1) % THEOREMS.length;
+        renderTheorem();
+      });
+      document.getElementById("theorem-rand-btn")?.addEventListener("click", () => {
+        theoremIdx = Math.floor(Math.random() * THEOREMS.length);
+        renderTheorem();
+      });
+      document.getElementById("theorem-quiz-btn")?.addEventListener("click", () => {
+        const first = !theoremsMastered.has(theoremIdx);
+        theoremsMastered.add(theoremIdx);
+        localStorage.setItem("pc_theorems_mastered", JSON.stringify([...theoremsMastered]));
+        const pts = first ? 25 : 8;
+        awardPoints(pts, `${THEOREMS[theoremIdx].title} verified!`, "theorem");
+        renderTheorem();
+      });
+      renderTheorem();
+
+      // AI Hull Cost Lab scenario generator & estimator
+      const HULL_ZONES = [
+        { zone: "Front Bumper", k: 1.0, base: 1800, hours: 6.5 },
+        { zone: "Hood & Rail", k: 1.25, base: 3400, hours: 12.0 },
+        { zone: "Quarter Panel", k: 1.15, base: 3900, hours: 15.5 },
+        { zone: "Rear Diffuser", k: 0.9, base: 2200, hours: 5.0 }
+      ];
+      let hullScenario = null;
+
+      const rollScenario = () => {
+        const z = HULL_ZONES[Math.floor(Math.random() * HULL_ZONES.length)];
+        const massKg = 1450 + Math.floor(Math.random() * 650);
+        const speedMph = 18 + Math.floor(Math.random() * 26);
+        const vMs = speedMph * 0.44704;
+        const keKj = Math.round(0.5 * massKg * vMs * vMs / 1000);
+        const crushCm = Number((Math.sqrt(keKj / z.k) * 1.45).toFixed(1));
+        const laborHrs = Number((z.hours + crushCm * 0.35).toFixed(1));
+        const cost = Math.round((z.base + keKj * 16 + laborHrs * 115) / 250) * 250;
+        hullScenario = { zone: z.zone, keKj, crushCm, laborHrs, cost };
+
+        const zoneBadge = document.getElementById("hull-zone-badge");
+        const keEl = document.getElementById("hull-ke");
+        const crushEl = document.getElementById("hull-crush");
+        const hoursEl = document.getElementById("hull-hours");
+        if (zoneBadge) zoneBadge.textContent = `Zone: ${z.zone}`;
+        if (keEl) keEl.textContent = `KE: ${keKj} kJ`;
+        if (crushEl) crushEl.textContent = `Crush: ${crushCm} cm`;
+        if (hoursEl) hoursEl.textContent = `Labor: ${laborHrs} hrs`;
+      };
+
+      const hullGuessInput = document.getElementById("hull-guess");
+      const hullGuessVal = document.getElementById("hull-guess-val");
+      hullGuessInput?.addEventListener("input", () => {
+        if (hullGuessVal) hullGuessVal.textContent = hullGuessInput.value;
+      });
+      document.getElementById("hull-new-btn")?.addEventListener("click", () => {
+        rollScenario();
+        const fb = document.getElementById("hull-feedback");
+        if (fb) fb.textContent = "New Aethelgard crash scenario rolled.";
+      });
+      document.getElementById("hull-submit-btn")?.addEventListener("click", () => {
+        if (!hullScenario) rollScenario();
+        const guess = Number(hullGuessInput?.value || 3500);
+        const diff = Math.abs(guess - hullScenario.cost);
+        const reward = diff <= 500 ? 60 : diff <= 1500 ? 35 : 15;
+        const fb = document.getElementById("hull-feedback");
+        if (fb) {
+          fb.textContent = `AI Cost: $${hullScenario.cost.toLocaleString()} (Off by $${diff.toLocaleString()}) • +${reward} Bay Cred!`;
+        }
+        awardPoints(reward, `Hull estimate +${reward} pts!`);
+      });
+      rollScenario();
+
+      // Grand Codex Mystery Present Drop (24 knowledge gifts)
+      const CODEX_GIFTS = [
+        { title: "Present #01 • Unibody Datum Rule", text: "Always verify 3D laser bench measurements before cutting a quarter panel; a 3 mm rail twist ruins door gaps." },
+        { title: "Present #02 • Aluminum Rivet Bonding", text: "Structural adhesives + self-piercing rivets distribute shear loads without warping thin alloy skins." },
+        { title: "Present #03 • Spectrophotometer Flop", text: "Read metallic paint at 15°, 45°, and 110° angles so gold and silver flake match in sunlight." },
+        { title: "Present #04 • Clearcoat Mil Budget", text: "Keep total refinish film build inside OEM specs (typically 4–7 mils) so UV blockers don't peel early." },
+        { title: "Present #05 • Pre-Scan & Post-Scan", text: "Always pull DTCs before disconnecting batteries and clear/verify after reconnecting ADAS modules." },
+        { title: "Present #06 • Galvanic Barrier", text: "Use isolation tape or OEM coatings between steel fasteners and aluminum subframes to stop corrosion." },
+        { title: "Present #07 • Torque-Angle Bolts", text: "TTY (torque-to-yield) suspension bolts stretch into their elastic-plastic zone—replace them when specified." },
+        { title: "Present #08 • Blend Panel Strategy", text: "Blend basecoat into adjacent fenders/doors when color delta-E exceeds 0.8 so edges disappear." },
+        { title: "Present #09 • HV Service Plug", text: "On EVs, lock out high voltage, wait for capacitor discharge, and verify zero volts with CAT III/IV meters." },
+        { title: "Present #10 • Wheel Hub Runout", text: "Clean rust off hub faces with a non-abrasive disc before mounting rotors to prevent brake judder." },
+        { title: "Present #11 • Radar Bracket Aim", text: "Even a 1° bent bumper bracket can shift emergency braking targets dozens of feet downrange." },
+        { title: "Present #12 • Seam Sealer Texture", text: "Match factory robotic bead width and flat/ribbed profile so PPI inspectors see OEM authenticity." },
+        { title: "Present #13 • VIN Split Awareness", text: "Mid-year build changes can alter harnesses, brackets, and sensors—always decode the full 17-digit VIN." },
+        { title: "Present #14 • Feather-Edging Rules", text: "Taper paint edges smoothly across primer/metal transitions so clearcoat doesn't telegraph sanding rings." },
+        { title: "Present #15 • Subframe Alignment", text: "Use centering pins in subframe bushings before torquing so cradle shift doesn't lock out camber." },
+        { title: "Present #16 • Acoustic Glass", text: "Laminated side glass cuts wind noise and often carries HUD/rain-sensor coatings—check OEM part codes." },
+        { title: "Present #17 • Spot-Weld Count", text: "Match OEM resistance spot-weld spacing and nugget diameter to preserve crumple-zone collapse." },
+        { title: "Present #18 • Cooling Stack Check", text: "Inspect condenser fins, shrouds, and foam seals after front hits so A/C pressures stay in range." },
+        { title: "Present #19 • Tire Load & Speed", text: "Never drop XL load ratings or speed indices on heavy SUVs/EVs just to save on replacement sets." },
+        { title: "Present #20 • Cavity Wax", text: "Fog internal rocker and quarter cavities with corrosion inhibitor after welding to protect from inside out." },
+        { title: "Present #21 • Bumper Clip Audit", text: "Replace snapped retention tabs instead of gluing; sagging covers misalign headlamp washers and radar." },
+        { title: "Present #22 • Booth Flash Times", text: "Respect solvent flash-off windows between coats to prevent solvent pop and hazy clearcoat." },
+        { title: "Present #23 • Steering Angle Reset", text: "Zero the SAS (steering angle sensor) after alignment so stability control doesn't fight you." },
+        { title: "Present #24 • Road QC Checklist", text: "Test cruise/radar, alignment pull, wind leaks, and brake pedal feel before handing over the keys." }
+      ];
+      const openedGifts = new Set(JSON.parse(localStorage.getItem("pc_codex_gifts") || "[]"));
+      const updateGiftCounter = () => {
+        const el = document.getElementById("codex-gift-count");
+        if (el) el.textContent = `Opened: ${openedGifts.size} / ${CODEX_GIFTS.length}`;
+      };
+      updateGiftCounter();
+
+      document.getElementById("codex-gift-btn")?.addEventListener("click", () => {
+        const idx = Math.floor(Math.random() * CODEX_GIFTS.length);
+        const gift = CODEX_GIFTS[idx];
+        const first = !openedGifts.has(idx);
+        openedGifts.add(idx);
+        localStorage.setItem("pc_codex_gifts", JSON.stringify([...openedGifts]));
+        updateGiftCounter();
+        const titleEl = document.getElementById("codex-gift-title");
+        const textEl = document.getElementById("codex-gift-text");
+        if (titleEl) titleEl.textContent = gift.title;
+        if (textEl) textEl.textContent = gift.text;
+        const pts = first ? 20 : 6;
+        awardPoints(pts, `Opened ${gift.title}!`);
+      });
+
+      // Car Industry Field & Parts Sourcing Library
+      const INDUSTRY_FIELDS = {
+        collision: {
+          title: "Collision, Unibody & Structural Frame",
+          summary: "Covers rail pulls, crush-zone replacement, OEM repair procedures, and insurance/estimating standards.",
+          sites: [
+            { label: "I-CAR RTS", url: "https://rts.i-car.com/" },
+            { label: "CCC ONE Info", url: "https://www.cccis.com/" },
+            { label: "Mitchell Cloud", url: "https://www.mitchell.com/" }
+          ],
+          tip: "Pro Tip: Pull OEM structural bulletins before ordering sectioning kits."
+        },
+        paint: {
+          title: "Automotive Paint, Color Match & Refinish",
+          summary: "Covers basecoat/clearcoat chemistry, spray-out cards, spectrophotometer matching, and booth curing.",
+          sites: [
+            { label: "Axalta Refinish", url: "https://www.axalta.com/us/en_US/refinish.html" },
+            { label: "PPG Refinish", url: "https://www.ppgrefinish.com/" },
+            { label: "Sherwin-Williams", url: "https://www.sherwin-automotive.com/" }
+          ],
+          tip: "Pro Tip: Always spray a let-down panel for tri-coat golds and pearls."
+        },
+        adas: {
+          title: "ADAS, Radar, Lidar & Calibration",
+          summary: "Covers static target boards, dynamic road calibrations, windshield camera brackets, and scan tools.",
+          sites: [
+            { label: "Autel ADAS", url: "https://autel.com/" },
+            { label: "Bosch Automotive", url: "https://www.boschautoparts.com/" },
+            { label: "AirPro Diagnostics", url: "https://www.airprodiagnostics.com/" }
+          ],
+          tip: "Pro Tip: Verify tire pressures and ride height before aiming front radar."
+        },
+        ev: {
+          title: "EV & High-Voltage Safety",
+          summary: "Covers HV isolation checks, thermal-runaway containment, battery pack inspection, and cooling loops.",
+          sites: [
+            { label: "SAE Mobilus", url: "https://www.sae.org/" },
+            { label: "NHTSA Recalls", url: "https://www.nhtsa.gov/recalls" },
+            { label: "NFPA EV Safety", url: "https://www.nfpa.org/" }
+          ],
+          tip: "Pro Tip: Log insulation resistance readings in the repair order."
+        },
+        chassis: {
+          title: "Wheels, Alignment, Brakes & Suspension",
+          summary: "Covers 4-wheel alignment angles, hub bearings, coilovers, and star-pattern torque specs.",
+          sites: [
+            { label: "Tire Rack", url: "https://www.tirerack.com/" },
+            { label: "Hunter Engineering", url: "https://www.hunter.com/" },
+            { label: "Brembo Parts", url: "https://www.bremboparts.com/" }
+          ],
+          tip: "Pro Tip: Bounce/settle suspension at curb height before final bushing torque."
+        },
+        parts: {
+          title: "Where to Find OEM, Aftermarket & Salvage Parts",
+          summary: "Use VIN-matched OEM portals for fitment, CAPA/NSF for certified collision parts, and yards for rare trims.",
+          sites: [
+            { label: "RockAuto", url: "https://www.rockauto.com/" },
+            { label: "Car-Part (Salvage)", url: "https://www.car-part.com/" },
+            { label: "FCP Euro", url: "https://www.fcpeuro.com/" },
+            { label: "Summit Racing", url: "https://www.summitracing.com/" }
+          ],
+          tip: "Pro Tip: Cross-check superseded part numbers on dealer EPC catalogs before checkout."
+        }
+      };
+
+      const renderField = (key) => {
+        const data = INDUSTRY_FIELDS[key] || INDUSTRY_FIELDS.collision;
+        const titleEl = document.getElementById("field-title");
+        const sumEl = document.getElementById("field-summary");
+        const sitesEl = document.getElementById("field-sites");
+        const tipEl = document.getElementById("field-pro-tip");
+        if (titleEl) titleEl.textContent = data.title;
+        if (sumEl) sumEl.textContent = data.summary;
+        if (tipEl) tipEl.textContent = data.tip;
+        if (sitesEl) {
+          sitesEl.innerHTML = "";
+          data.sites.forEach((s) => {
+            const a = document.createElement("a");
+            a.className = "btn btn-ghost";
+            a.href = s.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = `${s.label} ↗`;
+            sitesEl.appendChild(a);
+          });
+        }
+      };
+
+      document.querySelectorAll(".field-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.field;
+          document.querySelectorAll(".field-btn").forEach((b) => {
+            b.className = `btn ${b === btn ? "btn-gold" : "btn-ghost"} field-btn`;
+          });
+          renderField(key);
+          awardPoints(5, `Explored ${btn.textContent.trim()}!`);
+        });
+      });
+      renderField("collision");
+
+      // Garage Zoom & Collision Repair Process Inspector
+      const GARAGE_PROCESS = {
+        bumper: {
+          title: "Front Bumper & Radar Fascia",
+          meta: "Est. Repair: 5.5 hrs • Tolerance ±1.5 mm",
+          summary: "Absorbs low-speed impacts, protects condenser airflow, and anchors front radar/camera brackets.",
+          tx: -165,
+          ty: -12,
+          steps: [
+            "Pre-scan DTCs, photograph panel gaps, and mask adjacent fender edges.",
+            "R&I fascia, energy absorber foam, and inspect bracket tabs (replace if cracked).",
+            "Test-fit unpainted OEM cover to verify headlamp washer and grille alignment.",
+            "Refinish with adhesion promoter, basecoat blend, and bake clearcoat; perform ADAS radar aim."
+          ]
+        },
+        hood: {
+          title: "Hood & Upper Frame Rails",
+          meta: "Est. Repair: 11.0 hrs • Tolerance ±2.0 mm",
+          summary: "Controls crumple folding and maintains latch striker geometry under frontal load.",
+          tx: -95,
+          ty: 18,
+          steps: [
+            "Mount vehicle on 3D laser datum bench and verify diagonal rail measurements.",
+            "Pull high-strength steel rails incrementally with controlled heat/tension limits.",
+            "Check hood hinge alignment, striker depth, and under-hood seam sealer beads.",
+            "Feather-edge/prime, spray 2-stage clear, and verify secondary latch engagement."
+          ]
+        },
+        door: {
+          title: "Side Door Skin & Intrusion Beam",
+          meta: "Est. Repair: 8.5 hrs • Tolerance ±1.0 mm",
+          summary: "Deflects side impacts away from occupants and seals cabin acoustics & weatherstripping.",
+          tx: 25,
+          ty: -8,
+          steps: [
+            "Remove interior trim, harness plugs, and glass regulator before pulling/reskinning.",
+            "Inspect inner intrusion beam and hinge pillars for micro-buckling.",
+            "Align door reveal gaps against front fender and rear quarter before final latch torque.",
+            "Blend basecoat into adjacent panels, apply cavity wax, and re-verify window auto-up."
+          ]
+        },
+        quarter: {
+          title: "Quarter Panel & C-Pillar Seam",
+          meta: "Est. Repair: 15.0 hrs • Tolerance ±1.5 mm",
+          summary: "Structural outer shell tied to roof bows and wheelhouse—requires OEM sectioning discipline.",
+          tx: 135,
+          ty: 6,
+          steps: [
+            "Drill out factory resistance spot welds along OEM seam lines without gouging inner metal.",
+            "Dry-fit replacement quarter with clecos and check trunk/taillamp/door margins.",
+            "MIG/MAG plug-weld and apply OEM-profile seam sealer plus internal corrosion cavity wax.",
+            "Block-sand primer guide coats, clearcoat booth bake, and wet-sand/polish to match."
+          ]
+        },
+        rear: {
+          title: "Rear Diffuser, Crash Bar & Exhaust",
+          meta: "Est. Repair: 6.0 hrs • Tolerance ±2.0 mm",
+          summary: "Manages underbody airflow, rear impact bar energy, and parking/backup sensor cones.",
+          tx: 225,
+          ty: -12,
+          steps: [
+            "Inspect rear body panel, tail-lamp pockets, and reinforcement bar mounts.",
+            "Check exhaust hangers and resonator clearance to prevent cabin drone.",
+            "Calibrate rear cross-traffic radar and backup camera guidelines post-assembly."
+          ]
+        }
+      };
+
+      const zoomCanvas = document.getElementById("garage-zoom-canvas");
+      const zoomStage = document.getElementById("garage-zoom-stage");
+      const zoomBadge = document.getElementById("zoom-level-badge");
+      let zoomScale = 1.0;
+      let zoomTx = 0;
+      let zoomTy = 0;
+      let panActive = false;
+      let panStartX = 0;
+      let panStartY = 0;
+
+      const applyZoomTransform = () => {
+        if (zoomCanvas) {
+          zoomCanvas.style.transform = `translate(${zoomTx}px, ${zoomTy}px) scale(${zoomScale})`;
+        }
+        if (zoomBadge) zoomBadge.textContent = `Zoom: ${zoomScale.toFixed(1)}×`;
+      };
+
+      const selectZoomZone = (key, scaleOverride = 1.85) => {
+        const data = GARAGE_PROCESS[key] || GARAGE_PROCESS.bumper;
+        zoomScale = scaleOverride;
+        zoomTx = data.tx;
+        zoomTy = data.ty;
+        applyZoomTransform();
+
+        document.querySelectorAll(".zoom-part-btn").forEach((b) => {
+          b.className = `btn ${b.dataset.zone === key ? "btn-gold" : "btn-ghost"} zoom-part-btn`;
+        });
+        const titleEl = document.getElementById("zoom-part-title");
+        const metaEl = document.getElementById("zoom-part-time");
+        const sumEl = document.getElementById("zoom-part-summary");
+        const stepsEl = document.getElementById("zoom-process-steps");
+        if (titleEl) titleEl.textContent = data.title;
+        if (metaEl) metaEl.textContent = data.meta;
+        if (sumEl) sumEl.textContent = data.summary;
+        if (stepsEl) {
+          stepsEl.innerHTML = "";
+          data.steps.forEach((step) => {
+            const li = document.createElement("li");
+            li.textContent = step;
+            stepsEl.appendChild(li);
+          });
+        }
+        awardPoints(10, `Zoomed into ${data.title}!`);
+      };
+
+      document.querySelectorAll(".zoom-part-btn, .zoom-hotspot").forEach((el) => {
+        el.addEventListener("click", () => selectZoomZone(el.dataset.zone || "bumper"));
+      });
+      document.getElementById("zoom-in-btn")?.addEventListener("click", () => {
+        zoomScale = Math.min(2.4, Number((zoomScale + 0.3).toFixed(1)));
+        applyZoomTransform();
+      });
+      document.getElementById("zoom-out-btn")?.addEventListener("click", () => {
+        zoomScale = Math.max(1.0, Number((zoomScale - 0.3).toFixed(1)));
+        if (zoomScale === 1.0) { zoomTx = 0; zoomTy = 0; }
+        applyZoomTransform();
+      });
+      document.getElementById("zoom-reset-btn")?.addEventListener("click", () => {
+        zoomScale = 1.0;
+        zoomTx = 0;
+        zoomTy = 0;
+        applyZoomTransform();
+      });
+
+      zoomStage?.addEventListener("pointerdown", (e) => {
+        panActive = true;
+        panStartX = e.clientX - zoomTx;
+        panStartY = e.clientY - zoomTy;
+        zoomStage.setPointerCapture(e.pointerId);
+      });
+      zoomStage?.addEventListener("pointermove", (e) => {
+        if (!panActive) return;
+        zoomTx = Math.max(-260, Math.min(260, e.clientX - panStartX));
+        zoomTy = Math.max(-90, Math.min(90, e.clientY - panStartY));
+        applyZoomTransform();
+      });
+      const stopPan = () => { panActive = false; };
+      zoomStage?.addEventListener("pointerup", stopPan);
+      zoomStage?.addEventListener("pointercancel", stopPan);
+      selectZoomZone("bumper", 1.0);
+
+      document.getElementById("demo-cred-btn")?.addEventListener("click", () => {
+        awardPoints(50, "+50 Bay Cred added!");
+      });
+
+      // Menu & guard
+      const menuBtn = document.querySelector(".menu-toggle");
+      const navLinks = document.getElementById("nav-links");
+      menuBtn?.addEventListener("click", () => {
+        const open = navLinks?.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(Boolean(open)));
+      });
+
+      const guardEl = document.getElementById("preview-guard");
+      const guardMsg = document.getElementById("preview-guard-msg");
+      window.addEventListener("error", (ev) => {
+        if (guardEl && guardMsg) {
+          guardMsg.textContent = `Preview hiccup: ${ev.message || "script error"}`;
+          guardEl.classList.add("show");
+        }
+      });
+      document.getElementById("preview-reset-btn")?.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        flybyOverlay?.classList.remove("active");
+        showBubble("View reset!");
+      });
+      document.getElementById("preview-copy-btn")?.addEventListener("click", () => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = document.documentElement.outerHTML;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showBubble("HTML copied!");
+        } catch (_) {}
+      });
+
+      fab?.addEventListener("click", () => {
+        const open = popover?.classList.toggle("open");
+        fab.setAttribute("aria-expanded", String(Boolean(open)));
+      });
+      wpClose?.addEventListener("click", () => {
+        popover?.classList.remove("open");
+        fab?.setAttribute("aria-expanded", "false");
+      });
+      let tipIdx = 0;
+      wpTipBtn?.addEventListener("click", () => {
+        showBubble(TIPS[tipIdx % TIPS.length]);
+        tipIdx += 1;
+      });
+
+      updateCredUI();
+    })();
+  </script>
+</body>
+</html>
