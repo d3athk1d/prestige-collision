@@ -1,14 +1,274 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="style.css">
-    <title>Prestige Collision | Home</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prestige Collision | Auto Body, Paint &amp; Claim Repair</title>
+  <meta name="description" content="Collision repair, color-matched refinishing, frame alignment, and fast photo estimates from Prestige Collision." />
+
+  <!-- Open Graph (link previews on SMS, Instagram, iMessage) -->
+  <meta property="og:title" content="Prestige Collision" />
+  <meta property="og:description" content="OEM-standard collision repair, dent restoration, and stress-free insurance estimates." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://d3athk1d.github.io/prestige-collision/" />
+
+  <!-- Relative stylesheet so it works on /prestige-collision/ AND custom domains -->
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Local Business Schema (update phone, address, and URL before launch) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Prestige Collision",
+    "url": "https://d3athk1d.github.io/prestige-collision/",
+    "telephone": "+1-555-019-2834",
+    "openingHours": [
+      "Mo-Fr 08:00-18:00",
+      "Sa 09:00-14:00"
+    ]
+  }
+  </script>
 </head>
 <body>
-    <header><h1>Welcome to Prestige Collision</h1></header>
-    <div class="container">
-        <p>Professional auto body repair services.</p>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        Prestige Collision
+        <span>Auto Body &amp; Refinishing</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">Menu</button>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="./index.html" aria-current="page">Home</a>
+        <a href="./services.html">Services</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="tel:+15550192834">Call Shop</a>
+        <a class="btn btn-primary" href="#estimate">Get Estimate</a>
+      </div>
     </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Online Booking Open &bull; Insurance-Friendly</span>
+          <h1>Factory-grade collision repair without the runaround.</h1>
+          <p class="lead">
+            From fender benders and hail dents to structural alignment and multi-stage paint matching,
+            we restore your vehicle safely and keep your claim moving.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#estimate">Start Photo Estimate</a>
+            <a class="btn btn-ghost" href="./services.html">Explore Services</a>
+          </div>
+
+          <div class="trust-strip">
+            <div class="trust-item">
+              <strong>All Insurers</strong>
+              <span>Direct claim support</span>
+            </div>
+            <div class="trust-item">
+              <strong>Color Match</strong>
+              <span>Spectrophotometer booth</span>
+            </div>
+            <div class="trust-item">
+              <strong>Structural</strong>
+              <span>Laser frame specs</span>
+            </div>
+            <div class="trust-item">
+              <strong>Warranty</strong>
+              <span>Written workmanship</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional: set data-endpoint="https://formspree.io/f/YOUR_ID" for direct web leads -->
+        <aside class="card" id="estimate" aria-label="Quick Estimate Form">
+          <h2>Request an Estimate</h2>
+          <form class="form-grid" id="estimate-form" data-endpoint="">
+            <div class="form-row">
+              <div>
+                <label for="name">Your Name</label>
+                <input id="name" name="name" type="text" required placeholder="Alex Rivera" />
+              </div>
+              <div>
+                <label for="phone">Phone or Email</label>
+                <input id="phone" name="contact" type="text" required placeholder="(555) 234-5678" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="vehicle">Year / Make / Model</label>
+                <input id="vehicle" name="vehicle" type="text" required placeholder="2023 Honda Accord" />
+              </div>
+              <div>
+                <label for="insurance">Insurance Status</label>
+                <select id="insurance" name="insurance">
+                  <option value="Claim Open">Claim Already Open</option>
+                  <option value="Filing Soon">Planning to File</option>
+                  <option value="Out of Pocket">Customer Pay / Cash</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="damage">Damage Notes</label>
+              <textarea id="damage" name="damage" rows="3" required placeholder="Rear bumper scrape, trunk alignment, parking sensor warning..."></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Send Estimate Request</button>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Capabilities</span>
+            <h2>Built for daily drivers, fleets, and late-model builds.</h2>
+          </div>
+          <p>Every repair follows documented teardown, parts verification, and pre-/post-scan checks.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="service-card">
+            <span class="tag">Collision</span>
+            <h3>Body &amp; Panel Replacement</h3>
+            <p>Precision panel fitment, bumper restoration, hood/door alignment, and OEM or CAPA-approved parts.</p>
+          </article>
+          <article class="service-card">
+            <span class="tag">Refinish</span>
+            <h3>Paint &amp; Clearcoat Booth</h3>
+            <p>Digital color matching, blend panels, wet-sanding, and bake-cured clearcoat for factory depth.</p>
+          </article>
+          <article class="service-card">
+            <span class="tag">Claims</span>
+            <h3>Supplement &amp; Rental Help</h3>
+            <p>Photo documentation, adjuster communication, and clear timelines so you aren't stuck chasing updates.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">How It Works</span>
+            <h2>Four steps from impact to keys in hand.</h2>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <strong>Intake &amp; Photos</strong>
+            <p class="lead">Submit damage details or drop in for a walk-around inspection.</p>
+          </div>
+          <div class="step">
+            <strong>Teardown &amp; Blueprint</strong>
+            <p class="lead">We inspect hidden brackets, sensors, and supplements before ordering.</p>
+          </div>
+          <div class="step">
+            <strong>Repair &amp; Paint</strong>
+            <p class="lead">Structural pulls, metalwork, priming, and booth refinishing.</p>
+          </div>
+          <div class="step">
+            <strong>QC &amp; Delivery</strong>
+            <p class="lead">Road test, diagnostic scan, wash, and final walkthrough.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">FAQ</span>
+            <h2>Common questions before you book.</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Can I choose Prestige Collision even if my insurer recommends another shop?</summary>
+            <p>Yes. You have the right to select your repair facility; we work directly with your adjuster on documentation and approvals.</p>
+          </details>
+          <details>
+            <summary>How long does a typical collision repair take?</summary>
+            <p>Minor dent or bumper work can take a few days, while structural repairs or backordered parts can run longer once teardown is complete.</p>
+          </details>
+          <details>
+            <summary>Do you handle customer-pay (non-insurance) jobs?</summary>
+            <p>Yes. Select "Customer Pay / Cash" in the estimate form for transparent itemized quotes.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong class="brand">Prestige Collision</strong>
+        <p>Update the phone number, email, and address before going live.</p>
+      </div>
+      <div>
+        <strong>Pages</strong>
+        <p><a href="./index.html">Home</a><br /><a href="./services.html">Services</a><br /><a href="#estimate">Estimate Form</a></p>
+      </div>
+      <div>
+        <strong>Hours</strong>
+        <p>Mon–Fri: 8:00 AM – 6:00 PM<br />Sat: 9:00 AM – 2:00 PM<br />Sun: Closed</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector(".menu-toggle");
+    const nav = document.getElementById("nav-links");
+    toggle?.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+
+    const form = document.getElementById("estimate-form");
+    const status = document.getElementById("form-status");
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const endpoint = form.dataset.endpoint?.trim();
+
+      if (endpoint) {
+        status.textContent = "Submitting estimate request...";
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            body: data,
+            headers: { Accept: "application/json" }
+          });
+          if (!res.ok) throw new Error("Network response was not ok");
+          form.reset();
+          status.textContent = "Estimate received. We will reach out shortly.";
+          return;
+        } catch {
+          status.textContent = "Couldn't send directly—opening email fallback...";
+        }
+      }
+
+      const subject = encodeURIComponent(`Estimate Request: ${data.get("vehicle")}`);
+      const body = encodeURIComponent(
+        `Name: ${data.get("name")}\nContact: ${data.get("contact")}\nVehicle: ${data.get("vehicle")}\nInsurance: ${data.get("insurance")}\n\nDamage:\n${data.get("damage")}`
+      );
+      status.textContent = "Opening your email client with a pre-filled estimate request...";
+      window.location.href = `mailto:estimates@prestigecollision.example?subject=${subject}&body=${body}`;
+    });
+  </script>
 </body>
 </html>
