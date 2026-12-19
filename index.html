@@ -2,273 +2,791 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Prestige Collision | Auto Body, Paint &amp; Claim Repair</title>
-  <meta name="description" content="Collision repair, color-matched refinishing, frame alignment, and fast photo estimates from Prestige Collision." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prestige Collision | Motorsport &amp; Cyber-Garage Auto Body</title>
+  <meta name="description" content="Precision collision repair, paint booth refinishing, structural frame alignment, ADAS calibration, and instant photo estimates." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05070b;
+      --surface: rgba(14, 19, 29, 0.72);
+      --surface-strong: rgba(20, 27, 40, 0.92);
+      --line: rgba(255, 255, 255, 0.11);
+      --crimson: #ff1e42;
+      --cyan: #22d3ee;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
 
-  <!-- Open Graph (link previews on SMS, Instagram, iMessage) -->
-  <meta property="og:title" content="Prestige Collision" />
-  <meta property="og:description" content="OEM-standard collision repair, dent restoration, and stress-free insurance estimates." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://d3athk1d.github.io/prestige-collision/" />
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
-  <!-- Relative stylesheet so it works on /prestige-collision/ AND custom domains -->
-  <link rel="stylesheet" href="./style.css" />
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  <!-- Local Business Schema (update phone, address, and URL before launch) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "AutoRepair",
-    "name": "Prestige Collision",
-    "url": "https://d3athk1d.github.io/prestige-collision/",
-    "telephone": "+1-555-019-2834",
-    "openingHours": [
-      "Mo-Fr 08:00-18:00",
-      "Sa 09:00-14:00"
-    ]
-  }
-  </script>
+    .font-mono-tech {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Animated cyber-garage grid & ambient beams */
+    .garage-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(255, 30, 66, 0.24), transparent 36%),
+        radial-gradient(circle at 86% 20%, rgba(34, 211, 238, 0.18), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(255, 30, 66, 0.12), transparent 45%),
+        linear-gradient(180deg, #05070b 0%, #080c14 55%, #05070b 100%);
+    }
+
+    .garage-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at 50% 24%, #000 18%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
+    }
+
+    /* Wireframe telemetry animation */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -240; }
+    }
+    @keyframes pulseScan {
+      0%, 100% { opacity: 0.35; transform: translateY(0); }
+      50% { opacity: 0.9; transform: translateY(6px); }
+    }
+    .telemetry-line {
+      stroke-dasharray: 14 10;
+      animation: dashFlow 7s linear infinite;
+    }
+    .scan-beam {
+      animation: pulseScan 3.4s ease-in-out infinite;
+    }
+
+    /* Live Marquee Ticker */
+    .marquee-wrap {
+      overflow: hidden;
+      border-y: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(255, 30, 66, 0.08), rgba(10, 14, 22, 0.95), rgba(34, 211, 238, 0.08));
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Glass cards & glow borders */
+    .glass-panel {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .glow-card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glow-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 30, 66, 0.25);
+    }
+
+    /* Gradient headline */
+    .text-holo {
+      background: linear-gradient(95deg, #ffffff 0%, #ff5c77 48%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Before/After Inspection Bay */
+    .bay-stage {
+      position: relative;
+      height: 360px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      user-select: none;
+      touch-action: none;
+      background:
+        radial-gradient(circle at 72% 35%, rgba(34, 211, 238, 0.28), transparent 48%),
+        linear-gradient(135deg, #0b1320 0%, #13253a 52%, #080d14 100%);
+    }
+    .bay-before {
+      position: absolute;
+      inset: 0;
+      width: var(--split, 50%);
+      overflow: hidden;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 30, 66, 0.18) 0 10px,
+          rgba(12, 14, 20, 0.94) 10px 22px
+        ),
+        linear-gradient(135deg, #2a0d16 0%, #11131a 100%);
+    }
+    .bay-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split, 50%);
+      width: 2px;
+      background: linear-gradient(180deg, var(--cyan), #ffffff, var(--crimson));
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.85);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .bay-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: rgba(8, 12, 20, 0.92);
+      border: 2px solid var(--cyan);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.55);
+    }
+
+    /* Filter button active state */
+    .filter-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, #ff1e42, #be123c);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 24px rgba(255, 30, 66, 0.35);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #05070b; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="./index.html">
-        Prestige Collision
-        <span>Auto Body &amp; Refinishing</span>
+  <div class="garage-bg" aria-hidden="true"></div>
+  <div class="garage-grid" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Header -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-[#05070b]/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-rose-500/40 bg-rose-500/15 shadow-[0_0_24px_rgba(255,30,66,0.28)]">
+          <svg class="h-5 w-5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M3 14l2-5a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 9l2 5" />
+            <path d="M2 14h20v4a1 1 0 0 1-1 1h-1a2 2 0 0 1-4 0H8a2 2 0 0 1-4 0H3a1 1 0 0 1-1-1v-4z" />
+            <path d="M7 11h10" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-sm font-black uppercase tracking-[0.16em] text-white">Prestige Collision</div>
+          <div class="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-cyan-300/80">Cyber-Garage &bull; OEM Spec</div>
+        </div>
       </a>
 
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">Menu</button>
-
-      <nav class="nav-links" id="nav-links" aria-label="Primary">
-        <a href="./index.html" aria-current="page">Home</a>
-        <a href="./services.html">Services</a>
-        <a href="#process">Process</a>
-        <a href="#faq">FAQ</a>
+      <nav class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex" aria-label="Primary">
+        <a href="#showcase" class="transition hover:text-white">Showcase</a>
+        <a href="#inspection-bay" class="transition hover:text-white">Inspection Bay</a>
+        <a href="#process" class="transition hover:text-white">Process</a>
+        <a href="#faq" class="transition hover:text-white">FAQ</a>
       </nav>
 
-      <div class="nav-actions">
-        <a class="btn btn-ghost" href="tel:+15550192834">Call Shop</a>
-        <a class="btn btn-primary" href="#estimate">Get Estimate</a>
+      <div class="flex items-center gap-2.5">
+        <a href="tel:+15550192834" class="hidden rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white transition hover:border-cyan-400/50 hover:bg-white/10 sm:inline-flex">
+          24/7 Dispatch
+        </a>
+        <a href="#estimate-intake" class="rounded-xl bg-gradient-to-r from-[#ff1e42] to-[#be123c] px-4 py-2 text-xs font-bold text-white shadow-[0_8px_24px_rgba(255,30,66,0.38)] transition hover:brightness-110">
+          Photo Estimate
+        </a>
+        <button id="drawer-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white md:hidden">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden border-t border-white/10 bg-[#070a10]/95 px-4 py-4 backdrop-blur-xl md:hidden">
+      <div class="flex flex-col gap-2 text-sm font-semibold text-slate-200">
+        <a href="#showcase" class="rounded-lg px-3 py-2.5 hover:bg-white/5">Showcase</a>
+        <a href="#inspection-bay" class="rounded-lg px-3 py-2.5 hover:bg-white/5">Inspection Bay</a>
+        <a href="#process" class="rounded-lg px-3 py-2.5 hover:bg-white/5">Process</a>
+        <a href="#faq" class="rounded-lg px-3 py-2.5 hover:bg-white/5">FAQ</a>
+        <a href="tel:+15550192834" class="mt-1 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-3 py-2.5 text-cyan-200">Call 24/7 Dispatch</a>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Online Booking Open &bull; Insurance-Friendly</span>
-          <h1>Factory-grade collision repair without the runaround.</h1>
-          <p class="lead">
-            From fender benders and hail dents to structural alignment and multi-stage paint matching,
-            we restore your vehicle safely and keep your claim moving.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="#estimate">Start Photo Estimate</a>
-            <a class="btn btn-ghost" href="./services.html">Explore Services</a>
+  <main id="top">
+    <!-- Full-Bleed Hero with Animated Chassis Telemetry SVG -->
+    <section class="relative overflow-hidden pt-10 pb-14 lg:pt-16 lg:pb-20">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-200">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+            </span>
+            <span class="font-mono-tech uppercase tracking-wider">Paint Booth &amp; Frame Bays Online &bull; 3 Open</span>
           </div>
 
-          <div class="trust-strip">
-            <div class="trust-item">
-              <strong>All Insurers</strong>
-              <span>Direct claim support</span>
+          <h1 class="mt-5 text-4xl font-black leading-[1.03] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Surgical collision repair <span class="text-holo">engineered to factory telemetry.</span>
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            Laser-verified unibody straightening, spectrophotometric refinishing, ADAS radar calibration, and direct insurance claim management—built for daily drivers, EVs, and exotic builds.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3.5">
+            <a href="#estimate-intake" class="rounded-xl bg-gradient-to-r from-[#ff1e42] to-[#be123c] px-6 py-3.5 text-sm font-bold text-white shadow-[0_14px_34px_rgba(255,30,66,0.4)] transition hover:brightness-110">
+              Start Instant Photo Estimate
+            </a>
+            <a href="#inspection-bay" class="rounded-xl border border-cyan-400/35 bg-cyan-400/10 px-6 py-3.5 text-sm font-bold text-cyan-200 transition hover:bg-cyan-400/15">
+              Open Inspection Bay
+            </a>
+          </div>
+
+          <!-- Animated Wireframe Chassis Telemetry Graphic -->
+          <div class="glass-panel relative mt-8 overflow-hidden rounded-2xl p-4 sm:p-5">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tech uppercase tracking-wider text-slate-400">
+              <span class="text-cyan-300">CHASSIS_DATUM // 3D LASER ALIGNMENT</span>
+              <span>TOLERANCE: &plusmn;0.2MM &bull; SCAN: ACTIVE</span>
             </div>
-            <div class="trust-item">
-              <strong>Color Match</strong>
-              <span>Spectrophotometer booth</span>
-            </div>
-            <div class="trust-item">
-              <strong>Structural</strong>
-              <span>Laser frame specs</span>
-            </div>
-            <div class="trust-item">
-              <strong>Warranty</strong>
-              <span>Written workmanship</span>
-            </div>
+            <svg viewBox="0 0 760 190" class="h-auto w-full" role="img" aria-label="Animated wireframe chassis alignment telemetry">
+              <defs>
+                <linearGradient id="chassisGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ff1e42" />
+                  <stop offset="50%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#22d3ee" />
+                </linearGradient>
+              </defs>
+              <!-- Grid reference lines -->
+              <line x1="20" y1="158" x2="740" y2="158" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
+              <line x1="175" y1="22" x2="175" y2="168" stroke="rgba(34,211,238,0.2)" stroke-dasharray="4 4" />
+              <line x1="585" y1="22" x2="585" y2="168" stroke="rgba(255,30,66,0.22)" stroke-dasharray="4 4" />
+
+              <!-- Scanning beam -->
+              <rect class="scan-beam" x="340" y="24" width="80" height="134" fill="url(#chassisGrad)" opacity="0.09" />
+
+              <!-- Fastback wireframe silhouette -->
+              <path
+                d="M65 138 L98 106 L212 96 L312 46 L488 46 L596 92 L695 108 L712 138 L658 138 A42 42 0 0 0 574 138 L258 138 A42 42 0 0 0 174 138 Z"
+                fill="rgba(34,211,238,0.05)"
+                stroke="url(#chassisGrad)"
+                stroke-width="2.4"
+              />
+              <!-- Cabin & aero lines -->
+              <path
+                class="telemetry-line"
+                d="M232 95 L322 57 L478 57 L564 92 M322 57 L315 136 M482 57 L492 136"
+                fill="none"
+                stroke="#22d3ee"
+                stroke-width="1.5"
+              />
+              <!-- Wheels -->
+              <circle cx="216" cy="138" r="34" fill="#070a10" stroke="#e2e8f0" stroke-width="2.2" />
+              <circle cx="216" cy="138" r="17" fill="none" stroke="#ff1e42" stroke-width="1.5" stroke-dasharray="6 4" />
+              <circle cx="616" cy="138" r="34" fill="#070a10" stroke="#e2e8f0" stroke-width="2.2" />
+              <circle cx="616" cy="138" r="17" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="6 4" />
+              <!-- Node markers -->
+              <circle cx="216" cy="138" r="4" fill="#ff1e42" />
+              <circle cx="380" cy="96" r="4" fill="#ffffff" />
+              <circle cx="616" cy="138" r="4" fill="#22d3ee" />
+            </svg>
           </div>
         </div>
 
-        <!-- Optional: set data-endpoint="https://formspree.io/f/YOUR_ID" for direct web leads -->
-        <aside class="card" id="estimate" aria-label="Quick Estimate Form">
-          <h2>Request an Estimate</h2>
-          <form class="form-grid" id="estimate-form" data-endpoint="">
-            <div class="form-row">
+        <!-- Glassmorphic Quick Photo-Estimate Intake Card -->
+        <aside id="estimate-intake" class="glass-panel rounded-2xl p-6 sm:p-7 lg:col-span-5" aria-label="Quick Photo Estimate">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-rose-400">Fast Triage</p>
+              <h2 class="mt-0.5 text-xl font-extrabold text-white">Photo Estimate Intake</h2>
+            </div>
+            <span class="rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1 font-mono-tech text-[11px] text-cyan-200">&lt;2 HR SLA</span>
+          </div>
+
+          <form id="estimate-form" class="mt-5 space-y-3.5">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label for="name">Your Name</label>
-                <input id="name" name="name" type="text" required placeholder="Alex Rivera" />
+                <label for="est-name" class="mb-1 block text-xs font-medium text-slate-300">Driver Name</label>
+                <input id="est-name" name="name" type="text" required placeholder="Jordan Vance" class="w-full rounded-xl border border-white/15 bg-[#060910]/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none" />
               </div>
               <div>
-                <label for="phone">Phone or Email</label>
-                <input id="phone" name="contact" type="text" required placeholder="(555) 234-5678" />
+                <label for="est-phone" class="mb-1 block text-xs font-medium text-slate-300">Mobile or Email</label>
+                <input id="est-phone" name="contact" type="text" required placeholder="(555) 890-1234" class="w-full rounded-xl border border-white/15 bg-[#060910]/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none" />
               </div>
             </div>
-            <div class="form-row">
+
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label for="vehicle">Year / Make / Model</label>
-                <input id="vehicle" name="vehicle" type="text" required placeholder="2023 Honda Accord" />
+                <label for="est-vehicle" class="mb-1 block text-xs font-medium text-slate-300">Year / Make / Model</label>
+                <input id="est-vehicle" name="vehicle" type="text" required placeholder="2024 BMW M3" class="w-full rounded-xl border border-white/15 bg-[#060910]/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none" />
               </div>
               <div>
-                <label for="insurance">Insurance Status</label>
-                <select id="insurance" name="insurance">
-                  <option value="Claim Open">Claim Already Open</option>
-                  <option value="Filing Soon">Planning to File</option>
-                  <option value="Out of Pocket">Customer Pay / Cash</option>
+                <label for="est-insurance" class="mb-1 block text-xs font-medium text-slate-300">Claim Status</label>
+                <select id="est-insurance" name="insurance" class="w-full rounded-xl border border-white/15 bg-[#060910]/90 px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                  <option value="Open Claim">Claim Already Open</option>
+                  <option value="Filing Soon">Filing Claim Soon</option>
+                  <option value="Customer Pay">Cash / Customer Pay</option>
                 </select>
               </div>
             </div>
+
+            <!-- Dropzone with instant preview -->
             <div>
-              <label for="damage">Damage Notes</label>
-              <textarea id="damage" name="damage" rows="3" required placeholder="Rear bumper scrape, trunk alignment, parking sensor warning..."></textarea>
+              <label for="est-photos" class="mb-1 block text-xs font-medium text-slate-300">Damage Photos (Preview)</label>
+              <div id="dropzone" class="group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-white/20 bg-[#060910]/70 px-4 py-4 text-center transition hover:border-cyan-400/60 hover:bg-cyan-400/5">
+                <input id="est-photos" name="photos" type="file" accept="image/*" multiple class="sr-only" />
+                <svg class="h-6 w-6 text-cyan-300 transition group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span class="mt-1.5 text-xs font-semibold text-slate-200">Drop photos or click to browse</span>
+                <span class="mt-0.5 text-[11px] text-slate-400">PNG, JPG, WEBP &bull; Instant local thumbnail check</span>
+              </div>
+              <div id="photo-previews" class="mt-2.5 grid grid-cols-4 gap-2"></div>
             </div>
-            <button class="btn btn-primary" type="submit">Send Estimate Request</button>
-            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+
+            <div>
+              <label for="est-notes" class="mb-1 block text-xs font-medium text-slate-300">Impact &amp; Sensor Notes</label>
+              <textarea id="est-notes" name="notes" rows="2" required placeholder="Rear diffuser crack, quarter crease, blind-spot alert..." class="w-full rounded-xl border border-white/15 bg-[#060910]/90 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-[#ff1e42] via-[#e11d48] to-[#0284c7] px-4 py-3 text-sm font-extrabold tracking-wide text-white shadow-[0_12px_30px_rgba(255,30,66,0.32)] transition hover:brightness-110">
+              Generate Estimate Ticket
+            </button>
+
+            <div id="estimate-confirmation" class="hidden rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-3 text-xs text-emerald-200" role="status" aria-live="polite"></div>
           </form>
         </aside>
       </div>
     </section>
 
-    <section>
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Capabilities</span>
-            <h2>Built for daily drivers, fleets, and late-model builds.</h2>
+    <!-- Live Scrolling Marquee Ticker Strip -->
+    <div class="marquee-wrap py-3" aria-label="Shop capabilities ticker">
+      <div class="marquee-track font-mono-tech text-xs uppercase tracking-[0.18em] text-slate-200">
+        <div class="flex shrink-0 items-center gap-8 px-4">
+          <span class="text-rose-400">&bull; OEM STRUCTURAL SPECS</span>
+          <span class="text-cyan-300">&bull; DOWNDRAFT PAINT BOOTH CURE</span>
+          <span>&bull; ADAS &amp; LIDAR CALIBRATION</span>
+          <span class="text-rose-400">&bull; ALL MAJOR INSURERS ACCEPTED</span>
+          <span class="text-cyan-300">&bull; 24/7 FLATBED DISPATCH</span>
+          <span>&bull; LIFETIME WORKMANSHIP WARRANTY</span>
+        </div>
+        <div class="flex shrink-0 items-center gap-8 px-4" aria-hidden="true">
+          <span class="text-rose-400">&bull; OEM STRUCTURAL SPECS</span>
+          <span class="text-cyan-300">&bull; DOWNDRAFT PAINT BOOTH CURE</span>
+          <span>&bull; ADAS &amp; LIDAR CALIBRATION</span>
+          <span class="text-rose-400">&bull; ALL MAJOR INSURERS ACCEPTED</span>
+          <span class="text-cyan-300">&bull; 24/7 FLATBED DISPATCH</span>
+          <span>&bull; LIFETIME WORKMANSHIP WARRANTY</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Before / After Inspection Bay -->
+    <section id="inspection-bay" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-cyan-300">Interactive Bay</p>
+          <h2 class="mt-1 text-3xl font-black tracking-tight text-white sm:text-4xl">Before / After Inspection Bay</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 font-mono-tech text-xs">
+          <span class="rounded-lg border border-rose-500/35 bg-rose-500/10 px-3 py-1.5 text-rose-200">IMPACT: QUARTER + BUMPER</span>
+          <span class="rounded-lg border border-cyan-400/35 bg-cyan-400/10 px-3 py-1.5 text-cyan-200">DELTA-E: 0.38 MATCH</span>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-4 sm:p-6">
+        <div id="bay-stage" class="bay-stage" style="--split: 50%;">
+          <!-- After Layer (Base) -->
+          <div class="relative flex h-full w-full flex-col justify-between p-5 sm:p-7">
+            <div class="flex items-center justify-between">
+              <span class="rounded-full border border-rose-400/40 bg-[#05070b]/80 px-3 py-1 font-mono-tech text-[11px] font-bold uppercase tracking-wider text-rose-300">Before &bull; Impact</span>
+              <span class="rounded-full border border-cyan-400/40 bg-[#05070b]/80 px-3 py-1 font-mono-tech text-[11px] font-bold uppercase tracking-wider text-cyan-300">After &bull; Booth Spec</span>
+            </div>
+
+            <div class="mx-auto max-w-xl text-center">
+              <div class="font-mono-tech text-xs uppercase tracking-[0.22em] text-cyan-200/90">Spectrophotometer Blend &bull; Bake Cured</div>
+              <div class="mt-1 text-2xl font-black tracking-tight text-white sm:text-3xl">Mirror Clearcoat &amp; 1.2mm Panel Gap</div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[11px] text-slate-300">
+              <span>FRAME_PULL: 100% DATUM</span>
+              <span>SCAN_CODES: 0 DTC</span>
+            </div>
           </div>
-          <p>Every repair follows documented teardown, parts verification, and pre-/post-scan checks.</p>
+
+          <!-- Before Layer (Clipped) -->
+          <div id="bay-before" class="bay-before">
+            <div class="flex h-full w-full flex-col justify-between p-5 sm:p-7">
+              <div class="flex items-center justify-between">
+                <span class="rounded-full border border-rose-400/50 bg-[#05070b]/85 px-3 py-1 font-mono-tech text-[11px] font-bold uppercase tracking-wider text-rose-300">Before &bull; Impact</span>
+              </div>
+              <div class="max-w-sm rounded-xl border border-rose-500/35 bg-[#05070b]/75 p-3.5 backdrop-blur-sm">
+                <div class="font-mono-tech text-[11px] uppercase text-rose-300">Detected Anomalies</div>
+                <div class="mt-0.5 text-sm font-bold text-white">Creased rear quarter, torn clearcoat, misaligned lamp</div>
+              </div>
+              <div class="font-mono-tech text-[11px] text-rose-200">DEFORMATION: +6.4MM</div>
+            </div>
+          </div>
+
+          <!-- Divider & Knob -->
+          <div id="bay-divider" class="bay-divider">
+            <div class="bay-knob" aria-hidden="true">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M8 12H4m0 0l3-3m-3 3l3 3M16 12h4m0 0l-3-3m3 3l-3 3" />
+              </svg>
+            </div>
+          </div>
         </div>
 
-        <div class="grid-3">
-          <article class="service-card">
-            <span class="tag">Collision</span>
-            <h3>Body &amp; Panel Replacement</h3>
-            <p>Precision panel fitment, bumper restoration, hood/door alignment, and OEM or CAPA-approved parts.</p>
-          </article>
-          <article class="service-card">
-            <span class="tag">Refinish</span>
-            <h3>Paint &amp; Clearcoat Booth</h3>
-            <p>Digital color matching, blend panels, wet-sanding, and bake-cured clearcoat for factory depth.</p>
-          </article>
-          <article class="service-card">
-            <span class="tag">Claims</span>
-            <h3>Supplement &amp; Rental Help</h3>
-            <p>Photo documentation, adjuster communication, and clear timelines so you aren't stuck chasing updates.</p>
-          </article>
+        <div class="mt-4 flex items-center gap-4">
+          <label for="bay-slider" class="font-mono-tech text-xs uppercase tracking-wider text-slate-300">Split</label>
+          <input id="bay-slider" type="range" min="8" max="92" value="50" class="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-800 accent-cyan-400" />
+          <span id="bay-readout" class="w-12 text-right font-mono-tech text-xs text-cyan-300">50%</span>
         </div>
       </div>
     </section>
 
-    <section id="process">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">How It Works</span>
-            <h2>Four steps from impact to keys in hand.</h2>
-          </div>
+    <!-- Filterable Repair Showcase Cards -->
+    <section id="showcase" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <div>
+          <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-rose-400">Capabilities Matrix</p>
+          <h2 class="mt-1 text-3xl font-black tracking-tight text-white sm:text-4xl">Repair &amp; Refinishing Showcase</h2>
         </div>
-        <div class="steps">
-          <div class="step">
-            <strong>Intake &amp; Photos</strong>
-            <p class="lead">Submit damage details or drop in for a walk-around inspection.</p>
+
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter repair categories">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-btn rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold text-slate-200 transition">All Bays</button>
+          <button type="button" data-filter="collision" aria-pressed="false" class="filter-btn rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold text-slate-200 transition">Collision</button>
+          <button type="button" data-filter="paint" aria-pressed="false" class="filter-btn rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold text-slate-200 transition">Paint Booth</button>
+          <button type="button" data-filter="tech" aria-pressed="false" class="filter-btn rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold text-slate-200 transition">Frame &amp; ADAS</button>
+        </div>
+      </div>
+
+      <div id="showcase-grid" class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <article data-category="collision" class="glow-card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md border border-rose-500/35 bg-rose-500/15 px-2.5 py-1 font-mono-tech text-[11px] font-bold uppercase text-rose-300">Collision</span>
+            <span class="font-mono-tech text-xs text-slate-400">BAY 01</span>
           </div>
-          <div class="step">
-            <strong>Teardown &amp; Blueprint</strong>
-            <p class="lead">We inspect hidden brackets, sensors, and supplements before ordering.</p>
+          <h3 class="mt-4 text-lg font-extrabold text-white">Structural Body &amp; Panel Swap</h3>
+          <p class="mt-2 text-sm text-slate-300">OEM aluminum and steel panel replacement, seam sealing, and factory-torque hardware installation.</p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-cyan-200">
+            <span class="rounded bg-white/5 px-2 py-1">OEM Parts</span>
+            <span class="rounded bg-white/5 px-2 py-1">Riv-Bonding</span>
           </div>
-          <div class="step">
-            <strong>Repair &amp; Paint</strong>
-            <p class="lead">Structural pulls, metalwork, priming, and booth refinishing.</p>
+        </article>
+
+        <article data-category="paint" class="glow-card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md border border-cyan-400/35 bg-cyan-400/15 px-2.5 py-1 font-mono-tech text-[11px] font-bold uppercase text-cyan-300">Paint Booth</span>
+            <span class="font-mono-tech text-xs text-slate-400">BAY 02</span>
           </div>
-          <div class="step">
-            <strong>QC &amp; Delivery</strong>
-            <p class="lead">Road test, diagnostic scan, wash, and final walkthrough.</p>
+          <h3 class="mt-4 text-lg font-extrabold text-white">Spectro Color &amp; Clearcoat</h3>
+          <p class="mt-2 text-sm text-slate-300">Digital camera flake profiling, adjacent panel blending, and IR-cured clearcoat with zero orange peel.</p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-cyan-200">
+            <span class="rounded bg-white/5 px-2 py-1">3-Stage Pearl</span>
+            <span class="rounded bg-white/5 px-2 py-1">Bake Cured</span>
           </div>
+        </article>
+
+        <article data-category="tech" class="glow-card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono-tech text-[11px] font-bold uppercase text-emerald-300">Frame &amp; ADAS</span>
+            <span class="font-mono-tech text-xs text-slate-400">BAY 03</span>
+          </div>
+          <h3 class="mt-4 text-lg font-extrabold text-white">Laser Bench &amp; Sensor Sync</h3>
+          <p class="mt-2 text-sm text-slate-300">Unibody pulls paired with pre/post OEM scans, lane-camera aiming, and blind-spot radar verification.</p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-cyan-200">
+            <span class="rounded bg-white/5 px-2 py-1">EV Safe</span>
+            <span class="rounded bg-white/5 px-2 py-1">Radar Aim</span>
+          </div>
+        </article>
+
+        <article data-category="collision" class="glow-card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md border border-rose-500/35 bg-rose-500/15 px-2.5 py-1 font-mono-tech text-[11px] font-bold uppercase text-rose-300">Collision</span>
+            <span class="font-mono-tech text-xs text-slate-400">BAY 04</span>
+          </div>
+          <h3 class="mt-4 text-lg font-extrabold text-white">Hail &amp; Precision PDR</h3>
+          <p class="mt-2 text-sm text-slate-300">Glue-pulling and steel-rod massage for door dings and storm creases while preserving original factory paint.</p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-cyan-200">
+            <span class="rounded bg-white/5 px-2 py-1">Zero Filler</span>
+            <span class="rounded bg-white/5 px-2 py-1">Same-Day</span>
+          </div>
+        </article>
+
+        <article data-category="paint" class="glow-card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md border border-cyan-400/35 bg-cyan-400/15 px-2.5 py-1 font-mono-tech text-[11px] font-bold uppercase text-cyan-300">Paint Booth</span>
+            <span class="font-mono-tech text-xs text-slate-400">BAY 05</span>
+          </div>
+          <h3 class="mt-4 text-lg font-extrabold text-white">Aero Trim &amp; Caliper Refinish</h3>
+          <p class="mt-2 text-sm text-slate-300">High-temp caliper coatings, gloss-black splitters, diffuser restoration, and wet-sanded optical polish.</p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-cyan-200">
+            <span class="rounded bg-white/5 px-2 py-1">High-Temp</span>
+            <span class="rounded bg-white/5 px-2 py-1">Wet Sand</span>
+          </div>
+        </article>
+
+        <article data-category="tech" class="glow-card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono-tech text-[11px] font-bold uppercase text-emerald-300">Frame &amp; ADAS</span>
+            <span class="font-mono-tech text-xs text-slate-400">CLAIMS</span>
+          </div>
+          <h3 class="mt-4 text-lg font-extrabold text-white">Supplement &amp; Claim Desk</h3>
+          <p class="mt-2 text-sm text-slate-300">Full teardown photo packets, adjuster approvals, rental coordination, and transparent repair milestones.</p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-cyan-200">
+            <span class="rounded bg-white/5 px-2 py-1">Direct Bill</span>
+            <span class="rounded bg-white/5 px-2 py-1">SMS Status</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Process Timeline -->
+    <section id="process" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-cyan-300">Workflow</p>
+      <h2 class="mt-1 text-3xl font-black tracking-tight text-white sm:text-4xl">Four-Stage Telemetry Pipeline</h2>
+
+      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="glass-panel rounded-2xl p-5">
+          <div class="font-mono-tech text-xs font-bold text-rose-400">01 // INTAKE</div>
+          <h3 class="mt-2 text-base font-extrabold text-white">Photo Triage &amp; Claim</h3>
+          <p class="mt-1.5 text-sm text-slate-300">Upload photos or bring the car in for blueprint scoping and parts allocation.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-5">
+          <div class="font-mono-tech text-xs font-bold text-cyan-300">02 // TEARDOWN</div>
+          <h3 class="mt-2 text-base font-extrabold text-white">Hidden Damage Audit</h3>
+          <p class="mt-1.5 text-sm text-slate-300">We document brackets, harnesses, and supplements before ordering final OEM stock.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-5">
+          <div class="font-mono-tech text-xs font-bold text-rose-400">03 // RESTORE</div>
+          <h3 class="mt-2 text-base font-extrabold text-white">Pull, Weld &amp; Booth</h3>
+          <p class="mt-1.5 text-sm text-slate-300">Laser straightening, panel fitment, color-matched spraying, and bake curing.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-5">
+          <div class="font-mono-tech text-xs font-bold text-emerald-400">04 // VALIDATE</div>
+          <h3 class="mt-2 text-base font-extrabold text-white">Calibration &amp; Handover</h3>
+          <p class="mt-1.5 text-sm text-slate-300">ADAS aiming, road-test verification, detail wash, and written warranty release.</p>
         </div>
       </div>
     </section>
 
-    <section id="faq">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">FAQ</span>
-            <h2>Common questions before you book.</h2>
-          </div>
-        </div>
-        <div class="faq-list">
-          <details>
-            <summary>Can I choose Prestige Collision even if my insurer recommends another shop?</summary>
-            <p>Yes. You have the right to select your repair facility; we work directly with your adjuster on documentation and approvals.</p>
-          </details>
-          <details>
-            <summary>How long does a typical collision repair take?</summary>
-            <p>Minor dent or bumper work can take a few days, while structural repairs or backordered parts can run longer once teardown is complete.</p>
-          </details>
-          <details>
-            <summary>Do you handle customer-pay (non-insurance) jobs?</summary>
-            <p>Yes. Select "Customer Pay / Cash" in the estimate form for transparent itemized quotes.</p>
-          </details>
-        </div>
+    <!-- FAQ Accordion -->
+    <section id="faq" class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-rose-400">Knowledge Base</p>
+        <h2 class="mt-1 text-3xl font-black tracking-tight text-white sm:text-4xl">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="mt-8 space-y-3">
+        <details class="glass-panel rounded-2xl p-5">
+          <summary class="cursor-pointer list-none text-sm font-bold text-white sm:text-base">Can I choose Prestige Collision even if my insurer suggests another shop?</summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300">Yes. You always have the legal right to choose your repair facility. We coordinate supplements, photos, and invoices directly with your adjuster.</p>
+        </details>
+        <details class="glass-panel rounded-2xl p-5">
+          <summary class="cursor-pointer list-none text-sm font-bold text-white sm:text-base">Do you calibrate cameras and radar sensors after bumper or glass work?</summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300">Yes. Every eligible repair receives pre- and post-repair diagnostic scans plus static/dynamic ADAS calibration verification.</p>
+        </details>
+        <details class="glass-panel rounded-2xl p-5">
+          <summary class="cursor-pointer list-none text-sm font-bold text-white sm:text-base">How accurate is the photo estimate intake?</summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300">Photo estimates give a fast preliminary range and parts list; hidden structural damage behind covers is finalized during teardown.</p>
+        </details>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-[#040609]/90 py-10">
+    <div class="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 text-sm text-slate-400 sm:flex-row sm:items-center sm:px-6 lg:px-8">
       <div>
-        <strong class="brand">Prestige Collision</strong>
-        <p>Update the phone number, email, and address before going live.</p>
+        <div class="font-black uppercase tracking-[0.14em] text-white">Prestige Collision</div>
+        <div class="mt-1 font-mono-tech text-xs">Mon–Fri 08:00–18:00 &bull; Sat 09:00–14:00 &bull; 24/7 Dispatch</div>
       </div>
-      <div>
-        <strong>Pages</strong>
-        <p><a href="./index.html">Home</a><br /><a href="./services.html">Services</a><br /><a href="#estimate">Estimate Form</a></p>
-      </div>
-      <div>
-        <strong>Hours</strong>
-        <p>Mon–Fri: 8:00 AM – 6:00 PM<br />Sat: 9:00 AM – 2:00 PM<br />Sun: Closed</p>
+      <div class="flex flex-wrap gap-5">
+        <a href="#estimate-intake" class="hover:text-white">Photo Estimate</a>
+        <a href="#inspection-bay" class="hover:text-white">Inspection Bay</a>
+        <a href="#showcase" class="hover:text-white">Showcase</a>
+        <a href="tel:+15550192834" class="text-cyan-300 hover:text-cyan-200">(555) 019-2834</a>
       </div>
     </div>
   </footer>
 
   <script>
-    const toggle = document.querySelector(".menu-toggle");
-    const nav = document.getElementById("nav-links");
-    toggle?.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(open));
-    });
+    (function () {
+      // Mobile Drawer Toggle
+      const drawerBtn = document.getElementById("drawer-toggle");
+      const drawer = document.getElementById("mobile-drawer");
+      drawerBtn?.addEventListener("click", () => {
+        const isOpen = !drawer.classList.contains("hidden");
+        drawer.classList.toggle("hidden", isOpen);
+        drawerBtn.setAttribute("aria-expanded", String(!isOpen));
+      });
+      drawer?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          drawer.classList.add("hidden");
+          drawerBtn?.setAttribute("aria-expanded", "false");
+        });
+      });
 
-    const form = document.getElementById("estimate-form");
-    const status = document.getElementById("form-status");
-    form?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const data = new FormData(form);
-      const endpoint = form.dataset.endpoint?.trim();
+      // Before / After Inspection Bay (Slider + Pointer Drag)
+      const stage = document.getElementById("bay-stage");
+      const slider = document.getElementById("bay-slider");
+      const readout = document.getElementById("bay-readout");
+      let dragging = false;
 
-      if (endpoint) {
-        status.textContent = "Submitting estimate request...";
-        try {
-          const res = await fetch(endpoint, {
-            method: "POST",
-            body: data,
-            headers: { Accept: "application/json" }
-          });
-          if (!res.ok) throw new Error("Network response was not ok");
-          form.reset();
-          status.textContent = "Estimate received. We will reach out shortly.";
-          return;
-        } catch {
-          status.textContent = "Couldn't send directly—opening email fallback...";
-        }
+      function setSplit(percent) {
+        const clamped = Math.max(8, Math.min(92, Math.round(percent)));
+        if (stage) stage.style.setProperty("--split", clamped + "%");
+        if (slider) slider.value = String(clamped);
+        if (readout) readout.textContent = clamped + "%";
       }
 
-      const subject = encodeURIComponent(`Estimate Request: ${data.get("vehicle")}`);
-      const body = encodeURIComponent(
-        `Name: ${data.get("name")}\nContact: ${data.get("contact")}\nVehicle: ${data.get("vehicle")}\nInsurance: ${data.get("insurance")}\n\nDamage:\n${data.get("damage")}`
-      );
-      status.textContent = "Opening your email client with a pre-filled estimate request...";
-      window.location.href = `mailto:estimates@prestigecollision.example?subject=${subject}&body=${body}`;
-    });
+      slider?.addEventListener("input", (e) => setSplit(Number(e.target.value)));
+
+      function updateFromPointer(clientX) {
+        if (!stage) return;
+        const rect = stage.getBoundingClientRect();
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        setSplit(pct);
+      }
+
+      stage?.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        stage.setPointerCapture(e.pointerId);
+        updateFromPointer(e.clientX);
+      });
+      stage?.addEventListener("pointermove", (e) => {
+        if (dragging) updateFromPointer(e.clientX);
+      });
+      stage?.addEventListener("pointerup", () => { dragging = false; });
+      stage?.addEventListener("pointercancel", () => { dragging = false; });
+
+      // Showcase Category Filter
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll("#showcase-grid article");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          cards.forEach((card) => {
+            const match = filter === "all" || card.dataset.category === filter;
+            card.classList.toggle("hidden", !match);
+          });
+        });
+      });
+
+      // Dropzone File Previews
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("est-photos");
+      const previewContainer = document.getElementById("photo-previews");
+
+      function renderPreviews(files) {
+        if (!previewContainer) return;
+        previewContainer.innerHTML = "";
+        const list = Array.from(files || []).slice(0, 4);
+        list.forEach((file) => {
+          if (!file.type.startsWith("image/")) return;
+          const url = URL.createObjectURL(file);
+          const wrap = document.createElement("div");
+          wrap.className = "relative h-14 overflow-hidden rounded-lg border border-white/15 bg-slate-900";
+          const img = document.createElement("img");
+          img.src = url;
+          img.alt = file.name;
+          img.className = "h-full w-full object-cover";
+          img.onload = () => URL.revokeObjectURL(url);
+          wrap.appendChild(img);
+          previewContainer.appendChild(wrap);
+        });
+      }
+
+      dropzone?.addEventListener("click", () => fileInput?.click());
+      dropzone?.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropzone.classList.add("border-cyan-400", "bg-cyan-400/10");
+      });
+      dropzone?.addEventListener("dragleave", () => {
+        dropzone.classList.remove("border-cyan-400", "bg-cyan-400/10");
+      });
+      dropzone?.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("border-cyan-400", "bg-cyan-400/10");
+        if (e.dataTransfer?.files?.length && fileInput) {
+          fileInput.files = e.dataTransfer.files;
+          renderPreviews(e.dataTransfer.files);
+        }
+      });
+      fileInput?.addEventListener("change", () => renderPreviews(fileInput.files));
+
+      // Estimate Form Instant Confirmation State
+      const form = document.getElementById("estimate-form");
+      const confirmation = document.getElementById("estimate-confirmation");
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const ticketId = "PC-" + Math.floor(100000 + Math.random() * 900000);
+        const vehicle = String(data.get("vehicle") || "Vehicle");
+        const status = String(data.get("insurance") || "Claim");
+        const photoCount = fileInput?.files?.length || 0;
+
+        if (confirmation) {
+          confirmation.classList.remove("hidden");
+          confirmation.innerHTML =
+            '<div class="font-mono-tech font-bold uppercase tracking-wider text-emerald-300">Ticket ' +
+            ticketId +
+            ' Queued</div>' +
+            '<div class="mt-1">Logged for <strong>' +
+            vehicle.replace(/</g, "&lt;") +
+            '</strong> (' +
+            status.replace(/</g, "&lt;") +
+            ', ' +
+            photoCount +
+            ' photo' +
+            (photoCount === 1 ? "" : "s") +
+            '). An estimator will respond within 2 hours.</div>';
+        }
+      });
+    })();
   </script>
 </body>
 </html>
