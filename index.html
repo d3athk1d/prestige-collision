@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prestige Collision | Black &amp; Gold Auto Body &amp; Claim Repair</title>
+  <title>Prestige Collision | Auto Body, Paint &amp; Claim Repair</title>
   <meta name="description" content="OEM-standard collision repair, color-matched refinishing, structural alignment, and fast photo estimates from Prestige Collision." />
   <meta property="og:title" content="Prestige Collision" />
-  <meta property="og:description" content="Black &amp; Gold collision repair, dent restoration, and stress-free insurance estimates." />
+  <meta property="og:description" content="OEM-standard collision repair, dent restoration, and stress-free insurance estimates." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://d3athk1d.github.io/prestige-collision/" />
   <link rel="stylesheet" href="./style.css" />
@@ -333,23 +333,23 @@
       gap: 1rem;
       align-items: center;
       margin-top: 1rem;
+    .steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.25rem;
     }
-    .nudge-group { display: flex; gap: 0.45rem; }
-
-    /* Services & FAQ */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
-    .service-card p { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.92rem; }
-    .tag {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    .step::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      display: block;
+      font-weight: 900;
       color: var(--gold-bright);
-      background: rgba(212, 175, 55, 0.14);
-      padding: 0.22rem 0.55rem;
-      border-radius: 6px;
+      font-size: 0.85rem;
+      margin-bottom: 0.35rem;
     }
+    .step p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.92rem; }
     .faq-list { display: grid; gap: 0.7rem; }
     details {
       background: var(--surface);
@@ -401,14 +401,16 @@
     <div class="container nav-inner">
       <a class="brand" href="./index.html">
         Prestige Collision
-        <span>Black &amp; Gold Auto Body</span>
+        <span>Auto Body &amp; Refinishing</span>
       </a>
       <button class="menu-toggle btn btn-ghost" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <nav class="nav-links" id="nav-links" aria-label="Primary">
         <a href="./index.html">Home</a>
         <a href="#services">Services</a>
-        <a href="#bay">Bay</a>
+        <a href="#bay">Inspector</a>
+        <a href="#process">Process</a>
         <a href="#faq">FAQ</a>
+        <a href="#estimate">Estimate</a>
       </nav>
       <div class="nav-actions">
         <a class="btn btn-ghost" href="tel:+15550192834">Call Shop</a>
@@ -421,8 +423,8 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="pill"><i></i> Live Booking Open &bull; All Insurers</span>
-          <h1>Factory-grade collision repair in <span class="gold-text">24K precision.</span></h1>
+          <span class="pill"><i></i> Insurance-Friendly &bull; OEM Repair Standards</span>
+          <h1>Factory-grade collision repair <span class="gold-text">without the runaround.</span></h1>
           <p class="lead">
             Structural straightening, color-matched refinishing, ADAS checks, and direct claim handling—built to get you back on the road cleanly.
           </p>
@@ -431,8 +433,9 @@
             <div class="telemetry-top">
               <span>Chassis Telemetry Spec</span>
               <div class="accent-toggle" role="group" aria-label="Chassis accent mode">
-                <button type="button" data-mode="gold" aria-pressed="true">24K Gold</button>
-                <button type="button" data-mode="heritage" aria-pressed="false">Crimson + Ice</button>
+                <button type="button" data-mode="gold" aria-pressed="true">Gold</button>
+                <button type="button" data-mode="heritage" aria-pressed="false">Heritage</button>
+                <button type="button" data-mode="crimson-ice" aria-pressed="false">Crimson + Ice</button>
               </div>
             </div>
             <svg viewBox="0 0 640 120" width="100%" height="auto" role="img" aria-label="Chassis alignment wireframe">
@@ -566,6 +569,35 @@
       </div>
     </section>
 
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="pill">Process</span>
+            <h2>Four steps from impact to delivery</h2>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <strong>Intake &amp; Photos</strong>
+            <p>Submit damage details or drop in for a walk-around inspection.</p>
+          </div>
+          <div class="step">
+            <strong>Teardown &amp; Blueprint</strong>
+            <p>We verify hidden brackets, sensors, and supplements before ordering.</p>
+          </div>
+          <div class="step">
+            <strong>Repair &amp; Paint</strong>
+            <p>Structural pulls, panel work, priming, and booth refinishing.</p>
+          </div>
+          <div class="step">
+            <strong>QC &amp; Delivery</strong>
+            <p>Road test, diagnostic scan, wash, and final walkthrough.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="faq">
       <div class="container">
         <div class="section-head">
@@ -607,19 +639,19 @@
       const nav = document.getElementById("nav-links");
       toggle?.addEventListener("click", () => {
         const open = nav.classList.toggle("open");
-        toggle.setAttribute("aria-expanded", String(open));
-      });
-
-      // Heritage (Crimson + Ice Cyan) vs 24K Gold chassis toggle
+      // Heritage / Crimson + Ice / Gold chassis toggle
       const gradStart = document.getElementById("grad-start");
       const gradEnd = document.getElementById("grad-end");
       document.querySelectorAll(".accent-toggle button").forEach((btn) => {
         btn.addEventListener("click", () => {
           const mode = btn.dataset.mode;
           document.querySelectorAll(".accent-toggle button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-          if (mode === "heritage") {
+          if (mode === "crimson-ice") {
             gradStart?.setAttribute("stop-color", "#ff1e42");
             gradEnd?.setAttribute("stop-color", "#38bdf8");
+          } else if (mode === "heritage") {
+            gradStart?.setAttribute("stop-color", "#ff1e42");
+            gradEnd?.setAttribute("stop-color", "#f5d77f");
           } else {
             gradStart?.setAttribute("stop-color", "#f5d77f");
             gradEnd?.setAttribute("stop-color", "#d4af37");
