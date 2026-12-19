@@ -32,9 +32,16 @@
       --gold-bright: #f5d77f;
       --crimson: #ff1e42;
       --cyan: #38bdf8;
+      --emerald: #10b981;
       --ok: #10b981;
       --radius: 16px;
       --container: 1160px;
+
+      /* Dynamic Theme Control Deck Variables */
+      --hue-shift: 0deg;
+      --glow-intensity: 1;
+      --anim-speed: 1;
+      --accent-glow: rgba(212, 175, 55, 0.35);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -43,14 +50,83 @@
     body {
       margin: 0;
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 15% 12%, rgba(212, 175, 55, 0.18), transparent 36%),
-        radial-gradient(circle at 86% 20%, rgba(245, 215, 127, 0.1), transparent 38%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      filter: hue-rotate(var(--hue-shift));
+      transition: filter 0.25s ease;
+    }
+
+    /* Animated Blueprint Grid & Pulsing Ambient Beams */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(245, 215, 127, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 215, 127, 0.045) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at 50% 25%, #000 18%, rgba(0, 0, 0, 0.35) 75%, transparent 100%);
+      animation: gridDrift calc(22s / var(--anim-speed)) linear infinite;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      z-index: -3;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 16%, rgba(212, 175, 55, calc(0.22 * var(--glow-intensity))), transparent 36%),
+        radial-gradient(circle at 84% 22%, rgba(245, 215, 127, calc(0.14 * var(--glow-intensity))), transparent 38%),
+        radial-gradient(circle at 52% 86%, rgba(56, 189, 248, calc(0.08 * var(--glow-intensity))), transparent 42%);
+      filter: blur(28px);
+      animation: ambientPulse calc(9s / var(--anim-speed)) ease-in-out infinite alternate;
+    }
+
+    @keyframes gridDrift {
+      from { background-position: 0 0; }
+      to { background-position: 46px 46px; }
+    }
+    @keyframes ambientPulse {
+      from { opacity: 0.72; transform: scale(1); }
+      to { opacity: 1; transform: scale(1.04); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(220%) skewX(-18deg); }
+    }
+    @keyframes scanMove {
+      0% { transform: translateX(-20px); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translateX(650px); opacity: 0; }
+    }
+    @keyframes hudBounce {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.95); }
+      100% { opacity: 0; transform: translateY(-48px) scale(1.12); }
+    }
+    @keyframes particlePop {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     a { color: inherit; text-decoration: none; }
@@ -117,7 +193,20 @@
     .btn-gold {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold) 58%, #9b7419);
       color: #090806;
-      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.26);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, calc(0.26 * var(--glow-intensity)));
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: translateX(-120%) skewX(-18deg);
+    }
+    .btn-gold:hover::after {
+      animation: shimmerSweep 0.75s ease forwards;
     }
     .btn-gold:hover { filter: brightness(1.07); }
     .btn-ghost {
@@ -180,6 +269,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 1rem 1.15rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42), 0 0 28px rgba(212, 175, 55, calc(0.08 * var(--glow-intensity)));
     }
     .telemetry-top {
       display: flex;
@@ -191,24 +281,103 @@
       font-size: 0.76rem;
       color: var(--muted);
     }
+    .spec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
     .accent-toggle {
       display: inline-flex;
-      gap: 0.4rem;
+      flex-wrap: wrap;
+      gap: 0.35rem;
     }
     .accent-toggle button {
-      padding: 0.32rem 0.7rem;
+      padding: 0.32rem 0.68rem;
       border-radius: 8px;
       border: 1px solid var(--line);
       background: rgba(255, 255, 255, 0.04);
       color: var(--text);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       cursor: pointer;
+      transition: 0.16s ease;
     }
     .accent-toggle button[aria-pressed="true"] {
       border-color: var(--gold-bright);
       background: rgba(212, 175, 55, 0.2);
       color: var(--gold-bright);
+    }
+
+    /* Clickable Hero Chassis SVG */
+    .chassis-wrap {
+      position: relative;
+      border-radius: 12px;
+      padding: 0.4rem;
+      cursor: pointer;
+      outline: none;
+      transition: filter 0.25s ease;
+    }
+    .chassis-wrap:hover {
+      filter: drop-shadow(0 0 calc(14px * var(--glow-intensity)) var(--accent-glow));
+    }
+    .chassis-wrap:focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 2px;
+    }
+    .scan-line {
+      animation: scanMove calc(4.2s / var(--anim-speed)) linear infinite;
+    }
+    .car-glow-off {
+      opacity: 0 !important;
+    }
+    .chassis-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.6rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Theme Control Deck */
+    .control-deck {
+      margin-top: 1.15rem;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .deck-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 0.35rem;
+    }
+    .deck-item span {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .control-deck input[type="range"] {
+      padding: 0;
+      accent-color: var(--gold-bright);
+      background: transparent;
+      border: none;
+      cursor: pointer;
     }
 
     .trust-strip {
@@ -280,7 +449,22 @@
       border: 1px solid var(--line);
       touch-action: none;
       user-select: none;
+      cursor: pointer;
       background: linear-gradient(135deg, #0b1622 0%, #152536 60%, #090b0f 100%);
+      transition: background 0.35s ease;
+    }
+    .bay-stage[data-booth="uv"] {
+      background: linear-gradient(135deg, #16092e 0%, #2e1065 55%, #090514 100%);
+    }
+    .bay-stage[data-booth="cyber"] {
+      background:
+        linear-gradient(to right, rgba(56, 189, 248, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.14) 1px, transparent 1px),
+        linear-gradient(135deg, #041321 0%, #0c263d 55%, #050a12 100%);
+      background-size: 28px 28px, 28px 28px, 100% 100%;
+    }
+    .bay-stage[data-booth="emerald"] {
+      background: linear-gradient(135deg, #051f18 0%, #0b3b2d 58%, #040d0a 100%);
     }
     .bay-before {
       position: absolute;
@@ -333,6 +517,183 @@
       gap: 1rem;
       align-items: center;
       margin-top: 1rem;
+    }
+
+    /* Garage Arcade Mini-Games */
+    .arcade-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .game-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .game-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .game-head h3 { margin: 0; font-size: 1.05rem; }
+    .game-meta {
+      font-size: 0.76rem;
+      color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(245, 215, 127, 0.28);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .game-desc { margin: 0; color: var(--muted); font-size: 0.84rem; }
+
+    /* Dent Popper */
+    .dent-board {
+      position: relative;
+      height: 170px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #17181d, #0b0c10);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .dent-dot {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-bright);
+      background: radial-gradient(circle at 35% 35%, #2d2618, #080706 72%);
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.85), 0 0 12px rgba(245, 215, 127, 0.35);
+      transform: translate(-50%, -50%) scale(1);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .dent-dot:hover { transform: translate(-50%, -50%) scale(1.1); }
+
+    /* Paint Booth Match */
+    .swatch-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+    .swatch {
+      height: 76px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: flex-end;
+      padding: 0.4rem 0.55rem;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Torque Wrench Check */
+    .torque-track {
+      position: relative;
+      height: 36px;
+      border-radius: 999px;
+      background: #09090c;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin: 0.4rem 0;
+    }
+    .torque-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(16, 185, 129, 0.38);
+      border-left: 2px solid var(--ok);
+      border-right: 2px solid var(--ok);
+    }
+    .torque-needle {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      width: 6px;
+      border-radius: 999px;
+      background: var(--gold-bright);
+      box-shadow: 0 0 12px var(--gold-bright);
+      transform: translateX(-50%);
+    }
+
+    /* Bay Cred HUD & Floating Toasts */
+    .cred-hud {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 60;
+      background: rgba(12, 11, 14, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 215, 127, 0.38);
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      min-width: 190px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+    .cred-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .cred-score {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      line-height: 1.2;
+    }
+    .cred-rank {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ok);
+    }
+    .cred-bar {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      margin-top: 0.45rem;
+      overflow: hidden;
+    }
+    .cred-bar > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      transition: width 0.25s ease;
+    }
+    .cred-toast {
+      position: fixed;
+      z-index: 80;
+      pointer-events: none;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+      animation: floatUp 0.95s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(1.12); }
+    }
+    .cred-burst {
+      animation: rankPulse 0.6s ease;
+    }
+    @keyframes rankPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); box-shadow: 0 0 28px rgba(245, 215, 127, 0.55); }
+    }
+
     .steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
     .step {
       background: var(--surface);
@@ -375,7 +736,7 @@
     }
 
     @media (max-width: 900px) {
-      .hero-grid, .grid-3, .bay-controls { grid-template-columns: 1fr; }
+      .hero-grid, .grid-3, .bay-controls, .arcade-grid, .steps { grid-template-columns: 1fr; }
       .trust-strip { grid-template-columns: repeat(2, 1fr); }
       .nav-links, .nav-actions .btn-ghost { display: none; }
       .menu-toggle { display: inline-flex; }
@@ -390,9 +751,263 @@
         border-bottom: 1px solid var(--line);
         padding: 1rem 1.2rem;
       }
+      .hud-pill {
+        right: 0.85rem;
+        bottom: 0.85rem;
+        min-width: 170px;
+      }
     }
     @media (max-width: 540px) {
       .form-row, .trust-strip { grid-template-columns: 1fr; }
+    }
+
+    /* ===== Floating Side Points Tracker (Wrench Guy) ===== */
+    .wrench-dock {
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+    .wrench-dock > * { pointer-events: auto; }
+
+    .wrench-fab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      width: 78px;
+      padding: 0.6rem 0.4rem 0.5rem;
+      border-radius: 18px;
+      border: 1px solid rgba(245, 215, 127, 0.45);
+      background: linear-gradient(160deg, rgba(28, 25, 18, 0.94), rgba(10, 10, 14, 0.96));
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 22px rgba(212, 175, 55, 0.16);
+      color: var(--text);
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .wrench-fab:hover {
+      transform: translateX(-3px) scale(1.03);
+      border-color: var(--gold-bright);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 26px rgba(245, 215, 127, 0.32);
+    }
+    .wrench-fab .mech-svg {
+      width: 52px;
+      height: 52px;
+      overflow: visible;
+    }
+    .wrench-arm {
+      transform-origin: 40px 38px;
+      animation: wrenchIdle 2.8s ease-in-out infinite;
+    }
+    .wrench-fab.cheer {
+      animation: mechBounce 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wrench-fab.cheer .wrench-arm {
+      animation: wrenchSwing 0.22s ease-in-out 3;
+    }
+    @keyframes wrenchIdle {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(10deg); }
+    }
+    @keyframes wrenchSwing {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(36deg); }
+    }
+    @keyframes mechBounce {
+      0% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-9px) scale(1.08); }
+      65% { transform: translateY(2px) scale(0.98); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .wrench-pts-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.14rem 0.48rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #090806;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .wrench-rank-mini {
+      font-size: 0.62rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .wrench-bubble {
+      position: absolute;
+      right: 88px;
+      top: 6px;
+      max-width: 170px;
+      padding: 0.42rem 0.68rem;
+      border-radius: 12px;
+      background: rgba(16, 15, 19, 0.96);
+      border: 1px solid rgba(245, 215, 127, 0.55);
+      color: var(--gold-bright);
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateX(6px) scale(0.94);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .wrench-bubble.show {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+
+    .wrench-popover {
+      position: absolute;
+      right: 88px;
+      top: 50%;
+      transform: translateY(-50%) scale(0.96);
+      width: 268px;
+      padding: 1rem;
+      border-radius: 16px;
+      background: rgba(14, 13, 17, 0.96);
+      border: 1px solid rgba(245, 215, 127, 0.35);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .wrench-popover.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) scale(1);
+    }
+    .wp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.55rem;
+    }
+    .wp-head strong {
+      font-size: 0.88rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .wp-close {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      border-radius: 8px;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .wp-close:hover { color: var(--text); border-color: var(--gold-bright); }
+    .wp-score {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.35rem;
+    }
+    .wp-score b { font-size: 1.45rem; color: var(--gold-bright); }
+    .wp-score span { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+    .wp-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+    .wp-bar > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      transition: width 0.3s ease;
+    }
+    .wp-list {
+      list-style: none;
+      margin: 0 0 0.8rem;
+      padding: 0;
+      display: grid;
+      gap: 0.32rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .wp-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.28rem 0.45rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .wp-list li.done {
+      color: var(--ok);
+      border-color: rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .wp-list li em {
+      font-style: normal;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+    .wp-list li.done em { color: var(--ok); }
+    .wp-tip-btn { width: 100%; padding: 0.55rem 0.8rem; font-size: 0.78rem; }
+
+    .pts-toast {
+      position: fixed;
+      right: 102px;
+      top: calc(50% - 42px);
+      z-index: 95;
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+      animation: floatUp 1.05s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(8px) scale(0.9); }
+      20% { opacity: 1; transform: translateY(0) scale(1.06); }
+      100% { opacity: 0; transform: translateY(-42px) scale(0.96); }
+    }
+
+    @media (max-width: 680px) {
+      .wrench-dock {
+        top: auto;
+        bottom: 14px;
+        right: 12px;
+        transform: none;
+      }
+      .wrench-popover {
+        top: auto;
+        bottom: 84px;
+        right: 0;
+        transform: scale(0.96);
+        width: min(276px, calc(100vw - 24px));
+      }
+      .wrench-popover.open { transform: scale(1); }
+      .wrench-bubble { right: 86px; top: auto; bottom: 18px; }
+      .pts-toast { top: auto; bottom: 92px; right: 26px; }
     }
   </style>
 </head>
@@ -408,6 +1023,7 @@
         <a href="./index.html">Home</a>
         <a href="#services">Services</a>
         <a href="#bay">Inspector</a>
+        <a href="#arcade">Arcade</a>
         <a href="#process">Process</a>
         <a href="#faq">FAQ</a>
         <a href="#estimate">Estimate</a>
@@ -431,25 +1047,66 @@
 
           <div class="telemetry-card">
             <div class="telemetry-top">
-              <span>Chassis Telemetry Spec</span>
+              <span class="spec-badge" id="spec-badge">Spec: Gold</span>
               <div class="accent-toggle" role="group" aria-label="Chassis accent mode">
                 <button type="button" data-mode="gold" aria-pressed="true">Gold</button>
                 <button type="button" data-mode="heritage" aria-pressed="false">Heritage</button>
                 <button type="button" data-mode="crimson-ice" aria-pressed="false">Crimson + Ice</button>
+                <button type="button" data-mode="emerald" aria-pressed="false">Emerald</button>
               </div>
             </div>
-            <svg viewBox="0 0 640 120" width="100%" height="auto" role="img" aria-label="Chassis alignment wireframe">
-              <defs>
-                <linearGradient id="chassisStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop id="grad-start" offset="0%" stop-color="#f5d77f" />
-                  <stop id="grad-end" offset="100%" stop-color="#d4af37" />
-                </linearGradient>
-              </defs>
-              <path d="M50 92 L85 66 L185 58 L272 24 L420 24 L515 60 L595 72 L606 92 L552 92 A30 30 0 0 0 492 92 L228 92 A30 30 0 0 0 168 92 Z"
-                    fill="rgba(212,175,55,0.06)" stroke="url(#chassisStroke)" stroke-width="2.4" />
-              <circle cx="198" cy="92" r="24" fill="#09090c" stroke="#f5d77f" stroke-width="2" />
-              <circle cx="522" cy="92" r="24" fill="#09090c" stroke="#f5d77f" stroke-width="2" />
-            </svg>
+            <div class="chassis-wrap" id="chassis-trigger" role="button" tabindex="0" aria-label="Click to cycle chassis paint spec">
+              <svg viewBox="0 0 640 132" width="100%" height="auto" role="img" aria-label="Interactive chassis alignment wireframe">
+                <defs>
+                  <linearGradient id="chassisStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop id="grad-start" offset="0%" stop-color="#f5d77f" />
+                    <stop id="grad-end" offset="100%" stop-color="#d4af37" />
+                  </linearGradient>
+                  <linearGradient id="scanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="transparent" />
+                    <stop offset="50%" stop-color="rgba(245,215,127,0.85)" />
+                    <stop offset="100%" stop-color="transparent" />
+                  </linearGradient>
+                </defs>
+                <!-- Underbody Glow -->
+                <ellipse id="underbody-glow" cx="328" cy="112" rx="235" ry="10" fill="rgba(212,175,55,0.45)" opacity="0.85" />
+                <!-- Headlight Beam -->
+                <polygon id="headlight-beam" points="602,74 640,56 640,98 602,88" fill="rgba(245,215,127,0.45)" opacity="0.85" />
+                <!-- Chassis Body -->
+                <path id="chassis-body" d="M50 92 L85 66 L185 58 L272 24 L420 24 L515 60 L595 72 L606 92 L552 92 A30 30 0 0 0 492 92 L228 92 A30 30 0 0 0 168 92 Z"
+                      fill="rgba(212,175,55,0.08)" stroke="url(#chassisStroke)" stroke-width="2.6" />
+                <!-- Animated Telemetry Scan Line -->
+                <rect class="scan-line" x="0" y="16" width="38" height="92" fill="url(#scanGrad)" opacity="0.5" />
+                <!-- Clickable Wheels & Calipers -->
+                <g class="wheel-btn" data-wheel="rear" style="cursor:pointer">
+                  <circle cx="198" cy="92" r="24" fill="#09090c" stroke="#f5d77f" stroke-width="2.2" class="wheel-rim" />
+                  <circle cx="198" cy="92" r="10" fill="none" stroke="#ff1e42" stroke-width="4" stroke-dasharray="14 48" class="caliper-ring" />
+                </g>
+                <g class="wheel-btn" data-wheel="front" style="cursor:pointer">
+                  <circle cx="522" cy="92" r="24" fill="#09090c" stroke="#f5d77f" stroke-width="2.2" class="wheel-rim" />
+                  <circle cx="522" cy="92" r="10" fill="none" stroke="#ff1e42" stroke-width="4" stroke-dasharray="14 48" class="caliper-ring" />
+                </g>
+              </svg>
+            </div>
+            <div class="chassis-actions">
+              <span>Click car to cycle paint &bull; Click wheels for calipers</span>
+              <button type="button" class="btn btn-ghost" id="glow-toggle" style="padding:0.35rem 0.7rem; font-size:0.74rem;" aria-pressed="true">Lights: On</button>
+            </div>
+          </div>
+
+          <div class="control-deck" aria-label="Interactive Theme Control Deck">
+            <div class="deck-item">
+              <label for="hue-range">Finish Hue <span id="hue-val">0°</span></label>
+              <input id="hue-range" type="range" min="-45" max="45" value="0" />
+            </div>
+            <div class="deck-item">
+              <label for="glow-range">Glow Intensity <span id="glow-val">100%</span></label>
+              <input id="glow-range" type="range" min="30" max="180" value="100" />
+            </div>
+            <div class="deck-item">
+              <label for="speed-range">Anim Speed <span id="speed-val">1.0x</span></label>
+              <input id="speed-range" type="range" min="0.4" max="2.4" step="0.1" value="1" />
+            </div>
           </div>
 
           <div class="trust-strip">
@@ -507,11 +1164,11 @@
           </div>
         </div>
         <div class="bay-panel">
-          <div class="bay-stage" id="bay-stage" style="--split: 50%; --car-pos: 50%;">
+          <div class="bay-stage" id="bay-stage" data-booth="gold" style="--split: 50%; --car-pos: 50%;" title="Click booth floor to cycle lighting mode">
             <div class="bay-before">
               <span class="bay-tag">Before &bull; Impact</span>
             </div>
-            <span class="bay-tag">After &bull; Booth Spec</span>
+            <span class="bay-tag" id="booth-label">After &bull; Showroom Gold</span>
             <div class="bay-track"></div>
             <div class="bay-car" id="bay-car" role="slider" tabindex="0" aria-label="Move vehicle along inspection track" aria-valuemin="12" aria-valuemax="88" aria-valuenow="50">
               <svg viewBox="0 0 260 72" width="100%" height="auto">
@@ -541,6 +1198,70 @@
       </div>
     </section>
 
+    <section id="arcade">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="pill">Garage Arcade</span>
+            <h2>Quick shop mini-games for Bay Cred</h2>
+          </div>
+        </div>
+        <div class="arcade-grid">
+          <!-- 1. Dent Popper -->
+          <article class="game-card">
+            <div class="game-head">
+              <h3>Dent Popper</h3>
+              <span class="game-meta" id="dent-timer">15s</span>
+            </div>
+            <p class="game-desc">Click popping dents before time runs out. +10 pts each, plus combo bonuses.</p>
+            <div class="dent-board" id="dent-board" aria-label="Dent Popper board"></div>
+            <div class="game-head">
+              <button type="button" class="btn btn-gold" id="dent-start">Start Game</button>
+              <span class="game-meta" id="dent-stats">Combo: x1</span>
+            </div>
+          </article>
+
+          <!-- 2. Paint Booth Match -->
+          <article class="game-card">
+            <div class="game-head">
+              <h3>Paint Booth Match</h3>
+              <span class="game-meta" id="paint-timer">15s</span>
+            </div>
+            <p class="game-desc">Match the target hue before the clock hits zero. +25 to +60 pts by accuracy.</p>
+            <div class="swatch-row">
+              <div class="swatch" id="paint-target">Target</div>
+              <div class="swatch" id="paint-yours">Yours</div>
+            </div>
+            <div>
+              <label for="paint-slider">Hue Slider (<span id="paint-val">180°</span>)</label>
+              <input id="paint-slider" type="range" min="0" max="360" value="180" />
+            </div>
+            <div class="game-head">
+              <button type="button" class="btn btn-gold" id="paint-start">New Swatch</button>
+              <button type="button" class="btn btn-ghost" id="paint-lock">Lock Match</button>
+            </div>
+          </article>
+
+          <!-- 3. Torque Wrench Check -->
+          <article class="game-card">
+            <div class="game-head">
+              <h3>Torque Wrench</h3>
+              <span class="game-meta" id="torque-streak">Streak: 0</span>
+            </div>
+            <p class="game-desc">Click when the needle hits the green torque zone. +20 pts with streak multiplier.</p>
+            <div class="torque-track" id="torque-track">
+              <div class="torque-zone" id="torque-zone" style="left: 40%; width: 20%;"></div>
+              <div class="torque-needle" id="torque-needle" style="left: 50%;"></div>
+            </div>
+            <div class="game-head">
+              <button type="button" class="btn btn-gold" id="torque-hit">Torque Check</button>
+              <span class="game-meta" id="torque-status">Ready</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="services">
       <div class="container">
         <div class="section-head">
@@ -550,17 +1271,17 @@
           </div>
         </div>
         <div class="grid-3">
-          <article class="card service-card">
+          <article class="card service-card" data-finish="gold" tabindex="0">
             <span class="tag">Collision</span>
             <h3>Body &amp; Panel Repair</h3>
             <p>OEM-spec panel alignment, bumper restoration, and structural frame pulls.</p>
           </article>
-          <article class="card service-card">
+          <article class="card service-card" data-finish="gold" tabindex="0">
             <span class="tag">Refinish</span>
             <h3>Paint &amp; Clearcoat</h3>
             <p>Spectrophotometer color matching, blend panels, and bake-cured clearcoat.</p>
           </article>
-          <article class="card service-card">
+          <article class="card service-card" data-finish="gold" tabindex="0">
             <span class="tag">Claims</span>
             <h3>Insurance &amp; ADAS</h3>
             <p>Supplement coordination, adjuster updates, and post-repair scan checks.</p>
@@ -632,6 +1353,65 @@
     </div>
   </footer>
 
+  <!-- Sticky Right-Side Points Tracker Widget ("Wrench Guy") -->
+  <aside class="wrench-dock" id="wrench-dock" aria-label="Bay Cred Points Tracker">
+    <div class="wrench-bubble" id="wrench-bubble" role="status" aria-live="polite">Let's tune this bay!</div>
+
+    <div class="wrench-popover" id="wrench-popover" role="dialog" aria-label="Bay Cred Breakdown">
+      <div class="wp-head">
+        <strong>Bay Cred</strong>
+        <button type="button" class="wp-close" id="wp-close" aria-label="Close points breakdown">&times;</button>
+      </div>
+      <div class="wp-score">
+        <b id="wp-pts">0 pts</b>
+        <span id="wp-rank">Apprentice</span>
+      </div>
+      <div class="wp-bar" aria-label="Rank progress">
+        <i id="wp-bar-fill"></i>
+      </div>
+      <ul class="wp-list" id="wp-list">
+        <li data-task="paint"><span>Switch Paint Spec</span><em>+15</em></li>
+        <li data-task="bay"><span>Drag Bay Car / Wipe</span><em>+15</em></li>
+        <li data-task="dent"><span>Dent Popper</span><em>+20</em></li>
+        <li data-task="booth"><span>Paint Booth Match</span><em>+25</em></li>
+        <li data-task="torque"><span>Torque Wrench Check</span><em>+25</em></li>
+      </ul>
+      <button type="button" class="btn btn-gold wp-tip-btn" id="wp-tip-btn">Check Status / Quick Tip</button>
+    </div>
+
+    <button type="button" class="wrench-fab" id="wrench-fab" aria-expanded="false" aria-controls="wrench-popover" title="Click to check your Bay Cred points">
+      <svg class="mech-svg" viewBox="0 0 64 64" aria-hidden="true">
+        <!-- Body / Coveralls -->
+        <rect x="20" y="34" width="22" height="22" rx="6" fill="#1e2430" stroke="#f5d77f" stroke-width="2" />
+        <rect x="26" y="36" width="10" height="8" rx="2" fill="#d4af37" opacity="0.9" />
+        <!-- Legs / Boots -->
+        <rect x="22" y="54" width="7" height="7" rx="2" fill="#0d0d11" stroke="#f5d77f" stroke-width="1.5" />
+        <rect x="33" y="54" width="7" height="7" rx="2" fill="#0d0d11" stroke="#f5d77f" stroke-width="1.5" />
+        <!-- Left arm -->
+        <path d="M20 39 L13 46" stroke="#f5d77f" stroke-width="4" stroke-linecap="round" />
+        <!-- Animated Wrench Arm -->
+        <g class="wrench-arm">
+          <path d="M41 38 L50 31" stroke="#f5d77f" stroke-width="4" stroke-linecap="round" />
+          <path d="M50 31 L56 22" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round" />
+          <circle cx="57" cy="20" r="4.2" fill="none" stroke="#f5d77f" stroke-width="2.2" />
+          <path d="M55 18 L59 22" stroke="#0d0d11" stroke-width="2.6" stroke-linecap="round" />
+        </g>
+        <!-- Head -->
+        <circle cx="31" cy="23" r="10.5" fill="#f3d2b3" stroke="#f5d77f" stroke-width="1.8" />
+        <!-- Eyes -->
+        <circle cx="27.5" cy="23.5" r="1.6" fill="#0d0d11" />
+        <circle cx="34.5" cy="23.5" r="1.6" fill="#0d0d11" />
+        <!-- Smile -->
+        <path d="M27.5 27.8 Q31 30.8 34.5 27.8" fill="none" stroke="#0d0d11" stroke-width="1.6" stroke-linecap="round" />
+        <!-- Hard Hat / Cap -->
+        <path d="M19 20 C19 10, 43 10, 43 20 Z" fill="#d4af37" stroke="#f5d77f" stroke-width="1.6" />
+        <path d="M17 20 L45 20" stroke="#f5d77f" stroke-width="2.6" stroke-linecap="round" />
+      </svg>
+      <span class="wrench-pts-pill" id="wrench-pts-pill">0 pts</span>
+      <span class="wrench-rank-mini" id="wrench-rank-mini">Apprentice</span>
+    </button>
+  </aside>
+
   <script>
     (() => {
       // Mobile nav
@@ -639,6 +1419,136 @@
       const nav = document.getElementById("nav-links");
       toggle?.addEventListener("click", () => {
         const open = nav.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+
+      // ===== Bay Cred Points Tracker & Wrench Guy =====
+      const RANKS = [
+        { name: "Apprentice", min: 0 },
+        { name: "Shop Hand", min: 30 },
+        { name: "Body Tech", min: 75 },
+        { name: "Paint Pro", min: 130 },
+        { name: "Master Builder", min: 200 }
+      ];
+      const TIPS = [
+        "Click the hero car paint buttons for +15 pts!",
+        "Drag the car in the Bay Inspector for +15 pts!",
+        "Hit Dent Popper or Paint Booth Match to stack Cred!",
+        "Tip: Ask about OEM pre-/post-scans on your estimate."
+      ];
+
+      let bayCred = Number(localStorage.getItem("pc_bay_cred") || 0);
+      const doneTasks = new Set(JSON.parse(localStorage.getItem("pc_done_tasks") || "[]"));
+      let bubbleTimer = null;
+
+      const fab = document.getElementById("wrench-fab");
+      const popover = document.getElementById("wrench-popover");
+      const bubble = document.getElementById("wrench-bubble");
+      const ptsPill = document.getElementById("wrench-pts-pill");
+      const rankMini = document.getElementById("wrench-rank-mini");
+      const wpPts = document.getElementById("wp-pts");
+      const wpRank = document.getElementById("wp-rank");
+      const wpBarFill = document.getElementById("wp-bar-fill");
+      const wpClose = document.getElementById("wp-close");
+      const wpTipBtn = document.getElementById("wp-tip-btn");
+
+      const getRankInfo = (pts) => {
+        let current = RANKS[0];
+        let next = RANKS[1];
+        for (let i = 0; i < RANKS.length; i++) {
+          if (pts >= RANKS[i].min) {
+            current = RANKS[i];
+            next = RANKS[i + 1] || null;
+          }
+        }
+        const pct = next ? Math.min(100, Math.round(((pts - current.min) / (next.min - current.min)) * 100)) : 100;
+        return { name: current.name, pct };
+      };
+
+      const renderCred = () => {
+        const { name, pct } = getRankInfo(bayCred);
+        if (ptsPill) ptsPill.textContent = `${bayCred} pts`;
+        if (rankMini) rankMini.textContent = name;
+        if (wpPts) wpPts.textContent = `${bayCred} pts`;
+        if (wpRank) wpRank.textContent = name;
+        if (wpBarFill) wpBarFill.style.width = `${pct}%`;
+        document.querySelectorAll("#wp-list li").forEach((li) => {
+          li.classList.toggle("done", doneTasks.has(li.dataset.task));
+        });
+      };
+
+      const showBubble = (msg) => {
+        if (!bubble) return;
+        bubble.textContent = msg;
+        bubble.classList.add("show");
+        clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 2600);
+      };
+
+      const spawnToast = (text) => {
+        const el = document.createElement("div");
+        el.className = "pts-toast";
+        el.textContent = text;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1100);
+      };
+
+      const awardPoints = (amount, label, taskKey) => {
+        if (taskKey && doneTasks.has(taskKey)) {
+          showBubble(`${label} already logged!`);
+          return;
+        }
+        const prevRank = getRankInfo(bayCred).name;
+        bayCred += amount;
+        if (taskKey) doneTasks.add(taskKey);
+        localStorage.setItem("pc_bay_cred", String(bayCred));
+        localStorage.setItem("pc_done_tasks", JSON.stringify([...doneTasks]));
+        renderCred();
+
+        if (fab) {
+          fab.classList.remove("cheer");
+          void fab.offsetWidth;
+          fab.classList.add("cheer");
+        }
+        spawnToast(`+${amount} pts`);
+        const nextRank = getRankInfo(bayCred).name;
+        showBubble(nextRank !== prevRank ? `Rank Up: ${nextRank}!` : `+${amount}! ${label}`);
+      };
+
+      // Expose globally for mini-games / other buttons
+      window.addBayCred = awardPoints;
+
+      // Compatibility helpers for mini-games, sliders, and interactive controls
+      const addCred = (amount, label) => awardPoints(amount, label || "Bay Cred!");
+      const addPoints = (amount, _x, _y, label) => awardPoints(amount, label || "Bonus Cred!");
+      const throttleMap = new Map();
+      const addPointsThrottled = (key, amount, cooldown = 1200) => {
+        const now = Date.now();
+        if (now - (throttleMap.get(key) || 0) < cooldown) return;
+        throttleMap.set(key, now);
+        awardPoints(amount, "Control tuned!");
+      };
+
+      fab?.addEventListener("click", () => {
+        const open = popover?.classList.toggle("open");
+        fab.setAttribute("aria-expanded", String(open));
+      });
+      wpClose?.addEventListener("click", () => {
+        popover?.classList.remove("open");
+        fab?.setAttribute("aria-expanded", "false");
+      });
+      wpTipBtn?.addEventListener("click", () => {
+        const tip = TIPS[Math.floor(Math.random() * TIPS.length)];
+        showBubble(tip);
+        if (fab) {
+          fab.classList.remove("cheer");
+          void fab.offsetWidth;
+          fab.classList.add("cheer");
+        }
+      });
+
+      renderCred();
+
       // Heritage / Crimson + Ice / Gold chassis toggle
       const gradStart = document.getElementById("grad-start");
       const gradEnd = document.getElementById("grad-end");
@@ -656,16 +1566,88 @@
             gradStart?.setAttribute("stop-color", "#f5d77f");
             gradEnd?.setAttribute("stop-color", "#d4af37");
           }
+          awardPoints(15, "Paint spec tuned!", "paint");
         });
       });
 
       // Unified Bay: Before/After wipe + draggable car
+      const caliperColors = ["#ff1e42", "#f5d77f", "#38bdf8", "#10b981"];
+      let caliperIdx = 0;
+      document.querySelectorAll(".wheel-btn").forEach((w) => {
+        w.addEventListener("click", (e) => {
+          e.stopPropagation();
+          caliperIdx = (caliperIdx + 1) % caliperColors.length;
+          document.querySelectorAll(".caliper-ring").forEach((ring) => {
+            ring.setAttribute("stroke", caliperColors[caliperIdx]);
+          });
+          addPoints(10, e.clientX, e.clientY);
+        });
+      });
+
+      // Headlight & underbody glow toggle
+      const glowToggle = document.getElementById("glow-toggle");
+      let lightsOn = true;
+      glowToggle?.addEventListener("click", (e) => {
+        lightsOn = !lightsOn;
+        underbodyGlow?.classList.toggle("car-glow-off", !lightsOn);
+        headlightBeam?.classList.toggle("car-glow-off", !lightsOn);
+        glowToggle.setAttribute("aria-pressed", String(lightsOn));
+        glowToggle.textContent = lightsOn ? "Lights: On" : "Lights: Off";
+        addPoints(15, e.clientX, e.clientY);
+      });
+
+      // Theme Control Deck sliders
+      const hueRange = document.getElementById("hue-range");
+      const glowRange = document.getElementById("glow-range");
+      const speedRange = document.getElementById("speed-range");
+      const hueVal = document.getElementById("hue-val");
+      const glowVal = document.getElementById("glow-val");
+      const speedVal = document.getElementById("speed-val");
+
+      hueRange?.addEventListener("input", () => {
+        document.documentElement.style.setProperty("--hue-shift", `${hueRange.value}deg`);
+        if (hueVal) hueVal.textContent = `${hueRange.value}°`;
+        addPointsThrottled("hue", 5);
+      });
+      glowRange?.addEventListener("input", () => {
+        document.documentElement.style.setProperty("--glow-intensity", String(Number(glowRange.value) / 100));
+        if (glowVal) glowVal.textContent = `${glowRange.value}%`;
+        addPointsThrottled("glow", 5);
+      });
+      speedRange?.addEventListener("input", () => {
+        document.documentElement.style.setProperty("--anim-speed", speedRange.value);
+        if (speedVal) speedVal.textContent = `${Number(speedRange.value).toFixed(1)}x`;
+        addPointsThrottled("speed", 5);
+      });
+
+      // Unified Bay: Before/After wipe + draggable car + Booth lighting modes
       const stage = document.getElementById("bay-stage");
       const car = document.getElementById("bay-car");
       const wipeRange = document.getElementById("wipe-range");
       const carRange = document.getElementById("car-range");
       const wipeVal = document.getElementById("wipe-val");
       const carVal = document.getElementById("car-val");
+      const boothLabel = document.getElementById("booth-label");
+
+      const booths = [
+        { id: "gold", label: "After • Showroom Gold" },
+        { id: "uv", label: "After • UV Inspection" },
+        { id: "cyber", label: "After • Cyber Grid" },
+        { id: "emerald", label: "After • Emerald Bay" }
+      ];
+      let boothIdx = 0;
+      const cycleBooth = (x, y) => {
+        boothIdx = (boothIdx + 1) % booths.length;
+        const b = booths[boothIdx];
+        stage?.setAttribute("data-booth", b.id);
+        if (boothLabel) boothLabel.textContent = b.label;
+        addPoints(15, x, y);
+      };
+      document.getElementById("booth-btn")?.addEventListener("click", (e) => cycleBooth(e.clientX, e.clientY));
+      stage?.addEventListener("click", (e) => {
+        if (e.target.closest("#bay-car")) return;
+        cycleBooth(e.clientX, e.clientY);
+      });
 
       const setWipe = (pct) => {
         const v = Math.max(10, Math.min(90, Number(pct)));
@@ -682,10 +1664,34 @@
         car?.setAttribute("aria-valuenow", String(v));
       };
 
-      wipeRange?.addEventListener("input", (e) => setWipe(e.target.value));
-      carRange?.addEventListener("input", (e) => setCar(e.target.value));
-      document.getElementById("nudge-left")?.addEventListener("click", () => setCar(Number(carRange?.value || 50) - 8));
-      document.getElementById("nudge-right")?.addEventListener("click", () => setCar(Number(carRange?.value || 50) + 8));
+      wipeRange?.addEventListener("input", (e) => {
+        setWipe(e.target.value);
+        awardPoints(15, "Bay inspected!", "bay");
+      });
+      carRange?.addEventListener("input", (e) => {
+        setCar(e.target.value);
+        awardPoints(15, "Bay inspected!", "bay");
+      });
+      document.getElementById("nudge-left")?.addEventListener("click", () => {
+        setCar(Number(carRange?.value || 50) - 8);
+        awardPoints(15, "Bay inspected!", "bay");
+      });
+      document.getElementById("nudge-right")?.addEventListener("click", () => {
+        setCar(Number(carRange?.value || 50) + 8);
+        awardPoints(15, "Bay inspected!", "bay");
+      });
+      carRange?.addEventListener("input", (e) => {
+        setCar(e.target.value);
+        addPointsThrottled("car", 10, 1400);
+      });
+      document.getElementById("nudge-left")?.addEventListener("click", (e) => {
+        setCar(Number(carRange?.value || 50) - 8);
+        addPointsThrottled("nudge", 10, 900, e.clientX, e.clientY);
+      });
+      document.getElementById("nudge-right")?.addEventListener("click", (e) => {
+        setCar(Number(carRange?.value || 50) + 8);
+        addPointsThrottled("nudge", 10, 900, e.clientX, e.clientY);
+      });
 
       let draggingCar = false;
       car?.addEventListener("pointerdown", (e) => {
@@ -697,6 +1703,7 @@
         const rect = stage.getBoundingClientRect();
         const pct = ((e.clientX - rect.left) / rect.width) * 100;
         setCar(pct);
+        addPointsThrottled("drag-car", 10, 1500, e.clientX, e.clientY);
       });
       stage?.addEventListener("pointerup", () => { draggingCar = false; });
       stage?.addEventListener("pointercancel", () => { draggingCar = false; });
@@ -705,11 +1712,173 @@
         if (e.key === "ArrowRight") { e.preventDefault(); setCar(Number(carRange?.value || 50) + 5); }
       });
 
+      // 1) Dent Popper Game
+      const dentBoard = document.getElementById("dent-board");
+      const dentTimerEl = document.getElementById("dent-timer");
+      const dentStatsEl = document.getElementById("dent-stats");
+      const dentStartBtn = document.getElementById("dent-start");
+      let dentActive = false;
+      let dentTime = 15;
+      let dentCombo = 0;
+      let dentInterval = null;
+      let dentSpawner = null;
+
+      const spawnDent = () => {
+        if (!dentActive || !dentBoard) return;
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dent-dot";
+        dot.setAttribute("aria-label", "Pop dent");
+        dot.style.left = `${14 + Math.random() * 72}%`;
+        dot.style.top = `${18 + Math.random() * 64}%`;
+        const ttl = setTimeout(() => {
+          if (dot.isConnected) {
+            dot.remove();
+            dentCombo = 0;
+            if (dentStatsEl) dentStatsEl.textContent = "Combo: x1";
+          }
+        }, 1600);
+        dot.addEventListener("click", () => {
+          clearTimeout(ttl);
+          dot.remove();
+          dentCombo += 1;
+          const mult = Math.min(3, 1 + Math.floor(dentCombo / 4));
+          const pts = 10 + (mult > 1 ? 5 * (mult - 1) : 0);
+          if (dentStatsEl) dentStatsEl.textContent = `Combo: x${mult}`;
+          addCred(pts, `Pop x${mult}`, dentBoard);
+        });
+        dentBoard.appendChild(dot);
+      };
+
+      dentStartBtn?.addEventListener("click", () => {
+        clearInterval(dentInterval);
+        clearInterval(dentSpawner);
+        if (dentBoard) dentBoard.innerHTML = "";
+        dentActive = true;
+        dentTime = 15;
+        dentCombo = 0;
+        if (dentTimerEl) dentTimerEl.textContent = "15s";
+        if (dentStatsEl) dentStatsEl.textContent = "Combo: x1";
+        spawnDent();
+        dentSpawner = setInterval(spawnDent, 700);
+        dentInterval = setInterval(() => {
+          dentTime -= 1;
+          if (dentTimerEl) dentTimerEl.textContent = `${dentTime}s`;
+          if (dentTime <= 0) {
+            dentActive = false;
+            clearInterval(dentInterval);
+            clearInterval(dentSpawner);
+            if (dentBoard) dentBoard.innerHTML = "";
+            if (dentTimerEl) dentTimerEl.textContent = "Done!";
+          }
+        }, 1000);
+      });
+
+      // 2) Paint Booth Match Game
+      const paintTarget = document.getElementById("paint-target");
+      const paintYours = document.getElementById("paint-yours");
+      const paintSlider = document.getElementById("paint-slider");
+      const paintVal = document.getElementById("paint-val");
+      const paintTimerEl = document.getElementById("paint-timer");
+      const paintStartBtn = document.getElementById("paint-start");
+      const paintLockBtn = document.getElementById("paint-lock");
+      let targetHue = Math.floor(Math.random() * 360);
+      let paintActive = false;
+      let paintTime = 15;
+      let paintInterval = null;
+
+      const renderPaint = () => {
+        const yours = Number(paintSlider?.value || 180);
+        if (paintTarget) paintTarget.style.background = `hsl(${targetHue}, 82%, 52%)`;
+        if (paintYours) paintYours.style.background = `hsl(${yours}, 82%, 52%)`;
+        if (paintVal) paintVal.textContent = `${yours}°`;
+      };
+      paintSlider?.addEventListener("input", renderPaint);
+      renderPaint();
+
+      paintStartBtn?.addEventListener("click", () => {
+        clearInterval(paintInterval);
+        targetHue = Math.floor(Math.random() * 360);
+        paintTime = 15;
+        paintActive = true;
+        if (paintTimerEl) paintTimerEl.textContent = "15s";
+        renderPaint();
+        paintInterval = setInterval(() => {
+          paintTime -= 1;
+          if (paintTimerEl) paintTimerEl.textContent = `${paintTime}s`;
+          if (paintTime <= 0) {
+            paintActive = false;
+            clearInterval(paintInterval);
+            if (paintTimerEl) paintTimerEl.textContent = "Time up";
+          }
+        }, 1000);
+      });
+
+      paintLockBtn?.addEventListener("click", () => {
+        if (!paintActive) return;
+        paintActive = false;
+        clearInterval(paintInterval);
+        const yours = Number(paintSlider?.value || 180);
+        const rawDiff = Math.abs(targetHue - yours);
+        const diff = Math.min(rawDiff, 360 - rawDiff);
+        let pts = 25;
+        if (diff <= 6) pts = 60;
+        else if (diff <= 14) pts = 45;
+        else if (diff <= 26) pts = 35;
+        if (paintTimerEl) paintTimerEl.textContent = `Off by ${diff}°`;
+        addCred(pts, diff <= 6 ? "Perfect Match" : "Paint Match", paintYours);
+      });
+
+      // 3) Torque Wrench Check Game
+      const torqueZone = document.getElementById("torque-zone");
+      const torqueNeedle = document.getElementById("torque-needle");
+      const torqueStreakEl = document.getElementById("torque-streak");
+      const torqueStatusEl = document.getElementById("torque-status");
+      const torqueHitBtn = document.getElementById("torque-hit");
+      let needlePos = 50;
+      let needleDir = 1.6;
+      let zoneStart = 40;
+      let zoneWidth = 20;
+      let torqueStreak = 0;
+
+      const randomZone = () => {
+        zoneWidth = Math.max(12, 22 - torqueStreak * 2);
+        zoneStart = 12 + Math.random() * (76 - zoneWidth);
+        if (torqueZone) {
+          torqueZone.style.left = `${zoneStart}%`;
+          torqueZone.style.width = `${zoneWidth}%`;
+        }
+      };
+      const tickTorque = () => {
+        needlePos += needleDir * (1 + Math.min(torqueStreak, 5) * 0.14);
+        if (needlePos >= 96) { needlePos = 96; needleDir = -Math.abs(needleDir); }
+        if (needlePos <= 4) { needlePos = 4; needleDir = Math.abs(needleDir); }
+        if (torqueNeedle) torqueNeedle.style.left = `${needlePos}%`;
+        requestAnimationFrame(tickTorque);
+      };
+      requestAnimationFrame(tickTorque);
+
+      torqueHitBtn?.addEventListener("click", () => {
+        const hit = needlePos >= zoneStart && needlePos <= zoneStart + zoneWidth;
+        if (hit) {
+          torqueStreak += 1;
+          const pts = 20 * Math.min(3, torqueStreak);
+          if (torqueStatusEl) torqueStatusEl.textContent = "Spec Hit!";
+          addCred(pts, `Torque x${Math.min(3, torqueStreak)}`, torqueHitBtn);
+        } else {
+          torqueStreak = 0;
+          if (torqueStatusEl) torqueStatusEl.textContent = "Missed";
+        }
+        if (torqueStreakEl) torqueStreakEl.textContent = `Streak: ${torqueStreak}`;
+        randomZone();
+      });
+
       // Estimate form (Formspree endpoint if provided, mailto fallback)
       const form = document.getElementById("estimate-form");
       const status = document.getElementById("form-status");
       form?.addEventListener("submit", async (e) => {
         e.preventDefault();
+        addPoints(50);
         const data = new FormData(form);
         const endpoint = form.dataset.endpoint?.trim();
         if (endpoint) {
