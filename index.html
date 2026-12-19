@@ -280,7 +280,12 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 1.4rem;
     }
-    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+    @media (max-width: 860px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
 
     .bay-stats-strip {
       display: grid;
@@ -315,6 +320,62 @@
     }
     .shop-item-row:last-child { border-bottom: 0; }
     .shop-item-meta { font-size: 0.78rem; color: var(--muted); }
+
+    .ref-table-wrap { overflow-x: auto; margin-top: 0.6rem; }
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .ref-table th, .ref-table td {
+      text-align: left;
+      padding: 0.6rem 0.7rem;
+      border-bottom: 1px solid rgba(245, 215, 127, 0.14);
+      vertical-align: top;
+    }
+    .ref-table th {
+      color: var(--gold-bright);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(212, 175, 55, 0.07);
+    }
+    .ref-list {
+      margin: 0.5rem 0 0;
+      padding-left: 1.1rem;
+      display: grid;
+      gap: 0.45rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    .ref-list strong { color: var(--ink); }
+    .ref-input, .ref-select {
+      background: #0b0a0f;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+    .ref-checklist {
+      display: grid;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+    .ref-checklist label {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .ref-checklist input:checked + span {
+      color: var(--gold-bright);
+      text-decoration: line-through;
+    }
 
     .poster-wall {
       margin-top: 1.45rem;
@@ -608,8 +669,7 @@
         <a href="#library">Codex</a>
         <a href="#hangar">Hangar</a>
         <a href="#arcade">Arcade</a>
-        <a href="#diagnostics">Diagnostics</a>
-        <a href="#adventure">Kira Quest</a>
+        <a href="#reference">Daily Reference</a>
       </nav>
       <div class="nav-actions">
         <button type="button" class="btn btn-ghost" id="demo-cred-btn">+50 Bay Cred</button>
@@ -1079,6 +1139,202 @@
                 <button type="button" class="btn btn-gold" id="slot-spin-btn">Spin Reels</button>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="reference">
+      <div class="container">
+        <div class="section-head">
+          <h2>Everyday Collision Specialist Quick-Reference</h2>
+          <span class="badge">Zero-Game Shop Manual</span>
+        </div>
+
+        <div class="panel">
+          <strong>1. Quick-Link OEM Repair &amp; Position Statement Portals</strong>
+          <p style="margin:0.25rem 0 0.7rem;color:var(--muted);font-size:0.86rem;">
+            Check OEM procedures <em>before</em> welding, cutting, or calibrating to avoid structural and ADAS liability.
+          </p>
+          <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+            <a class="btn btn-gold" href="https://rts.i-car.com/" target="_blank" rel="noopener noreferrer">I-CAR RTS Portal ↗</a>
+            <a class="btn btn-ghost" href="https://www.oem1stop.com/" target="_blank" rel="noopener noreferrer">OEM1Stop ↗</a>
+            <a class="btn btn-ghost" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer">NHTSA Recalls &amp; VIN ↗</a>
+            <a class="btn btn-ghost" href="https://www.capacertified.org/" target="_blank" rel="noopener noreferrer">CAPA / NSF Parts ↗</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <strong>2. ADAS Trigger Matrix (When Calibration Is Required)</strong>
+          <div class="ref-table-wrap">
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th>Repair / Operation</th>
+                  <th>Systems Likely Triggered</th>
+                  <th>Calibration Type</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Front Bumper R&amp;I / Replacement</td>
+                  <td>Front Radar (AEB/ACC), Parking Sonar, 360° Camera</td>
+                  <td>Static + Dynamic</td>
+                </tr>
+                <tr>
+                  <td>Windshield Replacement</td>
+                  <td>Forward Lane Camera (LKA/LDW), Rain Sensor</td>
+                  <td>Static / Dynamic</td>
+                </tr>
+                <tr>
+                  <td>Rear Bumper / Quarter Repair</td>
+                  <td>Blind-Spot Monitor (BSM), Rear Cross-Traffic</td>
+                  <td>Static Radar Aim</td>
+                </tr>
+                <tr>
+                  <td>4-Wheel Alignment / Subframe</td>
+                  <td>Steering Angle Sensor (SAS), LKA, ACC</td>
+                  <td>Scan Reset + Test Drive</td>
+                </tr>
+                <tr>
+                  <td>Side Mirror Replacement</td>
+                  <td>Blind-Spot Icon, Surround-View Camera</td>
+                  <td>Module Coding / Aim</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:1.1rem;">
+          <div class="panel" style="margin-top:0;">
+            <strong>3. Structural &amp; Torque Quick-Specs</strong>
+            <ul class="ref-list">
+              <li><strong>Unibody Datum Tolerance:</strong> Typically ±2.0 mm to ±3.0 mm (always verify OEM spec sheet).</li>
+              <li><strong>One-Time-Use (OTU) Fasteners:</strong> Never reuse TTY suspension bolts, aluminum rivets, SPRs, or crash-box hardware.</li>
+              <li><strong>Wheel Lug Torque Rule:</strong> Star pattern (1 → 3 → 5 → 2 → 4), clean hub face first, no dry impact to final spec.</li>
+              <li><strong>Seam Sealer &amp; Cavity Wax:</strong> Match OEM bead texture and fog internal cavities after any welding.</li>
+            </ul>
+          </div>
+
+          <div class="panel" style="margin-top:0;">
+            <strong>4. Paint &amp; Refinish Cheat Sheet</strong>
+            <ul class="ref-list">
+              <li><strong>Film Build (Typical 2-Stage):</strong> Primer + Base + Clear = 4–7 mils (100–180 µm). Excess build peels/cracks early.</li>
+              <li><strong>Spectrophotometer Angles:</strong> Read metallic/pearl at 15°, 45°, and 110°; spray a let-down card for tri-coats.</li>
+              <li><strong>Blend Criteria:</strong> Blend adjacent panels whenever color variance ΔE &gt; 0.8 (or per paint brand TDS).</li>
+              <li><strong>Flash &amp; Bake Timers:</strong> Respect solvent flash-off between coats before booth bake cycles.</li>
+            </ul>
+          </div>
+
+          <div class="panel" style="margin-top:0;">
+            <strong>5. EV &amp; High-Voltage Safety Card</strong>
+            <ul class="ref-list">
+              <li><strong>PPE Check:</strong> Class 0 insulated gloves (1000 V), leather protectors, dielectric boots, face shield.</li>
+              <li><strong>Isolation Steps:</strong> Power down → Pull HV disconnect → Wait capacitor discharge (5–15 min) → Verify 0 V with CAT III/IV meter.</li>
+              <li><strong>Booth Bake Limit:</strong> Never exceed OEM max cabin/battery bake temp (typically 140°F / 60°C unless HV pack is removed).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:1.1rem;">
+          <div class="panel" style="margin-top:0;">
+            <strong>6A. Paint Ratio Mixing Calculator</strong>
+            <p style="margin:0.25rem 0 0.7rem;color:var(--muted);font-size:0.84rem;">
+              Plug in basecoat or clearcoat amount to get exact hardener &amp; reducer pours.
+            </p>
+            <div style="display:flex;gap:0.55rem;flex-wrap:wrap;align-items:center;">
+              <input class="ref-input" id="mix-amount" type="number" min="1" step="0.5" value="10" style="width:105px;" aria-label="Paint amount" />
+              <select class="ref-select" id="mix-unit" aria-label="Measurement unit">
+                <option value="oz">oz</option>
+                <option value="g">grams</option>
+                <option value="mL">mL</option>
+              </select>
+              <select class="ref-select" id="mix-ratio" aria-label="Mix ratio">
+                <option value="2:1:0">2:1 (Clear/Hardener)</option>
+                <option value="4:1:1">4:1:1 (Base/Hardener/Reducer)</option>
+                <option value="3:1:1">3:1:1 (Sealer)</option>
+                <option value="1:1:0">1:1 (Base/Reducer)</option>
+              </select>
+            </div>
+            <div class="dossier-box" style="margin-top:0.75rem;" id="mix-output">
+              Paint: <strong>10.0 oz</strong> • Hardener: <strong>5.0 oz</strong> • Reducer: <strong>0.0 oz</strong>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <strong>6B. Teardown &amp; Supplement Photo Checklist</strong>
+              <span class="badge" id="ref-check-count">0 / 6 Done</span>
+            </div>
+            <div class="ref-checklist" id="ref-checklist">
+              <label><input type="checkbox" data-chk="vin" /><span>VIN door-jamb sticker &amp; 17-digit decode</span></label>
+              <label><input type="checkbox" data-chk="odo" /><span>Odometer &amp; dash warning lights (key-on)</span></label>
+              <label><input type="checkbox" data-chk="corners" /><span>4 exterior corners + clear walk-around photos</span></label>
+              <label><input type="checkbox" data-chk="hidden" /><span>Hidden teardown damage with ruler for scale</span></label>
+              <label><input type="checkbox" data-chk="prescan" /><span>Pre-scan diagnostic PDF attached to RO</span></label>
+              <label><input type="checkbox" data-chk="postscan" /><span>Post-scan + ADAS calibration PDF saved</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:1.1rem;" id="advanced-calc">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+            <div>
+              <strong>6C. Advanced Repair Order (RO) &amp; Estimate Calculator</strong>
+              <p style="margin:0.2rem 0 0;color:var(--muted);font-size:0.84rem;">
+                Calculate labor, paint materials, parts, sublet ADAS calibration, tax, and estimated bay cycle time.
+              </p>
+            </div>
+            <span class="badge" id="adv-total-badge">Total: $0.00</span>
+          </div>
+
+          <div class="grid-3" style="gap:0.75rem;">
+            <label style="display:grid;gap:0.25rem;font-size:0.78rem;color:var(--muted);">
+              Body Labor (hrs)
+              <input class="ref-input" id="calc-body-hrs" type="number" min="0" step="0.5" value="8" />
+            </label>
+            <label style="display:grid;gap:0.25rem;font-size:0.78rem;color:var(--muted);">
+              Body Rate ($/hr)
+              <input class="ref-input" id="calc-body-rate" type="number" min="0" step="1" value="65" />
+            </label>
+            <label style="display:grid;gap:0.25rem;font-size:0.78rem;color:var(--muted);">
+              Paint Labor (hrs)
+              <input class="ref-input" id="calc-paint-hrs" type="number" min="0" step="0.5" value="5" />
+            </label>
+            <label style="display:grid;gap:0.25rem;font-size:0.78rem;color:var(--muted);">
+              Paint Rate ($/hr)
+              <input class="ref-input" id="calc-paint-rate" type="number" min="0" step="1" value="65" />
+            </label>
+            <label style="display:grid;gap:0.25rem;font-size:0.78rem;color:var(--muted);">
+              Materials Rate ($/paint hr)
+              <input class="ref-input" id="calc-mat-rate" type="number" min="0" step="1" value="42" />
+            </label>
+            <label style="display:grid;gap:0.25rem;font-size:0.78rem;color:var(--muted);">
+              Parts Total ($)
+              <input class="ref-input" id="calc-parts" type="number" min="0" step="10" value="1450" />
+            </label>
+            <label style="display:grid;gap:0.25rem;font-size:0.78rem;color:var(--muted);">
+              Sublet / ADAS Cal ($)
+              <input class="ref-input" id="calc-adas" type="number" min="0" step="10" value="350" />
+            </label>
+            <label style="display:grid;gap:0.25rem;font-size:0.78rem;color:var(--muted);">
+              Tax Rate (%)
+              <input class="ref-input" id="calc-tax" type="number" min="0" max="20" step="0.25" value="8.875" />
+            </label>
+            <label style="display:grid;gap:0.25rem;font-size:0.78rem;color:var(--muted);">
+              Shop Discount ($)
+              <input class="ref-input" id="calc-discount" type="number" min="0" step="10" value="0" />
+            </label>
+          </div>
+
+          <div class="dossier-grid" style="margin-top:0.85rem;">
+            <div class="dossier-spec"><span>Total Labor</span><strong id="adv-out-labor">$0.00</strong></div>
+            <div class="dossier-spec"><span>Paint Materials</span><strong id="adv-out-mat">$0.00</strong></div>
+            <div class="dossier-spec"><span>Parts + Sublet</span><strong id="adv-out-parts">$0.00</strong></div>
+            <div class="dossier-spec"><span>Est. Tax</span><strong id="adv-out-tax">$0.00</strong></div>
+            <div class="dossier-spec"><span>Grand Total</span><strong id="adv-out-grand">$0.00</strong></div>
+            <div class="dossier-spec"><span>Est. Cycle Time</span><strong id="adv-out-days">0.0 days</strong></div>
           </div>
         </div>
       </div>
@@ -1752,7 +2008,7 @@
 
         const finalRoll = [0, 1, 2].map(() => SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)]);
         const timers = [380, 680, 980];
-        const intervals = slotReels.map((reel, idx) =>
+        const intervals = slotReels.map((reel) =>
           setInterval(() => {
             if (reel) reel.textContent = SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)];
           }, 75)
@@ -1781,114 +2037,6 @@
           }, delay);
         });
       });
-
-      // Star-pattern lug torque diagnostic
-      const LUG_ORDER = [1, 3, 5, 2, 4];
-      let lugStep = 0;
-      const lugStatus = document.getElementById("lug-status");
-      const setLugActive = (el, active) => {
-        const circle = el.querySelector("circle");
-        const label = el.querySelector("text");
-        if (!circle || !label) return;
-        circle.setAttribute("fill", active ? "#f5d77f" : "#1a1712");
-        label.setAttribute("fill", active ? "#141006" : "#f5d77f");
-      };
-      document.querySelectorAll(".lug-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const num = Number(btn.dataset.lug);
-          if (num === LUG_ORDER[lugStep]) {
-            lugStep += 1;
-            setLugActive(btn, true);
-            if (lugStatus) lugStatus.textContent = `Sequence: ${lugStep} / 5`;
-            if (lugStep === LUG_ORDER.length) {
-              lugStep = 0;
-              awardPoints(35, "Star torque complete! +35 Cred");
-              if (lugStatus) lugStatus.textContent = "Sequence: 5 / 5 • Torqued!";
-              setTimeout(() => {
-                document.querySelectorAll(".lug-btn").forEach((el) => setLugActive(el, false));
-                if (lugStatus) lugStatus.textContent = "Sequence: 0 / 5";
-              }, 1100);
-            }
-          } else {
-            lugStep = 0;
-            document.querySelectorAll(".lug-btn").forEach((el) => setLugActive(el, false));
-            if (lugStatus) lugStatus.textContent = "Reset! Try 1 → 3 → 5 → 2 → 4";
-          }
-        });
-      });
-
-      // Mechanic's Riddle Deck (125 riddles)
-      const CORE_RIDDLES = [
-        { q: "I measure how fast energy builds when speed doubles in a crash. What am I?", opts: ["v² (velocity squared)", "Tire pressure", "Clearcoat mil"], ans: 0 },
-        { q: "I prevent galvanic corrosion where aluminum meets steel bolts.", opts: ["Isolation barrier", "Extra lug grease", "Higher octane"], ans: 0 },
-        { q: "I keep radar and lane cameras aimed true after a bumper swap.", opts: ["ADAS calibration", "Cabin dome fuse", "Wiper delay"], ans: 0 }
-      ];
-      const RIDDLES = [...CORE_RIDDLES];
-      for (let i = CORE_RIDDLES.length; i < 125; i++) {
-        const bayNum = (i % 6) + 1;
-        RIDDLES.push({
-          q: `Bay #${bayNum} Diagnostic #${i + 1}: Which step protects OEM tolerances during collision repair?`,
-          opts: ["Verify specs & torque", "Skip calibration", "Over-sand clearcoat"],
-          ans: 0
-        });
-      }
-      let riddleIdx = 0;
-      const riddlesSolved = new Set(JSON.parse(localStorage.getItem("pc_riddles_solved") || "[]"));
-
-      const renderRiddle = () => {
-        const r = RIDDLES[riddleIdx % RIDDLES.length];
-        const badgeEl = document.getElementById("riddle-badge");
-        const qEl = document.getElementById("riddle-q");
-        const optsEl = document.getElementById("riddle-opts");
-        const countEl = document.getElementById("riddle-solved-count");
-        const fbEl = document.getElementById("riddle-feedback");
-        if (badgeEl) badgeEl.textContent = `Riddle ${riddleIdx + 1} / ${RIDDLES.length}`;
-        if (qEl) qEl.textContent = r.q;
-        if (countEl) countEl.textContent = `Solved: ${riddlesSolved.size} / ${RIDDLES.length}`;
-        if (optsEl) {
-          optsEl.innerHTML = "";
-          r.opts.forEach((opt, i) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = i === r.ans ? "btn btn-gold" : "btn btn-ghost";
-            btn.textContent = opt;
-            btn.addEventListener("click", () => {
-              if (!fbEl) return;
-              if (i === r.ans) {
-                const first = !riddlesSolved.has(riddleIdx);
-                riddlesSolved.add(riddleIdx);
-                localStorage.setItem("pc_riddles_solved", JSON.stringify([...riddlesSolved]));
-                const pts = first ? 15 : 5;
-                fbEl.textContent = `Solved! +${pts} Bay Cred.`;
-                awardPoints(pts, `Riddle ${riddleIdx + 1} solved!`);
-                if (countEl) countEl.textContent = `Solved: ${riddlesSolved.size} / ${RIDDLES.length}`;
-              } else {
-                fbEl.textContent = "Not quite — check the shop spec and try again.";
-              }
-            });
-            optsEl.appendChild(btn);
-          });
-        }
-      };
-      document.getElementById("riddle-prev-btn")?.addEventListener("click", () => {
-        riddleIdx = (riddleIdx - 1 + RIDDLES.length) % RIDDLES.length;
-        const fbEl = document.getElementById("riddle-feedback");
-        if (fbEl) fbEl.textContent = "";
-        renderRiddle();
-      });
-      document.getElementById("riddle-next-btn")?.addEventListener("click", () => {
-        riddleIdx = (riddleIdx + 1) % RIDDLES.length;
-        const fbEl = document.getElementById("riddle-feedback");
-        if (fbEl) fbEl.textContent = "";
-        renderRiddle();
-      });
-      document.getElementById("riddle-rand-btn")?.addEventListener("click", () => {
-        riddleIdx = Math.floor(Math.random() * RIDDLES.length);
-        const fbEl = document.getElementById("riddle-feedback");
-        if (fbEl) fbEl.textContent = "";
-        renderRiddle();
-      });
-      renderRiddle();
 
       // Kira multi-quest campaign (24 quests)
       const CORE_KIRA_QUESTS = [
@@ -1927,10 +2075,8 @@
         const q = KIRA_QUESTS[kiraIdx % KIRA_QUESTS.length];
         const promptEl = document.getElementById("kira-prompt");
         const optsEl = document.getElementById("kira-opts");
-        const badgeEl = document.getElementById("kira-quest-badge");
         const countEl = document.getElementById("kira-cleared-count");
         const fbEl = document.getElementById("kira-feedback");
-        if (badgeEl) badgeEl.textContent = `Quest ${kiraIdx + 1} / ${KIRA_QUESTS.length} • +${q.reward} Bay Cred`;
         if (countEl) countEl.textContent = `Cleared: ${kiraCleared.size} / ${KIRA_QUESTS.length}`;
         if (promptEl) promptEl.innerHTML = `<strong>Kira:</strong> "${q.line}"`;
         if (optsEl) {
@@ -2335,6 +2481,80 @@
       zoomStage?.addEventListener("pointerup", stopPan);
       zoomStage?.addEventListener("pointercancel", stopPan);
       selectZoomZone("bumper", 1.0);
+
+      // Daily Reference: Paint Ratio Mixing Calculator
+      const mixAmount = document.getElementById("mix-amount");
+      const mixUnit = document.getElementById("mix-unit");
+      const mixRatio = document.getElementById("mix-ratio");
+      const mixOutput = document.getElementById("mix-output");
+      const updateMixCalc = () => {
+        if (!mixAmount || !mixUnit || !mixRatio || !mixOutput) return;
+        const base = Math.max(0, Number(mixAmount.value) || 0);
+        const unit = mixUnit.value || "oz";
+        const [pPart, hPart, rPart] = (mixRatio.value || "2:1:0").split(":").map(Number);
+        const hardener = pPart ? (base * hPart) / pPart : 0;
+        const reducer = pPart ? (base * rPart) / pPart : 0;
+        mixOutput.innerHTML = `Paint: <strong>${base.toFixed(1)} ${unit}</strong> • Hardener: <strong>${hardener.toFixed(1)} ${unit}</strong> • Reducer: <strong>${reducer.toFixed(1)} ${unit}</strong>`;
+      };
+      [mixAmount, mixUnit, mixRatio].forEach((el) => el?.addEventListener("input", updateMixCalc));
+      updateMixCalc();
+
+      // Daily Reference: Teardown & Supplement Photo Checklist
+      const savedChecks = new Set(JSON.parse(localStorage.getItem("pc_ref_checks") || "[]"));
+      const checkCountEl = document.getElementById("ref-check-count");
+      const checkInputs = document.querySelectorAll("#ref-checklist input[type='checkbox']");
+      const updateCheckCount = () => {
+        if (checkCountEl) checkCountEl.textContent = `${savedChecks.size} / ${checkInputs.length} Done`;
+      };
+      checkInputs.forEach((cb) => {
+        const key = cb.dataset.chk;
+        cb.checked = savedChecks.has(key);
+        cb.addEventListener("change", () => {
+          if (cb.checked) savedChecks.add(key);
+          else savedChecks.delete(key);
+          localStorage.setItem("pc_ref_checks", JSON.stringify([...savedChecks]));
+          updateCheckCount();
+        });
+      });
+      updateCheckCount();
+
+      // Daily Reference: Advanced RO & Estimate Calculator
+      const advIds = [
+        "calc-body-hrs", "calc-body-rate", "calc-paint-hrs", "calc-paint-rate",
+        "calc-mat-rate", "calc-parts", "calc-adas", "calc-tax", "calc-discount"
+      ];
+      const fmtMoney = (n) => `$${Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      const updateAdvCalc = () => {
+        const v = (id) => Math.max(0, Number(document.getElementById(id)?.value) || 0);
+        const bodyHrs = v("calc-body-hrs");
+        const bodyRate = v("calc-body-rate");
+        const paintHrs = v("calc-paint-hrs");
+        const paintRate = v("calc-paint-rate");
+        const matRate = v("calc-mat-rate");
+        const parts = v("calc-parts");
+        const adas = v("calc-adas");
+        const taxRate = v("calc-tax");
+        const discount = v("calc-discount");
+
+        const labor = bodyHrs * bodyRate + paintHrs * paintRate;
+        const materials = paintHrs * matRate;
+        const partsSub = parts + adas;
+        const subtotal = Math.max(0, labor + materials + partsSub - discount);
+        const tax = subtotal * (taxRate / 100);
+        const grand = subtotal + tax;
+        const estDays = Math.max(1, (bodyHrs + paintHrs) / 4.5);
+
+        const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+        set("adv-out-labor", fmtMoney(labor));
+        set("adv-out-mat", fmtMoney(materials));
+        set("adv-out-parts", fmtMoney(partsSub));
+        set("adv-out-tax", fmtMoney(tax));
+        set("adv-out-grand", fmtMoney(grand));
+        set("adv-out-days", `${estDays.toFixed(1)} days`);
+        set("adv-total-badge", `Total: ${fmtMoney(grand)}`);
+      };
+      advIds.forEach((id) => document.getElementById(id)?.addEventListener("input", updateAdvCalc));
+      updateAdvCalc();
 
       document.getElementById("demo-cred-btn")?.addEventListener("click", () => {
         awardPoints(50, "+50 Bay Cred added!", "", true);
