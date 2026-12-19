@@ -680,8 +680,8 @@
                 Multi-layer aluminum &amp; boron steel energy absorber engineered to dissipate kinetic impact before cabin rails.
               </p>
               <div class="dossier-meta">
-                <span id="dossier-year">Year: 2025</span>
-                <span id="dossier-owner">Owner: Archivist Vance Bay #01</span>
+                <span id="dossier-year">Model Year: 2025–2026</span>
+                <span id="dossier-owner">Assignment: Bay #01 • Frame &amp; Prep</span>
                 <span id="dossier-angle">Angle: Side Profile</span>
               </div>
               <div class="dossier-grid">
@@ -691,6 +691,7 @@
                 <div class="dossier-spec"><span>Tolerance</span><strong id="dossier-tol">±1.5 mm gap</strong></div>
                 <div class="dossier-spec"><span>Torque / Cal</span><strong id="dossier-cal">28 Nm • Hinge datum</strong></div>
                 <div class="dossier-spec"><span>Risk Grade</span><strong id="dossier-risk">Structural / Tier-1</strong></div>
+                <div class="dossier-spec"><span>Basis / Status</span><strong id="dossier-basis">OEM EPC • RO #2041</strong></div>
               </div>
               <p id="dossier-notes" style="margin:0.65rem 0 0;color:var(--ink);font-size:0.82rem;opacity:0.9;">
                 Shop Note: Verify hood latch striker tension and galvanic isolation washers before final clearcoat buff.
@@ -1523,8 +1524,8 @@
         hood: {
           title: "Hood & Crumple Hull",
           desc: "Energy-absorbing aluminum & boron steel rails engineered to dissipate frontal kinetic load.",
-          year: "2025",
-          owner: "Bay #01 • Archivist Vance",
+          year: "2025–2026 (VIN-split check)",
+          owner: "Bay #01 • Structural Prep",
           oem: "OEM: PC-HOOD-25A",
           material: "6061-T6 Alloy + Boron",
           cost: "$3,450",
@@ -1532,13 +1533,14 @@
           tol: "±1.5 mm gap",
           cal: "28 Nm • Hinge datum",
           risk: "Structural / Tier-1",
+          basis: "OEM EPC • RO #2041",
           notes: "Shop Note: Verify hood latch striker tension and galvanic isolation washers before final clearcoat buff."
         },
         glass: {
           title: "ADAS Windshield",
           desc: "Optical lane-camera glass with acoustic laminate, IR solar layer, and heating grid.",
-          year: "2025",
-          owner: "Bay #02 • Optics Bench",
+          year: "2024–2026 (camera bracket)",
+          owner: "Bay #02 • ADAS & Glass",
           oem: "OEM: PC-GLS-ADAS9",
           material: "Acoustic Laminated Glass",
           cost: "$1,890",
@@ -1546,13 +1548,14 @@
           tol: "±0.2° camera aim",
           cal: "Static + Dynamic ADAS",
           risk: "Safety / Sensor-Critical",
+          basis: "NAGS / OEM • RO #2044",
           notes: "Shop Note: Use OEM urethane cure-time chart and re-verify AEB/LKA calibration targets."
         },
         door: {
           title: "Side Impact Door Beam",
           desc: "High-tensile intrusion beam, anti-crush door skin, and reinforced latch assembly.",
-          year: "2024",
-          owner: "Bay #03 • Frame Crew",
+          year: "2023–2025 (4-door spec)",
+          owner: "Bay #03 • Body & Trim",
           oem: "OEM: PC-DOOR-24B",
           material: "UHSS Beam + Alum Skin",
           cost: "$4,120",
@@ -1560,13 +1563,14 @@
           tol: "±1.0 mm reveal",
           cal: "46 Nm • Strike align",
           risk: "Structural / Side-Impact",
+          basis: "OEM RTS • RO #2049",
           notes: "Shop Note: Check blind-spot harness routing, vapor barrier seal, and window auto-reverse."
         },
         wheel: {
           title: "Forged Wheel & Rotor",
           desc: "Monoblock forged alloy barrel paired with cross-drilled thermal rotor and hub assembly.",
-          year: "2025",
-          owner: "Bay #04 • Chassis Lab",
+          year: "2024–2026 (offset/PCD)",
+          owner: "Bay #04 • Alignment & Hub",
           oem: "OEM: PC-WHL-21F",
           material: "Forged 6061 + Carbon-Fe",
           cost: "$2,960",
@@ -1574,13 +1578,14 @@
           tol: "≤0.05 mm runout",
           cal: "120 Nm Star • TPMS sync",
           risk: "Chassis / Rotational",
+          basis: "OE Wheel Spec • RO #2052",
           notes: "Shop Note: Clean hub face rust before mounting; torque in 1-3-5-2-4 star sequence."
         },
         rear: {
           title: "Rear Diffuser & Exhaust",
           desc: "Underbody vortex strakes, crash-bar mounts, and quad titanium-tip acoustic outlets.",
-          year: "2026",
-          owner: "Bay #05 • Aero Bay",
+          year: "2025–2026 (sensor trim)",
+          owner: "Bay #05 • Refinish & QC",
           oem: "OEM: PC-DIFF-26R",
           material: "Autoclave CFRP + Ti",
           cost: "$3,780",
@@ -1588,6 +1593,7 @@
           tol: "±2.0 mm clearance",
           cal: "Rear Sonar + Park Aim",
           risk: "Aero / Sensor-Linked",
+          basis: "Supplement • RO #2055",
           notes: "Shop Note: Confirm exhaust hanger thermal shields and rear cross-traffic radar cones."
         }
       };
@@ -1598,8 +1604,8 @@
         document.getElementById("dossier-title").textContent = p.title;
         document.getElementById("dossier-desc").textContent = p.desc;
         document.getElementById("dossier-oem").textContent = p.oem;
-        document.getElementById("dossier-year").textContent = `Year: ${p.year}`;
-        document.getElementById("dossier-owner").textContent = `Owner: ${p.owner}`;
+        document.getElementById("dossier-year").textContent = `Model Year: ${p.year}`;
+        document.getElementById("dossier-owner").textContent = `Assignment: ${p.owner}`;
         document.getElementById("dossier-angle").textContent = `Angle: ${currentAngle}`;
         document.getElementById("dossier-material").textContent = p.material;
         document.getElementById("dossier-cost").textContent = p.cost;
@@ -1607,6 +1613,7 @@
         document.getElementById("dossier-tol").textContent = p.tol;
         document.getElementById("dossier-cal").textContent = p.cal;
         document.getElementById("dossier-risk").textContent = p.risk;
+        document.getElementById("dossier-basis").textContent = p.basis;
         document.getElementById("dossier-notes").textContent = p.notes;
       };
 
